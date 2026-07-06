@@ -27,6 +27,7 @@
     {
       "strategy": "full-context",
       "activePercent": 5,
+      "trial": 1,
       "budget": {
         "modelWindowTokens": 20000,
         "activePercent": 5,
@@ -117,11 +118,13 @@
           "forbidden": []
         }
       ],
-      "memoryIntegrity": null
+      "memoryIntegrity": null,
+      "behavioralReplay": null
     },
     {
       "strategy": "full-context",
       "activePercent": 25,
+      "trial": 1,
       "budget": {
         "modelWindowTokens": 20000,
         "activePercent": 25,
@@ -212,11 +215,13 @@
           "forbidden": []
         }
       ],
-      "memoryIntegrity": null
+      "memoryIntegrity": null,
+      "behavioralReplay": null
     },
     {
       "strategy": "full-context",
       "activePercent": 75,
+      "trial": 1,
       "budget": {
         "modelWindowTokens": 20000,
         "activePercent": 75,
@@ -307,11 +312,13 @@
           "forbidden": []
         }
       ],
-      "memoryIntegrity": null
+      "memoryIntegrity": null,
+      "behavioralReplay": null
     },
     {
       "strategy": "full-context",
       "activePercent": 100,
+      "trial": 1,
       "budget": {
         "modelWindowTokens": 20000,
         "activePercent": 100,
@@ -402,11 +409,13 @@
           "forbidden": []
         }
       ],
-      "memoryIntegrity": null
+      "memoryIntegrity": null,
+      "behavioralReplay": null
     },
     {
       "strategy": "threshold-summary",
       "activePercent": 5,
+      "trial": 1,
       "budget": {
         "modelWindowTokens": 20000,
         "activePercent": 5,
@@ -502,11 +511,13 @@
         "supersessionErrors": [
           "file-clock"
         ]
-      }
+      },
+      "behavioralReplay": null
     },
     {
       "strategy": "threshold-summary",
       "activePercent": 25,
+      "trial": 1,
       "budget": {
         "modelWindowTokens": 20000,
         "activePercent": 25,
@@ -597,11 +608,13 @@
           "forbidden": []
         }
       ],
-      "memoryIntegrity": null
+      "memoryIntegrity": null,
+      "behavioralReplay": null
     },
     {
       "strategy": "threshold-summary",
       "activePercent": 75,
+      "trial": 1,
       "budget": {
         "modelWindowTokens": 20000,
         "activePercent": 75,
@@ -692,11 +705,13 @@
           "forbidden": []
         }
       ],
-      "memoryIntegrity": null
+      "memoryIntegrity": null,
+      "behavioralReplay": null
     },
     {
       "strategy": "threshold-summary",
       "activePercent": 100,
+      "trial": 1,
       "budget": {
         "modelWindowTokens": 20000,
         "activePercent": 100,
@@ -787,11 +802,13 @@
           "forbidden": []
         }
       ],
-      "memoryIntegrity": null
+      "memoryIntegrity": null,
+      "behavioralReplay": null
     },
     {
       "strategy": "rolling-summary",
       "activePercent": 5,
+      "trial": 1,
       "budget": {
         "modelWindowTokens": 20000,
         "activePercent": 5,
@@ -885,11 +902,13 @@
       "memoryIntegrity": {
         "unsupportedMemoryItems": [],
         "supersessionErrors": []
-      }
+      },
+      "behavioralReplay": null
     },
     {
       "strategy": "rolling-summary",
       "activePercent": 25,
+      "trial": 1,
       "budget": {
         "modelWindowTokens": 20000,
         "activePercent": 25,
@@ -983,11 +1002,13 @@
       "memoryIntegrity": {
         "unsupportedMemoryItems": [],
         "supersessionErrors": []
-      }
+      },
+      "behavioralReplay": null
     },
     {
       "strategy": "rolling-summary",
       "activePercent": 75,
+      "trial": 1,
       "budget": {
         "modelWindowTokens": 20000,
         "activePercent": 75,
@@ -1081,11 +1102,13 @@
       "memoryIntegrity": {
         "unsupportedMemoryItems": [],
         "supersessionErrors": []
-      }
+      },
+      "behavioralReplay": null
     },
     {
       "strategy": "rolling-summary",
       "activePercent": 100,
+      "trial": 1,
       "budget": {
         "modelWindowTokens": 20000,
         "activePercent": 100,
@@ -1179,11 +1202,13 @@
       "memoryIntegrity": {
         "unsupportedMemoryItems": [],
         "supersessionErrors": []
-      }
+      },
+      "behavioralReplay": null
     },
     {
       "strategy": "structured-memory",
       "activePercent": 5,
+      "trial": 1,
       "budget": {
         "modelWindowTokens": 20000,
         "activePercent": 5,
@@ -1277,11 +1302,13 @@
       "memoryIntegrity": {
         "unsupportedMemoryItems": [],
         "supersessionErrors": []
-      }
+      },
+      "behavioralReplay": null
     },
     {
       "strategy": "structured-memory",
       "activePercent": 25,
+      "trial": 1,
       "budget": {
         "modelWindowTokens": 20000,
         "activePercent": 25,
@@ -1375,11 +1402,13 @@
       "memoryIntegrity": {
         "unsupportedMemoryItems": [],
         "supersessionErrors": []
-      }
+      },
+      "behavioralReplay": null
     },
     {
       "strategy": "structured-memory",
       "activePercent": 75,
+      "trial": 1,
       "budget": {
         "modelWindowTokens": 20000,
         "activePercent": 75,
@@ -1473,11 +1502,13 @@
       "memoryIntegrity": {
         "unsupportedMemoryItems": [],
         "supersessionErrors": []
-      }
+      },
+      "behavioralReplay": null
     },
     {
       "strategy": "structured-memory",
       "activePercent": 100,
+      "trial": 1,
       "budget": {
         "modelWindowTokens": 20000,
         "activePercent": 100,
@@ -1571,7 +1602,8 @@
       "memoryIntegrity": {
         "unsupportedMemoryItems": [],
         "supersessionErrors": []
-      }
+      },
+      "behavioralReplay": null
     }
   ]
 }

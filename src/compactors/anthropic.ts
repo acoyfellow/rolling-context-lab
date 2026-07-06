@@ -72,6 +72,7 @@ export class AnthropicCompactor implements Compactor {
       calls: 1,
       inputTokens: data.usage.input_tokens,
       outputTokens: data.usage.output_tokens,
+      models: [this.model],
     };
 
     if (request.mode === "structured") {

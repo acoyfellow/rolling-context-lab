@@ -1,6 +1,7 @@
 import { estimateTokens } from "../tokens";
 import type {
   Annotation,
+  AgentEvent,
   CompactionRequest,
   CompactionResult,
   Compactor,
@@ -54,9 +55,20 @@ function prose(memory: StructuredMemory): string {
  */
 export class FixtureCompactor implements Compactor {
   readonly name = "fixture-oracle";
+  private readonly oracleById: Map<string, AgentEvent>;
+
+  constructor(oracleEvents: AgentEvent[] = []) {
+    this.oracleById = new Map(oracleEvents.map((event) => [event.id, event]));
+  }
 
   async compact(request: CompactionRequest): Promise<CompactionResult> {
-    const memory = { items: activeAnnotations(request) };
+    const oracleRequest = {
+      ...request,
+      events: request.events.map(
+        (event) => this.oracleById.get(event.id) ?? event,
+      ),
+    };
+    const memory = { items: activeAnnotations(oracleRequest) };
     const summary = prose(memory);
     const input = `${request.previousSummary ?? ""}\n${request.events
       .map((event) => event.content)

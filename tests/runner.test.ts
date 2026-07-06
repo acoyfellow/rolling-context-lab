@@ -14,4 +14,14 @@ test("offline experiment is reproducible and labeled as an oracle", async () => 
   );
   expect(rolling?.compactionUsage.calls).toBe(12);
   expect(rolling?.evictedEvents).toBeGreaterThan(0);
+
+  let checkpoints = 0;
+  const resumed = await runExperiment(resolve("experiments/smoke.json"), {
+    existingRuns: result.runs.slice(0, 5),
+    onProgress: async () => {
+      checkpoints += 1;
+    },
+  });
+  expect(resumed.runs).toHaveLength(16);
+  expect(checkpoints).toBe(11);
 });

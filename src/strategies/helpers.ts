@@ -18,10 +18,14 @@ export function addUsage(
   left: CompactionUsage,
   right: CompactionUsage,
 ): CompactionUsage {
+  const models = [
+    ...new Set([...(left.models ?? []), ...(right.models ?? [])]),
+  ];
   return {
     calls: left.calls + right.calls,
     inputTokens: left.inputTokens + right.inputTokens,
     outputTokens: left.outputTokens + right.outputTokens,
+    ...(models.length > 0 ? { models } : {}),
   };
 }
 

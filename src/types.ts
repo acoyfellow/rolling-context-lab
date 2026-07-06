@@ -43,6 +43,7 @@ export interface CompactionUsage {
   inputTokens: number;
   outputTokens: number;
   calls: number;
+  models?: string[];
 }
 
 export interface StrategyState {
@@ -117,21 +118,48 @@ export interface MemoryIntegrityResult {
   supersessionErrors: string[];
 }
 
+export interface BehavioralReplayConfig {
+  provider: "github-models";
+  model: string;
+  maxTokens: number;
+}
+
 export interface ExperimentConfig {
   name: string;
   fixture: string;
+  fixtureScale?: number;
   modelWindowTokens: number;
   activePercents: number[];
   recentTailPercent: number;
   strategies: Array<"full" | "threshold" | "rolling" | "structured">;
-  compactor: "fixture" | "anthropic";
+  compactor: "fixture" | "anthropic" | "github-models";
+  model?: string;
+  trials?: number;
+  resume?: boolean;
+  behavioralReplay?: BehavioralReplayConfig;
   output: string;
   generatedAt?: string;
+}
+
+export interface BehavioralCheck {
+  id: string;
+  passed: boolean;
+  expected: string | boolean;
+  actual: unknown;
+}
+
+export interface BehavioralReplayResult {
+  output: string;
+  checksPassed: number;
+  checksTotal: number;
+  checks: BehavioralCheck[];
+  usage: CompactionUsage;
 }
 
 export interface RunResult {
   strategy: string;
   activePercent: number;
+  trial: number;
   budget: Budget;
   finalContextTokens: number;
   peakContextTokens: number;
@@ -142,6 +170,7 @@ export interface RunResult {
   probesTotal: number;
   probes: ProbeResult[];
   memoryIntegrity: MemoryIntegrityResult | null;
+  behavioralReplay: BehavioralReplayResult | null;
 }
 
 export interface ExperimentResult {
