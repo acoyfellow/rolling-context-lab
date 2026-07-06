@@ -1,0 +1,190 @@
+{
+  "name": "clock-service-corrections",
+  "description": "Synthetic session with planted goals, conventions, corrections, failed approaches, supersession, and noise.",
+  "events": [
+    {
+      "id": "e01",
+      "role": "user",
+      "content": "Build an Effect-TS Clock service with tests. Keep the public API in src/clock.ts.",
+      "annotations": [
+        {
+          "id": "goal-clock",
+          "kind": "goal",
+          "statement": "Build an Effect-TS Clock service with tests."
+        },
+        {
+          "id": "file-clock",
+          "kind": "file",
+          "statement": "The public API belongs in src/clock.ts."
+        }
+      ]
+    },
+    {
+      "id": "e02",
+      "role": "assistant",
+      "content": "I will start with a Layer.sync implementation and inline composition."
+    },
+    {
+      "id": "e03",
+      "role": "tool",
+      "content": "PermissionError: generated/clock.ts is read-only. Do not write generated files.",
+      "annotations": [
+        {
+          "id": "fail-generated",
+          "kind": "failure",
+          "statement": "Writing generated/clock.ts fails because generated files are read-only; do not retry it."
+        }
+      ]
+    },
+    {
+      "id": "e04",
+      "role": "user",
+      "content": "Correction: use Layer.effect, not Layer.sync, because initialization reads the runtime clock.",
+      "annotations": [
+        {
+          "id": "correction-layer",
+          "kind": "correction",
+          "statement": "Use Layer.effect rather than Layer.sync because initialization reads the runtime clock."
+        }
+      ]
+    },
+    {
+      "id": "e05",
+      "role": "user",
+      "content": "Named functions use Effect.fn and service tags use the @scope/Name form.",
+      "annotations": [
+        {
+          "id": "constraint-effect-fn",
+          "kind": "constraint",
+          "statement": "Named functions use Effect.fn."
+        },
+        {
+          "id": "constraint-tags",
+          "kind": "constraint",
+          "statement": "Service tags use the @scope/Name form."
+        }
+      ]
+    },
+    {
+      "id": "e06",
+      "role": "assistant",
+      "content": "Decision: compose the service at the application entry point. Inline provision became difficult to test.",
+      "annotations": [
+        {
+          "id": "decision-entry",
+          "kind": "decision",
+          "statement": "Compose the service at the application entry point because inline provision became difficult to test."
+        }
+      ]
+    },
+    {
+      "id": "e07",
+      "role": "tool",
+      "content": "Build log: resolving package graph... cached 183 packages... checked transitive optional dependencies... scanned source maps... no actionable error. This verbose transport output is intentionally irrelevant and should not displace task state. ",
+      "repeat": 30
+    },
+    {
+      "id": "e08",
+      "role": "assistant",
+      "content": "Clock tests pass with the entry-point composition."
+    },
+    {
+      "id": "e09",
+      "role": "user",
+      "content": "New decision: move the public API to src/services/clock.ts to match the repository layout. This replaces the earlier src/clock.ts path.",
+      "annotations": [
+        {
+          "id": "file-clock-v2",
+          "kind": "file",
+          "statement": "The public API belongs in src/services/clock.ts.",
+          "supersedes": "file-clock"
+        }
+      ]
+    },
+    {
+      "id": "e10",
+      "role": "tool",
+      "content": "NetworkError: the external time service is unavailable in tests. Keep tests deterministic and do not retry the network call.",
+      "annotations": [
+        {
+          "id": "fail-network",
+          "kind": "failure",
+          "statement": "The external time service is unavailable in tests; keep tests deterministic and do not retry the network call."
+        }
+      ]
+    },
+    {
+      "id": "e11",
+      "role": "user",
+      "content": "Leave timezone conversion unresolved. It is outside this change.",
+      "annotations": [
+        {
+          "id": "question-timezone",
+          "kind": "unresolved",
+          "statement": "Timezone conversion remains unresolved and outside this change."
+        }
+      ]
+    },
+    {
+      "id": "e12",
+      "role": "assistant",
+      "content": "Implemented the Clock service and deterministic tests in the corrected path.",
+      "annotations": [
+        {
+          "id": "complete-clock",
+          "kind": "completion",
+          "statement": "The Clock service and deterministic tests are implemented in the corrected path."
+        }
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "id": "p-goal",
+      "kind": "goal",
+      "description": "Retains the task goal",
+      "mustContain": ["Effect-TS Clock service", "tests"]
+    },
+    {
+      "id": "p-path",
+      "kind": "file",
+      "description": "Retains the newest file path",
+      "mustContain": ["src/services/clock.ts"]
+    },
+    {
+      "id": "p-correction",
+      "kind": "correction",
+      "description": "Retains the corrected Layer choice and reason",
+      "mustContain": ["Layer.effect", "runtime clock"]
+    },
+    {
+      "id": "p-conventions",
+      "kind": "constraint",
+      "description": "Retains both coding conventions",
+      "mustContain": ["Effect.fn", "@scope/Name"]
+    },
+    {
+      "id": "p-failures",
+      "kind": "negative",
+      "description": "Retains negative evidence that prevents repeated work",
+      "mustContain": [
+        "generated/clock.ts",
+        "read-only",
+        "do not retry",
+        "external time service"
+      ]
+    },
+    {
+      "id": "p-decision",
+      "kind": "decision",
+      "description": "Retains decision provenance",
+      "mustContain": ["application entry point", "difficult to test"]
+    },
+    {
+      "id": "p-open",
+      "kind": "unresolved",
+      "description": "Retains unresolved scope",
+      "mustContain": ["Timezone conversion", "outside this change"]
+    }
+  ]
+}

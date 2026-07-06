@@ -1,0 +1,53 @@
+import { describe, expect, test } from "bun:test";
+import { FixtureCompactor } from "../src/compactors/fixture";
+import { RollingSummaryStrategy } from "../src/strategies/rolling";
+import { StructuredMemoryStrategy } from "../src/strategies/structured";
+import { makeBudget } from "../src/tokens";
+import type { AgentEvent, ContextStrategy } from "../src/types";
+
+const events: AgentEvent[] = [
+  {
+    id: "old",
+    role: "user",
+    content: "Remember the cobalt constraint. ".repeat(20),
+    annotations: [
+      {
+        id: "constraint-cobalt",
+        kind: "constraint",
+        statement: "The constraint is cobalt.",
+      },
+    ],
+  },
+  {
+    id: "new",
+    role: "user",
+    content: "Continue with the current task.",
+  },
+];
+
+async function run(strategy: ContextStrategy) {
+  const budget = makeBudget(1000, 20, 10);
+  const compactor = new FixtureCompactor();
+  let state = strategy.initialize();
+  for (const event of events) {
+    state = await strategy.ingest(state, event, budget, compactor);
+  }
+  return { state, rendered: strategy.render(state, budget) };
+}
+
+describe("bounded strategies", () => {
+  for (const strategy of [
+    new RollingSummaryStrategy(),
+    new StructuredMemoryStrategy(),
+  ]) {
+    test(`${strategy.name} preserves state without exposing evicted raw events`, async () => {
+      const { state, rendered } = await run(strategy);
+      expect(rendered.estimatedTokens).toBeLessThanOrEqual(200);
+      expect(
+        rendered.messages.map((event) => event.content).join("\n"),
+      ).toContain("cobalt");
+      expect(rendered.exposedEventIds).not.toContain("old");
+      expect(state.evictedEventIds).toContain("old");
+    });
+  }
+});

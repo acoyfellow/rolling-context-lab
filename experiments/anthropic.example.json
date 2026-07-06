@@ -1,0 +1,10 @@
+{
+  "name": "anthropic-retention-example",
+  "fixture": "fixtures/coding-session.json",
+  "modelWindowTokens": 1000000,
+  "activePercents": [5, 25, 75],
+  "recentTailPercent": 25,
+  "strategies": ["full", "threshold", "rolling", "structured"],
+  "compactor": "anthropic",
+  "output": "results/anthropic.local.json"
+}

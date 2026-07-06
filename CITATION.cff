@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: rolling-context-lab
+message: "If this harness supports published work, cite the repository version and the exact experiment artifact."
+type: software
+authors:
+  - family-names: Coeyman
+    given-names: Jordan
+license: MIT
+version: 0.1.0
+date-released: 2026-07-06
+repository-code: "https://github.com/acoyfellow/rolling-context-lab"

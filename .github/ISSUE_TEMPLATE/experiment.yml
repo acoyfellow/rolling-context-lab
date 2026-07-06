@@ -1,0 +1,32 @@
+name: Experiment proposal
+description: Propose a falsifiable context-compaction experiment
+title: "experiment: "
+labels: [experiment]
+body:
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Falsifiable hypothesis
+    validations:
+      required: true
+  - type: textarea
+    id: controls
+    attributes:
+      label: Controls and variables
+      description: Separate active budget, memory budget, update cadence, model, and task.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Measurements and stop rule
+      description: State how success, cost, variance, and failure will be recorded.
+    validations:
+      required: true
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Data and privacy
+      description: Confirm the fixture can be published or describe a synthetic replacement.
+    validations:
+      required: true

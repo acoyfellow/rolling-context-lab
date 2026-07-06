@@ -1,0 +1,1577 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-06T00:00:00.000Z",
+  "config": {
+    "name": "offline-smoke",
+    "fixture": "fixtures/coding-session.json",
+    "modelWindowTokens": 20000,
+    "activePercents": [
+      5,
+      25,
+      75,
+      100
+    ],
+    "recentTailPercent": 25,
+    "strategies": [
+      "full",
+      "threshold",
+      "rolling",
+      "structured"
+    ],
+    "compactor": "fixture",
+    "output": "results/smoke.latest.json",
+    "generatedAt": "2026-07-06T00:00:00.000Z"
+  },
+  "disclosure": "Offline plumbing check using fixture annotations as an oracle. These scores are not model-quality benchmark results.",
+  "runs": [
+    {
+      "strategy": "full-context",
+      "activePercent": 5,
+      "budget": {
+        "modelWindowTokens": 20000,
+        "activePercent": 5,
+        "activeTokens": 1000,
+        "recentTailTokens": 250
+      },
+      "finalContextTokens": 2084,
+      "peakContextTokens": 2084,
+      "exposedRawEvents": 12,
+      "evictedEvents": 0,
+      "compactionUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null
+    },
+    {
+      "strategy": "full-context",
+      "activePercent": 25,
+      "budget": {
+        "modelWindowTokens": 20000,
+        "activePercent": 25,
+        "activeTokens": 5000,
+        "recentTailTokens": 1250
+      },
+      "finalContextTokens": 2084,
+      "peakContextTokens": 2084,
+      "exposedRawEvents": 12,
+      "evictedEvents": 0,
+      "compactionUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null
+    },
+    {
+      "strategy": "full-context",
+      "activePercent": 75,
+      "budget": {
+        "modelWindowTokens": 20000,
+        "activePercent": 75,
+        "activeTokens": 15000,
+        "recentTailTokens": 3750
+      },
+      "finalContextTokens": 2084,
+      "peakContextTokens": 2084,
+      "exposedRawEvents": 12,
+      "evictedEvents": 0,
+      "compactionUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null
+    },
+    {
+      "strategy": "full-context",
+      "activePercent": 100,
+      "budget": {
+        "modelWindowTokens": 20000,
+        "activePercent": 100,
+        "activeTokens": 20000,
+        "recentTailTokens": 5000
+      },
+      "finalContextTokens": 2084,
+      "peakContextTokens": 2084,
+      "exposedRawEvents": 12,
+      "evictedEvents": 0,
+      "compactionUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null
+    },
+    {
+      "strategy": "threshold-summary",
+      "activePercent": 5,
+      "budget": {
+        "modelWindowTokens": 20000,
+        "activePercent": 5,
+        "activeTokens": 1000,
+        "recentTailTokens": 250
+      },
+      "finalContextTokens": 307,
+      "peakContextTokens": 307,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 1,
+        "inputTokens": 1949,
+        "outputTokens": 178
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": {
+        "unsupportedMemoryItems": [],
+        "supersessionErrors": [
+          "file-clock"
+        ]
+      }
+    },
+    {
+      "strategy": "threshold-summary",
+      "activePercent": 25,
+      "budget": {
+        "modelWindowTokens": 20000,
+        "activePercent": 25,
+        "activeTokens": 5000,
+        "recentTailTokens": 1250
+      },
+      "finalContextTokens": 2084,
+      "peakContextTokens": 2084,
+      "exposedRawEvents": 12,
+      "evictedEvents": 0,
+      "compactionUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null
+    },
+    {
+      "strategy": "threshold-summary",
+      "activePercent": 75,
+      "budget": {
+        "modelWindowTokens": 20000,
+        "activePercent": 75,
+        "activeTokens": 15000,
+        "recentTailTokens": 3750
+      },
+      "finalContextTokens": 2084,
+      "peakContextTokens": 2084,
+      "exposedRawEvents": 12,
+      "evictedEvents": 0,
+      "compactionUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null
+    },
+    {
+      "strategy": "threshold-summary",
+      "activePercent": 100,
+      "budget": {
+        "modelWindowTokens": 20000,
+        "activePercent": 100,
+        "activeTokens": 20000,
+        "recentTailTokens": 5000
+      },
+      "finalContextTokens": 2084,
+      "peakContextTokens": 2084,
+      "exposedRawEvents": 12,
+      "evictedEvents": 0,
+      "compactionUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null
+    },
+    {
+      "strategy": "rolling-summary",
+      "activePercent": 5,
+      "budget": {
+        "modelWindowTokens": 20000,
+        "activePercent": 5,
+        "activeTokens": 1000,
+        "recentTailTokens": 250
+      },
+      "finalContextTokens": 405,
+      "peakContextTokens": 405,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 3631,
+        "outputTokens": 1842
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": {
+        "unsupportedMemoryItems": [],
+        "supersessionErrors": []
+      }
+    },
+    {
+      "strategy": "rolling-summary",
+      "activePercent": 25,
+      "budget": {
+        "modelWindowTokens": 20000,
+        "activePercent": 25,
+        "activeTokens": 5000,
+        "recentTailTokens": 1250
+      },
+      "finalContextTokens": 405,
+      "peakContextTokens": 405,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 3631,
+        "outputTokens": 1842
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": {
+        "unsupportedMemoryItems": [],
+        "supersessionErrors": []
+      }
+    },
+    {
+      "strategy": "rolling-summary",
+      "activePercent": 75,
+      "budget": {
+        "modelWindowTokens": 20000,
+        "activePercent": 75,
+        "activeTokens": 15000,
+        "recentTailTokens": 3750
+      },
+      "finalContextTokens": 2366,
+      "peakContextTokens": 2366,
+      "exposedRawEvents": 12,
+      "evictedEvents": 0,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 3631,
+        "outputTokens": 1842
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": {
+        "unsupportedMemoryItems": [],
+        "supersessionErrors": []
+      }
+    },
+    {
+      "strategy": "rolling-summary",
+      "activePercent": 100,
+      "budget": {
+        "modelWindowTokens": 20000,
+        "activePercent": 100,
+        "activeTokens": 20000,
+        "recentTailTokens": 5000
+      },
+      "finalContextTokens": 2366,
+      "peakContextTokens": 2366,
+      "exposedRawEvents": 12,
+      "evictedEvents": 0,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 3631,
+        "outputTokens": 1842
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": {
+        "unsupportedMemoryItems": [],
+        "supersessionErrors": []
+      }
+    },
+    {
+      "strategy": "structured-memory",
+      "activePercent": 5,
+      "budget": {
+        "modelWindowTokens": 20000,
+        "activePercent": 5,
+        "activeTokens": 1000,
+        "recentTailTokens": 250
+      },
+      "finalContextTokens": 782,
+      "peakContextTokens": 782,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 2068,
+        "outputTokens": 1842
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": {
+        "unsupportedMemoryItems": [],
+        "supersessionErrors": []
+      }
+    },
+    {
+      "strategy": "structured-memory",
+      "activePercent": 25,
+      "budget": {
+        "modelWindowTokens": 20000,
+        "activePercent": 25,
+        "activeTokens": 5000,
+        "recentTailTokens": 1250
+      },
+      "finalContextTokens": 782,
+      "peakContextTokens": 782,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 2068,
+        "outputTokens": 1842
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": {
+        "unsupportedMemoryItems": [],
+        "supersessionErrors": []
+      }
+    },
+    {
+      "strategy": "structured-memory",
+      "activePercent": 75,
+      "budget": {
+        "modelWindowTokens": 20000,
+        "activePercent": 75,
+        "activeTokens": 15000,
+        "recentTailTokens": 3750
+      },
+      "finalContextTokens": 2743,
+      "peakContextTokens": 2743,
+      "exposedRawEvents": 12,
+      "evictedEvents": 0,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 2068,
+        "outputTokens": 1842
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": {
+        "unsupportedMemoryItems": [],
+        "supersessionErrors": []
+      }
+    },
+    {
+      "strategy": "structured-memory",
+      "activePercent": 100,
+      "budget": {
+        "modelWindowTokens": 20000,
+        "activePercent": 100,
+        "activeTokens": 20000,
+        "recentTailTokens": 5000
+      },
+      "finalContextTokens": 2743,
+      "peakContextTokens": 2743,
+      "exposedRawEvents": 12,
+      "evictedEvents": 0,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 2068,
+        "outputTokens": 1842
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": {
+        "unsupportedMemoryItems": [],
+        "supersessionErrors": []
+      }
+    }
+  ]
+}

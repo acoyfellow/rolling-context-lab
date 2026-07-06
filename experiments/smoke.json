@@ -1,0 +1,11 @@
+{
+  "name": "offline-smoke",
+  "fixture": "fixtures/coding-session.json",
+  "modelWindowTokens": 20000,
+  "activePercents": [5, 25, 75, 100],
+  "recentTailPercent": 25,
+  "strategies": ["full", "threshold", "rolling", "structured"],
+  "compactor": "fixture",
+  "output": "results/smoke.latest.json",
+  "generatedAt": "2026-07-06T00:00:00.000Z"
+}
