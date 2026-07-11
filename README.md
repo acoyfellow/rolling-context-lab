@@ -5,15 +5,36 @@ A reproducible lab for measuring what happens when an agent continuously replace
 Most context compaction waits until a conversation approaches the model window, then summarizes a large block at once. This project tests the inverse: update a compact representation throughout the run and keep only a small recent raw tail.
 
 ```text
-raw event log ──▶ context strategy ──▶ bounded model context
-      │                  │
-      │                  ├── full history
-      │                  ├── threshold summary
-      │                  ├── rolling summary
-      │                  └── structured rolling memory + raw tail
-      │
-      └── evaluator only (never silently leaked back to a bounded strategy)
+recorded event log ──▶ context strategy ──▶ final bounded context
+                              │                       │
+                              │                       └──▶ evaluator / judge
+                              │                              (benchmark only)
+                              ├── full history: no compactor calls
+                              ├── threshold: call on overflow
+                              ├── rolling: call after every event
+                              └── structured: call after every event
 ```
+
+## Model calls: two roles, not simply 2×
+
+A model-based experiment can have a **compactor model** and an independent **evaluator/judge model**, but that does not mean every trial makes two calls:
+
+| Strategy                         | Compactor calls during one trajectory | Final model-evaluator calls (when enabled) |
+| -------------------------------- | ------------------------------------: | -----------------------------------------: |
+| `full-context`                   |                                     0 |                                          1 |
+| recency-only control             |                                     0 |                                          1 |
+| `threshold-summary`              | On budget overflow—often one or a few |                                          1 |
+| fresh-context/checkpoint control |                    On each checkpoint |                                          1 |
+| `rolling-summary`                |                        Once per event |                                          1 |
+| `structured-memory`              |                        Once per event |                                          1 |
+
+For example, a 56-event rolling-summary trial normally makes 56 compactor calls and one final judge call—not two calls total. Purely deterministic/offline evaluations make zero judge-model calls.
+
+The event trajectory is recorded before the trial; the lab does not pay a model to regenerate every conversation turn. The final evaluator reads the context produced by the strategy and answers recovery or continuation questions. Deterministic ground truth—never the judge's opinion—determines the score. Invalid model output can cause bounded retries, which are included in usage and failure reporting.
+
+The two model roles are selected independently in cross-family experiments. A cell is `(compactor model, judge model, strategy, trajectory, trial)`, so an OpenAI compactor can be evaluated by Anthropic or Google rather than only grading its own output style. Same-family cells remain as controls.
+
+**Deployment cost and benchmark cost are reported separately.** The judge is measurement overhead and would not be part of a production context manager. Production context-management cost is the compactor calls; normal application/agent model calls are outside this comparison.
 
 ## Status
 
