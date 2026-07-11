@@ -1,4 +1,5 @@
-import { callGitHubModel } from "../providers/github-models";
+import { callGatewayModel } from "../providers/cloudflare-gateway";
+import { addUsage, EMPTY_USAGE } from "../strategies/helpers";
 import type {
   CompactionRequest,
   CompactionResult,
@@ -23,20 +24,20 @@ function parseMemory(text: string): StructuredMemory {
     value = JSON.parse(cleaned) as StructuredMemory;
   } catch (error) {
     throw new Error(
-      `GitHub Models returned invalid structured memory JSON: ${cleaned.slice(0, 500)}`,
+      `Cloudflare gateway returned invalid structured memory JSON: ${cleaned.slice(0, 500)}`,
       { cause: error },
     );
   }
   if (!Array.isArray(value.items)) {
     throw new Error(
-      "GitHub Models structured compactor returned no items array",
+      "Cloudflare gateway structured compactor returned no items array",
     );
   }
   return value;
 }
 
-export class GitHubModelsCompactor implements Compactor {
-  readonly name = "github-models";
+export class CloudflareGatewayCompactor implements Compactor {
+  readonly name = "cloudflare-gateway";
 
   constructor(
     private readonly token: string,
@@ -53,16 +54,11 @@ export class GitHubModelsCompactor implements Compactor {
       role,
       content,
     }));
-    let usage = {
-      calls: 0,
-      inputTokens: 0,
-      outputTokens: 0,
-      models: [] as string[],
-    };
+    let usage = EMPTY_USAGE;
     let lastError: Error | undefined;
 
     for (let attempt = 0; attempt < (structured ? 3 : 1); attempt += 1) {
-      const result = await callGitHubModel({
+      const result = await callGatewayModel({
         token: this.token,
         model: this.model,
         messages: [
@@ -75,16 +71,12 @@ export class GitHubModelsCompactor implements Compactor {
             content: JSON.stringify({ previous, newEvents: events }),
           },
         ],
-        maxTokens: 2500,
-        temperature: 0.2,
+        // Reasoning models spend part of the budget on hidden reasoning tokens,
+        // so the visible-output budget must be generous.
+        maxTokens: 8000,
         json: structured,
       });
-      usage = {
-        calls: usage.calls + result.usage.calls,
-        inputTokens: usage.inputTokens + result.usage.inputTokens,
-        outputTokens: usage.outputTokens + result.usage.outputTokens,
-        models: [...new Set([...usage.models, ...(result.usage.models ?? [])])],
-      };
+      usage = addUsage(usage, result.usage);
 
       if (!structured) return { summary: result.text, usage };
       try {

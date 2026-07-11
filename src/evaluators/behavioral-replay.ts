@@ -1,4 +1,4 @@
-import { callGitHubModel } from "../providers/github-models";
+import { callGatewayModel } from "../providers/cloudflare-gateway";
 import type {
   BehavioralCheck,
   BehavioralReplayConfig,
@@ -25,7 +25,7 @@ function parseJson(text: string): ReplayDecision {
     return JSON.parse(cleaned) as ReplayDecision;
   } catch (error) {
     throw new Error(
-      `GitHub Models returned invalid behavioral replay JSON: ${cleaned.slice(0, 500)}`,
+      `Cloudflare gateway returned invalid behavioral replay JSON: ${cleaned.slice(0, 500)}`,
       { cause: error },
     );
   }
@@ -76,11 +76,10 @@ export async function runBehavioralReplay(input: {
   let lastError: Error | undefined;
 
   for (let attempt = 0; attempt < 3; attempt += 1) {
-    const result = await callGitHubModel({
+    const result = await callGatewayModel({
       token: input.token,
       model: input.config.model,
       maxTokens: input.config.maxTokens,
-      temperature: 0,
       json: true,
       messages: [
         {

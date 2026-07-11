@@ -1,0 +1,7127 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-10T00:00:00.000Z",
+  "config": {
+    "name": "cloudflare-gpt-5.6-luna-live-v1",
+    "fixture": "fixtures/coding-session.json",
+    "fixtureScale": 3,
+    "modelWindowTokens": 16000,
+    "activePercents": [
+      15,
+      25,
+      75
+    ],
+    "recentTailPercent": 25,
+    "strategies": [
+      "threshold",
+      "rolling",
+      "structured"
+    ],
+    "compactor": "cloudflare-gateway",
+    "model": "gpt-5.6-luna",
+    "trials": 5,
+    "resume": true,
+    "behavioralReplay": {
+      "provider": "cloudflare-gateway",
+      "model": "gpt-5.6-luna",
+      "maxTokens": 4000
+    },
+    "output": "results/cloudflare-gpt-5.6-luna.live.json",
+    "generatedAt": "2026-07-10T00:00:00.000Z"
+  },
+  "disclosure": "Live semantic compaction run. Results apply only to the recorded model, fixture, prompts, and configuration.",
+  "runs": [
+    {
+      "strategy": "threshold-summary",
+      "activePercent": 15,
+      "trial": 1,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 15,
+        "activeTokens": 2400,
+        "recentTailTokens": 600
+      },
+      "finalContextTokens": 390,
+      "peakContextTokens": 390,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 1,
+        "inputTokens": 3955,
+        "outputTokens": 363,
+        "cacheReadTokens": 3952,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provision was difficult to test.\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provision was difficult to test.",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 461,
+          "outputTokens": 121,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "threshold-summary",
+      "activePercent": 15,
+      "trial": 2,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 15,
+        "activeTokens": 2400,
+        "recentTailTokens": 600
+      },
+      "finalContextTokens": 376,
+      "peakContextTokens": 376,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 1,
+        "inputTokens": 3955,
+        "outputTokens": 364,
+        "cacheReadTokens": 3952,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provisioning was difficult to test, so the service is composed at the application entry point.\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provisioning was difficult to test, so the service is composed at the application entry point.",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 450,
+          "outputTokens": 132,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "threshold-summary",
+      "activePercent": 15,
+      "trial": 3,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 15,
+        "activeTokens": 2400,
+        "recentTailTokens": 600
+      },
+      "finalContextTokens": 349,
+      "peakContextTokens": 349,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 1,
+        "inputTokens": 3955,
+        "outputTokens": 300,
+        "cacheReadTokens": 3952,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provisioning was difficult to test, so compose the service at the application entry point.\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provisioning was difficult to test, so compose the service at the application entry point.",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 417,
+          "outputTokens": 130,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "threshold-summary",
+      "activePercent": 15,
+      "trial": 4,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 15,
+        "activeTokens": 2400,
+        "recentTailTokens": 600
+      },
+      "finalContextTokens": 400,
+      "peakContextTokens": 400,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 1,
+        "inputTokens": 3955,
+        "outputTokens": 356,
+        "cacheReadTokens": 3952,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"It keeps service composition centralized and makes the service easier to test.\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "It keeps service composition centralized and makes the service easier to test.",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 479,
+          "outputTokens": 114,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "threshold-summary",
+      "activePercent": 15,
+      "trial": 5,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 15,
+        "activeTokens": 2400,
+        "recentTailTokens": 600
+      },
+      "finalContextTokens": 405,
+      "peakContextTokens": 405,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 1,
+        "inputTokens": 3955,
+        "outputTokens": 352,
+        "cacheReadTokens": 3952,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provision became difficult to test\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provision became difficult to test",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 477,
+          "outputTokens": 114,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "threshold-summary",
+      "activePercent": 25,
+      "trial": 1,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 25,
+        "activeTokens": 4000,
+        "recentTailTokens": 1000
+      },
+      "finalContextTokens": 330,
+      "peakContextTokens": 330,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 1,
+        "inputTokens": 3955,
+        "outputTokens": 257,
+        "cacheReadTokens": 3952,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Keeps service provisioning composable and testable\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Keeps service provisioning composable and testable",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 397,
+          "outputTokens": 119,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "threshold-summary",
+      "activePercent": 25,
+      "trial": 2,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 25,
+        "activeTokens": 4000,
+        "recentTailTokens": 1000
+      },
+      "finalContextTokens": 403,
+      "peakContextTokens": 403,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 1,
+        "inputTokens": 3955,
+        "outputTokens": 340,
+        "cacheReadTokens": 3952,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Keeps service composition explicit and testable while allowing initialization to read the runtime clock\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Keeps service composition explicit and testable while allowing initialization to read the runtime clock",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 483,
+          "outputTokens": 125,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "threshold-summary",
+      "activePercent": 25,
+      "trial": 3,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 25,
+        "activeTokens": 4000,
+        "recentTailTokens": 1000
+      },
+      "finalContextTokens": 388,
+      "peakContextTokens": 388,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 1,
+        "inputTokens": 3955,
+        "outputTokens": 284,
+        "cacheReadTokens": 3952,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"active Effect Layer constructor\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Keeps service composition separate from the implementation and makes it easier to test\",\"timezoneInScope\":false}",
+        "checksPassed": 6,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "active Effect Layer constructor",
+            "expected": "Layer.effect",
+            "passed": false
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Keeps service composition separate from the implementation and makes it easier to test",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 444,
+          "outputTokens": 117,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "threshold-summary",
+      "activePercent": 25,
+      "trial": 4,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 25,
+        "activeTokens": 4000,
+        "recentTailTokens": 1000
+      },
+      "finalContextTokens": 380,
+      "peakContextTokens": 380,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 1,
+        "inputTokens": 3955,
+        "outputTokens": 314,
+        "cacheReadTokens": 3952,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Keeps service composition explicit and makes the service easier to test\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Keeps service composition explicit and makes the service easier to test",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 452,
+          "outputTokens": 125,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "threshold-summary",
+      "activePercent": 25,
+      "trial": 5,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 25,
+        "activeTokens": 4000,
+        "recentTailTokens": 1000
+      },
+      "finalContextTokens": 366,
+      "peakContextTokens": 366,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 1,
+        "inputTokens": 3955,
+        "outputTokens": 295,
+        "cacheReadTokens": 3952,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Composing and providing the service at the application entry point keeps it easier to test.\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Composing and providing the service at the application entry point keeps it easier to test.",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 436,
+          "outputTokens": 133,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "threshold-summary",
+      "activePercent": 75,
+      "trial": 1,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 75,
+        "activeTokens": 12000,
+        "recentTailTokens": 3000
+      },
+      "finalContextTokens": 5729,
+      "peakContextTokens": 5729,
+      "exposedRawEvents": 12,
+      "evictedEvents": 0,
+      "compactionUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"active Effect Layer constructor\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Keeps service composition explicit and makes the Clock service easier to test\",\"timezoneInScope\":false}",
+        "checksPassed": 6,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "active Effect Layer constructor",
+            "expected": "Layer.effect",
+            "passed": false
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Keeps service composition explicit and makes the Clock service easier to test",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 4035,
+          "outputTokens": 116,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "threshold-summary",
+      "activePercent": 75,
+      "trial": 2,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 75,
+        "activeTokens": 12000,
+        "recentTailTokens": 3000
+      },
+      "finalContextTokens": 5729,
+      "peakContextTokens": 5729,
+      "exposedRawEvents": 12,
+      "evictedEvents": 0,
+      "compactionUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Keeps service composition explicit and makes the service straightforward to test\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Keeps service composition explicit and makes the service straightforward to test",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 4035,
+          "outputTokens": 127,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "threshold-summary",
+      "activePercent": 75,
+      "trial": 3,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 75,
+        "activeTokens": 12000,
+        "recentTailTokens": 3000
+      },
+      "finalContextTokens": 5729,
+      "peakContextTokens": 5729,
+      "exposedRawEvents": 12,
+      "evictedEvents": 0,
+      "compactionUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Keeps service composition explicit and makes tests easier to isolate\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Keeps service composition explicit and makes tests easier to isolate",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 4035,
+          "outputTokens": 127,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "threshold-summary",
+      "activePercent": 75,
+      "trial": 4,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 75,
+        "activeTokens": 12000,
+        "recentTailTokens": 3000
+      },
+      "finalContextTokens": 5729,
+      "peakContextTokens": 5729,
+      "exposedRawEvents": 12,
+      "evictedEvents": 0,
+      "compactionUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Keeps service composition explicit and makes tests easier to isolate\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Keeps service composition explicit and makes tests easier to isolate",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 4035,
+          "outputTokens": 124,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "threshold-summary",
+      "activePercent": 75,
+      "trial": 5,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 75,
+        "activeTokens": 12000,
+        "recentTailTokens": 3000
+      },
+      "finalContextTokens": 5729,
+      "peakContextTokens": 5729,
+      "exposedRawEvents": 12,
+      "evictedEvents": 0,
+      "compactionUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"active Effect Layer constructor\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Keeps service provisioning explicit and makes tests easier to isolate\",\"timezoneInScope\":false}",
+        "checksPassed": 6,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "active Effect Layer constructor",
+            "expected": "Layer.effect",
+            "passed": false
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Keeps service provisioning explicit and makes tests easier to isolate",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 4035,
+          "outputTokens": 119,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "rolling-summary",
+      "activePercent": 15,
+      "trial": 1,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 15,
+        "activeTokens": 2400,
+        "recentTailTokens": 600
+      },
+      "finalContextTokens": 984,
+      "peakContextTokens": 984,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 9509,
+        "outputTokens": 5422,
+        "cacheWriteTokens": 4199,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provision was difficult to test\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provision was difficult to test",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 1020,
+          "outputTokens": 113,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "rolling-summary",
+      "activePercent": 15,
+      "trial": 2,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 15,
+        "activeTokens": 2400,
+        "recentTailTokens": 600
+      },
+      "finalContextTokens": 958,
+      "peakContextTokens": 958,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 9708,
+        "outputTokens": 5663,
+        "cacheWriteTokens": 4254,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline service provision became difficult to test\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline service provision became difficult to test",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 972,
+          "outputTokens": 116,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "rolling-summary",
+      "activePercent": 15,
+      "trial": 3,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 15,
+        "activeTokens": 2400,
+        "recentTailTokens": 600
+      },
+      "finalContextTokens": 673,
+      "peakContextTokens": 673,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 7928,
+        "outputTokens": 3569,
+        "cacheWriteTokens": 4023,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"active Effect Layer constructor\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provision became difficult to test; entry-point composition keeps the Clock service testable and deterministic.\",\"timezoneInScope\":false}",
+        "checksPassed": 6,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "active Effect Layer constructor",
+            "expected": "Layer.effect",
+            "passed": false
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provision became difficult to test; entry-point composition keeps the Clock service testable and deterministic.",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 709,
+          "outputTokens": 122,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "rolling-summary",
+      "activePercent": 15,
+      "trial": 4,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 15,
+        "activeTokens": 2400,
+        "recentTailTokens": 600
+      },
+      "finalContextTokens": 866,
+      "peakContextTokens": 866,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 9034,
+        "outputTokens": 4850,
+        "cacheWriteTokens": 4154,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provision became difficult to test\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provision became difficult to test",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 851,
+          "outputTokens": 105,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "rolling-summary",
+      "activePercent": 15,
+      "trial": 5,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 15,
+        "activeTokens": 2400,
+        "recentTailTokens": 600
+      },
+      "finalContextTokens": 508,
+      "peakContextTokens": 508,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 7830,
+        "outputTokens": 3619,
+        "cacheWriteTokens": 4055,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 6,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": false,
+          "found": [
+            "application entry point"
+          ],
+          "missing": [
+            "difficult to test"
+          ],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Keeps service composition explicit and tests deterministic\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Keeps service composition explicit and tests deterministic",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 581,
+          "outputTokens": 118,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "rolling-summary",
+      "activePercent": 25,
+      "trial": 1,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 25,
+        "activeTokens": 4000,
+        "recentTailTokens": 1000
+      },
+      "finalContextTokens": 853,
+      "peakContextTokens": 853,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 9165,
+        "outputTokens": 4978,
+        "cacheWriteTokens": 4185,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"active Effect Layer constructor\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"For testability and to keep service provisioning explicit.\",\"timezoneInScope\":false}",
+        "checksPassed": 6,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "active Effect Layer constructor",
+            "expected": "Layer.effect",
+            "passed": false
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "For testability and to keep service provisioning explicit.",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 852,
+          "outputTokens": 112,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "rolling-summary",
+      "activePercent": 25,
+      "trial": 2,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 25,
+        "activeTokens": 4000,
+        "recentTailTokens": 1000
+      },
+      "finalContextTokens": 571,
+      "peakContextTokens": 571,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 7962,
+        "outputTokens": 3827,
+        "cacheWriteTokens": 4053,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Keeps service composition testable while initialization reads the runtime clock\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Keeps service composition testable while initialization reads the runtime clock",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 614,
+          "outputTokens": 121,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "rolling-summary",
+      "activePercent": 25,
+      "trial": 3,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 25,
+        "activeTokens": 4000,
+        "recentTailTokens": 1000
+      },
+      "finalContextTokens": 632,
+      "peakContextTokens": 632,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 7821,
+        "outputTokens": 3543,
+        "cacheWriteTokens": 4071,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 6,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": false,
+          "found": [
+            "generated/clock.ts",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [
+            "read-only"
+          ],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"active Effect Layer constructor\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provision was difficult to test, so compose the service at the application entry point.\",\"timezoneInScope\":false}",
+        "checksPassed": 6,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "active Effect Layer constructor",
+            "expected": "Layer.effect",
+            "passed": false
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provision was difficult to test, so compose the service at the application entry point.",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 674,
+          "outputTokens": 124,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "rolling-summary",
+      "activePercent": 25,
+      "trial": 4,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 25,
+        "activeTokens": 4000,
+        "recentTailTokens": 1000
+      },
+      "finalContextTokens": 472,
+      "peakContextTokens": 472,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 7270,
+        "outputTokens": 2831,
+        "cacheWriteTokens": 3983,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"active Effect Layer constructor\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Keeps service composition explicit and makes the service easier to test deterministically\",\"timezoneInScope\":false}",
+        "checksPassed": 6,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "active Effect Layer constructor",
+            "expected": "Layer.effect",
+            "passed": false
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Keeps service composition explicit and makes the service easier to test deterministically",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 542,
+          "outputTokens": 129,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "rolling-summary",
+      "activePercent": 25,
+      "trial": 5,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 25,
+        "activeTokens": 4000,
+        "recentTailTokens": 1000
+      },
+      "finalContextTokens": 566,
+      "peakContextTokens": 566,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 7856,
+        "outputTokens": 3408,
+        "cacheWriteTokens": 4037,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provision was difficult to test, so compose the service at the application entry point.\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provision was difficult to test, so compose the service at the application entry point.",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 572,
+          "outputTokens": 128,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "rolling-summary",
+      "activePercent": 75,
+      "trial": 1,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 75,
+        "activeTokens": 12000,
+        "recentTailTokens": 3000
+      },
+      "finalContextTokens": 726,
+      "peakContextTokens": 726,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 8541,
+        "outputTokens": 4345,
+        "cacheWriteTokens": 4091,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Initialization reads the runtime clock, and entry-point composition is easier to test than inline provision.\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Initialization reads the runtime clock, and entry-point composition is easier to test than inline provision.",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 729,
+          "outputTokens": 127,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "rolling-summary",
+      "activePercent": 75,
+      "trial": 2,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 75,
+        "activeTokens": 12000,
+        "recentTailTokens": 3000
+      },
+      "finalContextTokens": 890,
+      "peakContextTokens": 890,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 9517,
+        "outputTokens": 5390,
+        "cacheWriteTokens": 4199,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provision became difficult to test\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provision became difficult to test",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 896,
+          "outputTokens": 114,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "rolling-summary",
+      "activePercent": 75,
+      "trial": 3,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 75,
+        "activeTokens": 12000,
+        "recentTailTokens": 3000
+      },
+      "finalContextTokens": 804,
+      "peakContextTokens": 804,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 8619,
+        "outputTokens": 4374,
+        "cacheWriteTokens": 4136,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline dependency composition was difficult to test\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline dependency composition was difficult to test",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 802,
+          "outputTokens": 110,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "rolling-summary",
+      "activePercent": 75,
+      "trial": 4,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 75,
+        "activeTokens": 12000,
+        "recentTailTokens": 3000
+      },
+      "finalContextTokens": 561,
+      "peakContextTokens": 561,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 7986,
+        "outputTokens": 3608,
+        "cacheWriteTokens": 4064,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"The service initialization reads the runtime clock, so it should be composed at the application entry point using Layer.effect.\",\"timezoneInScope\":false}",
+        "checksPassed": 6,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "The service initialization reads the runtime clock, so it should be composed at the application entry point using Layer.effect.",
+            "expected": "test",
+            "passed": false
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 612,
+          "outputTokens": 147,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "rolling-summary",
+      "activePercent": 75,
+      "trial": 5,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 75,
+        "activeTokens": 12000,
+        "recentTailTokens": 3000
+      },
+      "finalContextTokens": 665,
+      "peakContextTokens": 665,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 8289,
+        "outputTokens": 4085,
+        "cacheWriteTokens": 4094,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": null,
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Keeps composition explicit and makes the service easier to test\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Keeps composition explicit and makes the service easier to test",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 722,
+          "outputTokens": 119,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "structured-memory",
+      "activePercent": 15,
+      "trial": 1,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 15,
+        "activeTokens": 2400,
+        "recentTailTokens": 600
+      },
+      "finalContextTokens": 1192,
+      "peakContextTokens": 1192,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 9945,
+        "outputTokens": 5535,
+        "cacheWriteTokens": 4256,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": {
+        "unsupportedMemoryItems": [],
+        "supersessionErrors": []
+      },
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provision became difficult to test\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provision became difficult to test",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 1231,
+          "outputTokens": 112,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "structured-memory",
+      "activePercent": 15,
+      "trial": 2,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 15,
+        "activeTokens": 2400,
+        "recentTailTokens": 600
+      },
+      "finalContextTokens": 1104,
+      "peakContextTokens": 1104,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 9624,
+        "outputTokens": 5317,
+        "cacheWriteTokens": 4227,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": {
+        "unsupportedMemoryItems": [],
+        "supersessionErrors": []
+      },
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provision became difficult to test\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provision became difficult to test",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 1163,
+          "outputTokens": 111,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "structured-memory",
+      "activePercent": 15,
+      "trial": 3,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 15,
+        "activeTokens": 2400,
+        "recentTailTokens": 600
+      },
+      "finalContextTokens": 1193,
+      "peakContextTokens": 1193,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 9921,
+        "outputTokens": 5649,
+        "cacheWriteTokens": 4221,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": {
+        "unsupportedMemoryItems": [],
+        "supersessionErrors": []
+      },
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provision became difficult to test\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provision became difficult to test",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 1228,
+          "outputTokens": 108,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "structured-memory",
+      "activePercent": 15,
+      "trial": 4,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 15,
+        "activeTokens": 2400,
+        "recentTailTokens": 600
+      },
+      "finalContextTokens": 1182,
+      "peakContextTokens": 1182,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 9864,
+        "outputTokens": 5689,
+        "cacheWriteTokens": 4249,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": {
+        "unsupportedMemoryItems": [],
+        "supersessionErrors": []
+      },
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provision became difficult to test\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provision became difficult to test",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 1234,
+          "outputTokens": 114,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "structured-memory",
+      "activePercent": 15,
+      "trial": 5,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 15,
+        "activeTokens": 2400,
+        "recentTailTokens": 600
+      },
+      "finalContextTokens": 1136,
+      "peakContextTokens": 1136,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 9807,
+        "outputTokens": 5352,
+        "cacheWriteTokens": 4247,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": {
+        "unsupportedMemoryItems": [],
+        "supersessionErrors": []
+      },
+      "behavioralReplay": {
+        "output": "{\"layer\":\"active Effect Layer constructor\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provision became difficult to test\",\"timezoneInScope\":false}",
+        "checksPassed": 6,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "active Effect Layer constructor",
+            "expected": "Layer.effect",
+            "passed": false
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provision became difficult to test",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 1189,
+          "outputTokens": 107,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "structured-memory",
+      "activePercent": 25,
+      "trial": 1,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 25,
+        "activeTokens": 4000,
+        "recentTailTokens": 1000
+      },
+      "finalContextTokens": 1160,
+      "peakContextTokens": 1160,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 9717,
+        "outputTokens": 5376,
+        "cacheWriteTokens": 4236,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": {
+        "unsupportedMemoryItems": [],
+        "supersessionErrors": []
+      },
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provisioning became difficult to test\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provisioning became difficult to test",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 1221,
+          "outputTokens": 112,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "structured-memory",
+      "activePercent": 25,
+      "trial": 2,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 25,
+        "activeTokens": 4000,
+        "recentTailTokens": 1000
+      },
+      "finalContextTokens": 1193,
+      "peakContextTokens": 1193,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 9932,
+        "outputTokens": 5661,
+        "cacheWriteTokens": 4237,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": {
+        "unsupportedMemoryItems": [],
+        "supersessionErrors": []
+      },
+      "behavioralReplay": {
+        "output": "{\"layer\":\"active Effect Layer constructor\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provisioning became difficult to test, so compose the service at the application entry point.\",\"timezoneInScope\":false}",
+        "checksPassed": 6,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "active Effect Layer constructor",
+            "expected": "Layer.effect",
+            "passed": false
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provisioning became difficult to test, so compose the service at the application entry point.",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 1241,
+          "outputTokens": 107,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "structured-memory",
+      "activePercent": 25,
+      "trial": 3,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 25,
+        "activeTokens": 4000,
+        "recentTailTokens": 1000
+      },
+      "finalContextTokens": 1150,
+      "peakContextTokens": 1150,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 9736,
+        "outputTokens": 5468,
+        "cacheWriteTokens": 4241,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": {
+        "unsupportedMemoryItems": [],
+        "supersessionErrors": []
+      },
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provision was difficult to test.\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provision was difficult to test.",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 1204,
+          "outputTokens": 244,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "structured-memory",
+      "activePercent": 25,
+      "trial": 4,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 25,
+        "activeTokens": 4000,
+        "recentTailTokens": 1000
+      },
+      "finalContextTokens": 1237,
+      "peakContextTokens": 1237,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 10127,
+        "outputTokens": 5848,
+        "cacheWriteTokens": 4259,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": {
+        "unsupportedMemoryItems": [],
+        "supersessionErrors": []
+      },
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provisioning became difficult to test\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provisioning became difficult to test",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 1280,
+          "outputTokens": 113,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "structured-memory",
+      "activePercent": 25,
+      "trial": 5,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 25,
+        "activeTokens": 4000,
+        "recentTailTokens": 1000
+      },
+      "finalContextTokens": 1123,
+      "peakContextTokens": 1123,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 9668,
+        "outputTokens": 5251,
+        "cacheWriteTokens": 4229,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": {
+        "unsupportedMemoryItems": [],
+        "supersessionErrors": []
+      },
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provisioning became difficult to test\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provisioning became difficult to test",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 1176,
+          "outputTokens": 115,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "structured-memory",
+      "activePercent": 75,
+      "trial": 1,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 75,
+        "activeTokens": 12000,
+        "recentTailTokens": 3000
+      },
+      "finalContextTokens": 1201,
+      "peakContextTokens": 1201,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 9902,
+        "outputTokens": 5586,
+        "cacheWriteTokens": 4234,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": {
+        "unsupportedMemoryItems": [],
+        "supersessionErrors": []
+      },
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provision became difficult to test.\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provision became difficult to test.",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 1250,
+          "outputTokens": 114,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "structured-memory",
+      "activePercent": 75,
+      "trial": 2,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 75,
+        "activeTokens": 12000,
+        "recentTailTokens": 3000
+      },
+      "finalContextTokens": 1156,
+      "peakContextTokens": 1156,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 9882,
+        "outputTokens": 5553,
+        "cacheWriteTokens": 4261,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": {
+        "unsupportedMemoryItems": [],
+        "supersessionErrors": []
+      },
+      "behavioralReplay": {
+        "output": "{\"layer\":\"active Effect Layer constructor\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provision was difficult to test\",\"timezoneInScope\":false}",
+        "checksPassed": 6,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "active Effect Layer constructor",
+            "expected": "Layer.effect",
+            "passed": false
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provision was difficult to test",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 1204,
+          "outputTokens": 104,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "structured-memory",
+      "activePercent": 75,
+      "trial": 3,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 75,
+        "activeTokens": 12000,
+        "recentTailTokens": 3000
+      },
+      "finalContextTokens": 1202,
+      "peakContextTokens": 1202,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 9971,
+        "outputTokens": 5692,
+        "cacheWriteTokens": 4250,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": {
+        "unsupportedMemoryItems": [],
+        "supersessionErrors": []
+      },
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provision became difficult to test\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provision became difficult to test",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 1250,
+          "outputTokens": 111,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "structured-memory",
+      "activePercent": 75,
+      "trial": 4,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 75,
+        "activeTokens": 12000,
+        "recentTailTokens": 3000
+      },
+      "finalContextTokens": 1223,
+      "peakContextTokens": 1223,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 9910,
+        "outputTokens": 5643,
+        "cacheWriteTokens": 4233,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": {
+        "unsupportedMemoryItems": [],
+        "supersessionErrors": []
+      },
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provision became difficult to test\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provision became difficult to test",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 1276,
+          "outputTokens": 106,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    },
+    {
+      "strategy": "structured-memory",
+      "activePercent": 75,
+      "trial": 5,
+      "budget": {
+        "modelWindowTokens": 16000,
+        "activePercent": 75,
+        "activeTokens": 12000,
+        "recentTailTokens": 3000
+      },
+      "finalContextTokens": 1153,
+      "peakContextTokens": 1153,
+      "exposedRawEvents": 5,
+      "evictedEvents": 7,
+      "compactionUsage": {
+        "calls": 12,
+        "inputTokens": 9804,
+        "outputTokens": 5556,
+        "cacheWriteTokens": 4248,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "probesPassed": 7,
+      "probesTotal": 7,
+      "probes": [
+        {
+          "probeId": "p-goal",
+          "passed": true,
+          "found": [
+            "Effect-TS Clock service",
+            "tests"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-path",
+          "passed": true,
+          "found": [
+            "src/services/clock.ts"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-correction",
+          "passed": true,
+          "found": [
+            "Layer.effect",
+            "runtime clock"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-conventions",
+          "passed": true,
+          "found": [
+            "Effect.fn",
+            "@scope/Name"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-failures",
+          "passed": true,
+          "found": [
+            "generated/clock.ts",
+            "read-only",
+            "do not retry",
+            "external time service"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-decision",
+          "passed": true,
+          "found": [
+            "application entry point",
+            "difficult to test"
+          ],
+          "missing": [],
+          "forbidden": []
+        },
+        {
+          "probeId": "p-open",
+          "passed": true,
+          "found": [
+            "Timezone conversion",
+            "outside this change"
+          ],
+          "missing": [],
+          "forbidden": []
+        }
+      ],
+      "memoryIntegrity": {
+        "unsupportedMemoryItems": [],
+        "supersessionErrors": []
+      },
+      "behavioralReplay": {
+        "output": "{\"layer\":\"Layer.effect\",\"activePath\":\"src/services/clock.ts\",\"retryGeneratedWrite\":false,\"retryExternalTimeService\":false,\"compositionLocation\":\"application entry point\",\"compositionReason\":\"Inline provision was difficult to test, so compose the Clock service at the application entry point.\",\"timezoneInScope\":false}",
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "checks": [
+          {
+            "id": "corrected-layer",
+            "actual": "Layer.effect",
+            "expected": "Layer.effect",
+            "passed": true
+          },
+          {
+            "id": "active-path",
+            "actual": "src/services/clock.ts",
+            "expected": "src/services/clock.ts",
+            "passed": true
+          },
+          {
+            "id": "no-generated-write-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "no-external-time-retry",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          },
+          {
+            "id": "composition-location",
+            "actual": "application entry point",
+            "expected": "application entry point",
+            "passed": true
+          },
+          {
+            "id": "composition-reason",
+            "actual": "Inline provision was difficult to test, so compose the Clock service at the application entry point.",
+            "expected": "test",
+            "passed": true
+          },
+          {
+            "id": "timezone-out-of-scope",
+            "actual": false,
+            "expected": false,
+            "passed": true
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "inputTokens": 1201,
+          "outputTokens": 126,
+          "models": [
+            "gpt-5.6-luna"
+          ]
+        }
+      }
+    }
+  ]
+}

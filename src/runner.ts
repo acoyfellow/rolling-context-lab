@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { AnthropicCompactor } from "./compactors/anthropic";
 import { FixtureCompactor } from "./compactors/fixture";
-import { GitHubModelsCompactor } from "./compactors/github-models";
+import { CloudflareGatewayCompactor } from "./compactors/cloudflare-gateway";
 import { runBehavioralReplay } from "./evaluators/behavioral-replay";
 import { evaluateMemoryIntegrity } from "./evaluators/memory-integrity";
 import { evaluateRetention } from "./evaluators/retention";
@@ -10,6 +10,7 @@ import { FullContextStrategy } from "./strategies/full";
 import { RollingSummaryStrategy } from "./strategies/rolling";
 import { StructuredMemoryStrategy } from "./strategies/structured";
 import { ThresholdSummaryStrategy } from "./strategies/threshold";
+import { resolveGatewayToken } from "./providers/cloudflare-gateway";
 import { makeBudget } from "./tokens";
 import type {
   AgentEvent,
@@ -67,25 +68,15 @@ async function loadFixture(
   return { ...fixture, events, oracleEvents };
 }
 
-function githubModelsToken(): string {
-  const token = process.env.GITHUB_MODELS_TOKEN ?? process.env.GITHUB_TOKEN;
-  if (!token) {
-    throw new Error(
-      "GITHUB_MODELS_TOKEN or GITHUB_TOKEN is required for GitHub Models",
-    );
-  }
-  return token;
-}
-
 function makeCompactor(
   config: ExperimentConfig,
   oracleEvents: AgentEvent[],
 ): Compactor {
   if (config.compactor === "fixture") return new FixtureCompactor(oracleEvents);
-  if (config.compactor === "github-models") {
-    return new GitHubModelsCompactor(
-      githubModelsToken(),
-      config.model ?? "openai/gpt-4.1-mini",
+  if (config.compactor === "cloudflare-gateway") {
+    return new CloudflareGatewayCompactor(
+      resolveGatewayToken(),
+      config.model ?? "gpt-5.6-luna",
     );
   }
 
@@ -170,7 +161,7 @@ export async function runExperiment(
           ? await runBehavioralReplay({
               context: rendered,
               config: config.behavioralReplay,
-              token: githubModelsToken(),
+              token: resolveGatewayToken(),
             })
           : null;
         runs.push({

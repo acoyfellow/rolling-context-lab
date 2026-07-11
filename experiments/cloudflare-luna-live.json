@@ -1,0 +1,20 @@
+{
+  "name": "cloudflare-gpt-5.6-luna-live-v1",
+  "fixture": "fixtures/coding-session.json",
+  "fixtureScale": 3,
+  "modelWindowTokens": 16000,
+  "activePercents": [15, 25, 75],
+  "recentTailPercent": 25,
+  "strategies": ["threshold", "rolling", "structured"],
+  "compactor": "cloudflare-gateway",
+  "model": "gpt-5.6-luna",
+  "trials": 5,
+  "resume": true,
+  "behavioralReplay": {
+    "provider": "cloudflare-gateway",
+    "model": "gpt-5.6-luna",
+    "maxTokens": 4000
+  },
+  "output": "results/cloudflare-gpt-5.6-luna.live.json",
+  "generatedAt": "2026-07-10T00:00:00.000Z"
+}

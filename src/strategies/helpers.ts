@@ -21,10 +21,16 @@ export function addUsage(
   const models = [
     ...new Set([...(left.models ?? []), ...(right.models ?? [])]),
   ];
+  const cacheReadTokens =
+    (left.cacheReadTokens ?? 0) + (right.cacheReadTokens ?? 0);
+  const cacheWriteTokens =
+    (left.cacheWriteTokens ?? 0) + (right.cacheWriteTokens ?? 0);
   return {
     calls: left.calls + right.calls,
     inputTokens: left.inputTokens + right.inputTokens,
     outputTokens: left.outputTokens + right.outputTokens,
+    ...(cacheReadTokens > 0 ? { cacheReadTokens } : {}),
+    ...(cacheWriteTokens > 0 ? { cacheWriteTokens } : {}),
     ...(models.length > 0 ? { models } : {}),
   };
 }

@@ -43,6 +43,8 @@ export interface CompactionUsage {
   inputTokens: number;
   outputTokens: number;
   calls: number;
+  cacheReadTokens?: number;
+  cacheWriteTokens?: number;
   models?: string[];
 }
 
@@ -119,7 +121,7 @@ export interface MemoryIntegrityResult {
 }
 
 export interface BehavioralReplayConfig {
-  provider: "github-models";
+  provider: "cloudflare-gateway";
   model: string;
   maxTokens: number;
 }
@@ -132,7 +134,7 @@ export interface ExperimentConfig {
   activePercents: number[];
   recentTailPercent: number;
   strategies: Array<"full" | "threshold" | "rolling" | "structured">;
-  compactor: "fixture" | "anthropic" | "github-models";
+  compactor: "fixture" | "anthropic" | "cloudflare-gateway";
   model?: string;
   trials?: number;
   resume?: boolean;
