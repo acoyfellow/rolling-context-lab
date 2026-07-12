@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "runId": "c86348d7c4029661-1783859466185",
+  "status": "partial",
+  "createdAt": "2026-07-12T12:31:06.185Z",
+  "updatedAt": "2026-07-12T12:31:16.008Z",
+  "configHash": "c86348d7c4029661",
+  "codeRevision": "3089d5f81c11d796a688af570644da0b66270d0b",
+  "workingTreeDirty": true,
+  "promptVersion": "real-operation-history-signature-v2",
+  "promptHash": "8929258ae77f3fa64fba79fb2b476668bb69b1c88c8e6a1a8d92c3f88e3a05cb",
+  "expectedCells": 24,
+  "config": {
+    "compactor": "openai:gpt-5.6-luna",
+    "judge": "anthropic:claude-opus-4-8",
+    "windowTokens": 8000,
+    "activePercent": 25,
+    "recentTailPercent": 25,
+    "trials": 3,
+    "maxEvents": 500,
+    "fixturePaths": [
+      "fixtures/real/coding-debug.json",
+      "fixtures/real/planning-research-v2.json"
+    ],
+    "strategies": [
+      "recency-baseline",
+      "threshold-summary",
+      "fresh-context",
+      "full-context"
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "real-coding-debug",
+      "family": "coding-debug",
+      "sessionSha": "021a1c455b822305",
+      "fixtureSha256": "016ef4510d0acbd9a4b83c9d90b62d00378cd7f65ff165df48e8109d3ab75a2c",
+      "sourceDate": "2026-07-08",
+      "source": "local-pi-session (sanitized)",
+      "eventsUsed": 500,
+      "probes": [
+        {
+          "id": "chat-ax/.context/STATUS.md#history",
+          "path": "chat-ax/.context/STATUS.md",
+          "operationSignature": "write>edit>edit>edit>edit",
+          "touchCount": 5,
+          "firstIndex": 68,
+          "lastIndex": 414,
+          "operationIndices": [
+            68,
+            77,
+            98,
+            288,
+            414
+          ]
+        },
+        {
+          "id": "chat-ax/biome.json#history",
+          "path": "chat-ax/biome.json",
+          "operationSignature": "write>edit",
+          "touchCount": 2,
+          "firstIndex": 161,
+          "lastIndex": 279,
+          "operationIndices": [
+            161,
+            279
+          ]
+        },
+        {
+          "id": "chat-ax/build.mjs#history",
+          "path": "chat-ax/build.mjs",
+          "operationSignature": "write>edit>write>edit",
+          "touchCount": 4,
+          "firstIndex": 160,
+          "lastIndex": 374,
+          "operationIndices": [
+            160,
+            191,
+            363,
+            374
+          ]
+        },
+        {
+          "id": "chat-ax/package.json#history",
+          "path": "chat-ax/package.json",
+          "operationSignature": "write>edit",
+          "touchCount": 2,
+          "firstIndex": 158,
+          "lastIndex": 343,
+          "operationIndices": [
+            158,
+            343
+          ]
+        },
+        {
+          "id": "chat-ax/README.md#history",
+          "path": "chat-ax/README.md",
+          "operationSignature": "write>edit>edit",
+          "touchCount": 3,
+          "firstIndex": 179,
+          "lastIndex": 420,
+          "operationIndices": [
+            179,
+            417,
+            420
+          ]
+        },
+        {
+          "id": "chat-ax/src/mcp.ts#history",
+          "path": "chat-ax/src/mcp.ts",
+          "operationSignature": "write>write>edit",
+          "touchCount": 3,
+          "firstIndex": 167,
+          "lastIndex": 336,
+          "operationIndices": [
+            167,
+            201,
+            336
+          ]
+        },
+        {
+          "id": "chat-ax/src/worker.ts#history",
+          "path": "chat-ax/src/worker.ts",
+          "operationSignature": "write>edit>write",
+          "touchCount": 3,
+          "firstIndex": 168,
+          "lastIndex": 339,
+          "operationIndices": [
+            168,
+            267,
+            339
+          ]
+        },
+        {
+          "id": "chat-ax/wrangler.jsonc#history",
+          "path": "chat-ax/wrangler.jsonc",
+          "operationSignature": "write>edit>edit>edit",
+          "touchCount": 4,
+          "firstIndex": 159,
+          "lastIndex": 347,
+          "operationIndices": [
+            159,
+            215,
+            342,
+            347
+          ]
+        }
+      ]
+    },
+    {
+      "id": "real-planning-research-v2",
+      "family": "planning-research-v2",
+      "sessionSha": "a293d04b93dfce6b",
+      "fixtureSha256": "9dab63a25cfce36a57b6a0118b8fbc04b9a272625af3e7eb2eb0421d6a5186bc",
+      "sourceDate": "redacted",
+      "source": "local-pi-session (sanitized)",
+      "eventsUsed": 500,
+      "probes": [
+        {
+          "id": "<TARGET-10>#history",
+          "path": "<TARGET-10>",
+          "operationSignature": "edit>edit>edit>edit>edit>edit>edit>edit>edit>edit>edit>edit>edit",
+          "touchCount": 13,
+          "firstIndex": 151,
+          "lastIndex": 418,
+          "operationIndices": [
+            151,
+            159,
+            215,
+            229,
+            231,
+            242,
+            258,
+            308,
+            338,
+            356,
+            372,
+            374,
+            418
+          ]
+        },
+        {
+          "id": "<TARGET-23>#history",
+          "path": "<TARGET-23>",
+          "operationSignature": "edit>edit>edit>edit>edit>edit>edit",
+          "touchCount": 7,
+          "firstIndex": 173,
+          "lastIndex": 422,
+          "operationIndices": [
+            173,
+            191,
+            233,
+            260,
+            340,
+            354,
+            422
+          ]
+        },
+        {
+          "id": "<TARGET-24>#history",
+          "path": "<TARGET-24>",
+          "operationSignature": "edit>edit>edit>edit",
+          "touchCount": 4,
+          "firstIndex": 175,
+          "lastIndex": 451,
+          "operationIndices": [
+            175,
+            193,
+            342,
+            451
+          ]
+        },
+        {
+          "id": "<TARGET-28>#history",
+          "path": "<TARGET-28>",
+          "operationSignature": "write>edit",
+          "touchCount": 2,
+          "firstIndex": 147,
+          "lastIndex": 185,
+          "operationIndices": [
+            147,
+            185
+          ]
+        },
+        {
+          "id": "<TARGET-29>#history",
+          "path": "<TARGET-29>",
+          "operationSignature": "edit>edit",
+          "touchCount": 2,
+          "firstIndex": 177,
+          "lastIndex": 344,
+          "operationIndices": [
+            177,
+            344
+          ]
+        },
+        {
+          "id": "<TARGET-30>#history",
+          "path": "<TARGET-30>",
+          "operationSignature": "edit>edit>edit",
+          "touchCount": 3,
+          "firstIndex": 348,
+          "lastIndex": 370,
+          "operationIndices": [
+            348,
+            364,
+            370
+          ]
+        },
+        {
+          "id": "<TARGET-31>#history",
+          "path": "<TARGET-31>",
+          "operationSignature": "write>edit",
+          "touchCount": 2,
+          "firstIndex": 183,
+          "lastIndex": 187,
+          "operationIndices": [
+            183,
+            187
+          ]
+        },
+        {
+          "id": "<TARGET-32>#history",
+          "path": "<TARGET-32>",
+          "operationSignature": "edit>edit>edit>edit>edit>edit",
+          "touchCount": 6,
+          "firstIndex": 209,
+          "lastIndex": 457,
+          "operationIndices": [
+            209,
+            326,
+            328,
+            420,
+            455,
+            457
+          ]
+        },
+        {
+          "id": "<TARGET-8>#history",
+          "path": "<TARGET-8>",
+          "operationSignature": "edit>edit",
+          "touchCount": 2,
+          "firstIndex": 155,
+          "lastIndex": 306,
+          "operationIndices": [
+            155,
+            306
+          ]
+        }
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "recency-baseline",
+      "trial": 1,
+      "cellId": "real-coding-debug:recency-baseline:trial-1",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha256": "016ef4510d0acbd9a4b83c9d90b62d00378cd7f65ff165df48e8109d3ab75a2c",
+      "events": 500,
+      "probes": 8,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {},
+      "answer": {},
+      "finalContextTokens": 1799,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 3,
+        "inputTokens": 10497,
+        "outputTokens": 438,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [],
+      "judgeServed": "",
+      "durationMs": 7687,
+      "completedAt": "2026-07-12T12:31:13.873Z",
+      "error": "judge response contains an invalid operation",
+      "failureKind": "evaluation"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "recency-baseline",
+      "trial": 2,
+      "cellId": "real-coding-debug:recency-baseline:trial-2",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha256": "016ef4510d0acbd9a4b83c9d90b62d00378cd7f65ff165df48e8109d3ab75a2c",
+      "events": 500,
+      "probes": 8,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {},
+      "answer": {},
+      "finalContextTokens": 1799,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 3,
+        "inputTokens": 10497,
+        "outputTokens": 438,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [],
+      "judgeServed": "",
+      "durationMs": 9822,
+      "completedAt": "2026-07-12T12:31:16.008Z",
+      "error": "judge response contains an invalid operation",
+      "failureKind": "evaluation"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "recency-baseline",
+      "trial": 3,
+      "cellId": "real-coding-debug:recency-baseline:trial-3",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha256": "016ef4510d0acbd9a4b83c9d90b62d00378cd7f65ff165df48e8109d3ab75a2c",
+      "events": 500,
+      "probes": 8,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {},
+      "answer": {},
+      "finalContextTokens": 1799,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 3,
+        "inputTokens": 10497,
+        "outputTokens": 438,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [],
+      "judgeServed": "",
+      "durationMs": 9035,
+      "completedAt": "2026-07-12T12:31:15.221Z",
+      "error": "judge response contains an invalid operation",
+      "failureKind": "evaluation"
+    }
+  ]
+}

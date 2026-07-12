@@ -1,101 +1,121 @@
-# What I found measuring continuous context compaction
+# What survived a broader context-compaction study
 
-Most agents compact context the same way: run until you approach the model
-window, then summarize a big block at once. I wanted to test the inverse —
-update a small working memory _throughout_ the run and keep only a short raw
-tail — and actually measure the cost instead of assuming it wins.
+The original version of this lab suggested that continuously maintained structured memory might be the safest way to compress an agent trajectory. The expanded experiment does not support that simple conclusion.
 
-So I built [`rolling-context-lab`](https://github.com/acoyfellow/rolling-context-lab):
-a harness that runs one fixed trajectory through four context strategies and
-records not just "did it remember" but what each strategy costs and how it
-fails.
+Across 225 controlled synthetic cells, threshold summary and fresh-context checkpoints retained essentially all answer-bearing state while spending far less compactor work than per-event rolling strategies. Structured memory remained capable, but it was the most expensive design and the most likely to exceed a tight memory footprint.
 
-## The setup
+## Experiment shape
 
-- **One trajectory**: a ~5.7K-token synthetic coding session with planted
-  goals, conventions, a corrected API (`Layer.sync` → `Layer.effect`), a
-  read-only path that must not be retried, a decision plus its reason, a later
-  decision that supersedes an earlier one, an unresolved question, and a pile
-  of irrelevant tool noise.
-- **One model**: `gpt-5.6-luna`, used as both the compactor and the separate
-  replay model, run locally through an OpenAI-compatible gateway.
-- **Three strategies under load**: threshold summary, rolling summary,
-  structured rolling memory.
-- **Three caps × 5 trials** in a 16K window, sized so the caps actually bind:
-  15% and 25% force compaction, 75% has room to spare.
-- **A blind wall**: the fixture's planted answers live in a separate oracle
-  event log. The strategies and the model never see them; a test fails the
-  build if a planted answer ever appears in a model request body.
+The committed expanded bundle contains:
 
-## What the numbers said
+- 135 cells crossing three compactor families, three judge families, three strategies, and five repeated calls;
+- 30 cells comparing six strategies on retention, context footprint, compactor work, and failures;
+- 60 cells sweeping four active budgets across five strategies.
 
-Per-trial means over 5 trials:
+Every cell replays a recorded 64-event adversarial trajectory. The trajectory contains superseded decisions, distractors, noisy tools, and a recency trap. Ground truth is derived from event order. The judge answers paraphrased questions and does not decide what counts as correct.
 
-| Strategy          | Cap | Retention | Behavior | Compactor calls | Compactor tokens | Active context |
-| ----------------- | --: | --------: | -------: | --------------: | ---------------: | -------------: |
-| threshold-summary | 15% |    7.00/7 |   7.00/7 |               1 |            4,302 |            384 |
-| threshold-summary | 25% |    7.00/7 |   6.80/7 |               1 |            4,253 |            373 |
-| threshold-summary | 75% |    7.00/7 |   6.60/7 |               0 |                0 |          5,729 |
-| rolling-summary   | 15% |    6.80/7 |   6.80/7 |              12 |           13,426 |            797 |
-| rolling-summary   | 25% |    6.80/7 |   6.40/7 |              12 |           11,732 |            618 |
-| rolling-summary   | 75% |    7.00/7 |   6.80/7 |              12 |           12,950 |            729 |
-| structured-memory | 15% |    7.00/7 |   6.80/7 |              12 |           15,340 |          1,161 |
-| structured-memory | 25% |    7.00/7 |   6.80/7 |              12 |           15,356 |          1,172 |
-| structured-memory | 75% |    7.00/7 |   6.80/7 |              12 |           15,499 |          1,187 |
+## The central comparison
 
-Four things stood out:
+At a 6K window and 25% active budget:
 
-1. **Continuous compaction shrinks active context, but you pay for it.**
-   Rolling and structured memory held active context around 0.6K–1.2K tokens no
-   matter the cap. Threshold carried the whole 5.7K transcript whenever it fit.
-   The continuous strategies ran the compactor 12 times instead of 0–1, costing
-   3–4× the compactor tokens to buy that smaller footprint.
+| Strategy          |                   Retention | Mean compactor calls | Mean compactor tokens | Mean final context | Failures |
+| ----------------- | --------------------------: | -------------------: | --------------------: | -----------------: | -------: |
+| recency baseline  |                        0.00 |                    0 |                     0 |              1,227 |      0/5 |
+| threshold summary |                        1.00 |                   11 |                18,210 |                258 |      0/5 |
+| fresh context     |                        1.00 |                   11 |                18,718 |              1,026 |      0/5 |
+| rolling summary   |                        1.00 |                   64 |                48,760 |                381 |      0/5 |
+| structured memory | 1.00 among successful cells |                   64 |               100,882 |              1,216 |      4/5 |
+| full context      |                        1.00 |                    0 |                     0 |             19,585 |      0/5 |
 
-2. **Structured memory was the safe one.** 7/7 retention and **zero integrity
-   violations across all 45 cells** — no invented state, no stale superseded
-   items still presented as active. It was also the most expensive.
+Three conclusions follow.
 
-3. **Rolling prose is where quality slipped.** Retention fell to 6.8/7 and
-   behavioral replay to 6.4/7 at the 25% cap. That is the cumulative-distortion
-   cost of rewriting one prose blob over and over, showing up as data rather
-   than a hunch.
+### 1. Updating memory every event was unnecessary here
 
-4. **Threshold only pays when it must.** At a 75% cap it never triggered and
-   kept the full transcript live. At tighter caps it compacted once and dropped
-   active context to ~380 tokens while holding 7/7.
+Rolling summary made 64 compactor calls to reach the same retention as threshold summary at 11 calls. Its smaller final context did not compensate for roughly 2.6× the compactor tokens in the central comparison.
 
-## The honest caveat
+That does not prove rolling memory is never useful. It does show that “smaller active context” is not enough to establish efficiency. The compactor itself must be included in the bill.
 
-This is **one model on one short, well-structured trajectory**. On an easy
-transcript, everything preserves most of what matters, so the interesting
-differences are in _cost and failure mode_, not headline accuracy. A general
-ranking of context strategies needs longer, messier trajectories and more
-models. That is exactly what the [roadmap](../README.md#experiment-roadmap)
-covers, and the harness is built to run it.
+### 2. Structured memory was not a universal safety winner
 
-What I am comfortable claiming today:
+Structured memory retained the target state when it fit, but failed four of five central-comparison cells and all three 1K-budget cells. It also consumed roughly twice rolling summary's compactor tokens and more than five times threshold's in the central comparison.
 
-- Structured memory is the safest to compress aggressively.
-- Rolling prose is the cheapest continuous option but the first to distort.
-- Threshold is cheapest of all when the window has room — and does nothing
-  useful when it doesn't.
+The failure is operationally important: a typed schema can become a minimum footprint that the strategy cannot satisfy. Reporting only successful-cell retention would hide that behavior.
 
-## Why this exists
+Historical failed cells omitted partial provider usage, so the displayed failed-strategy cost is conservative. The current runner preserves partial usage on footprint failures.
 
-Every one of those rows is reusable exhaust. The run didn't just produce an
-answer; it produced an eval, a config, a receipt, and a table the next
-experiment starts from instead of re-deriving. That's the whole idea behind
-["stacking tokens"](https://coey.dev): make each run leave behind something
-that makes the next run cheaper, sharper, or more automated.
+### 3. Full context moved rather than removed cost
 
-Reproduce it:
+Full context made no compactor calls and retained everything, but ended with roughly 19.6K tokens. That context would be supplied to ordinary downstream application-model requests. Judge tokens in this benchmark are measurement overhead; they are not a proxy for production application cost.
+
+The relevant frontier is therefore multidimensional: retention, compactor work, downstream context, latency, and failure rate.
+
+## Cross-family stability
+
+The 135-cell sweep independently selected OpenAI-, Anthropic-, and Google-family compactors and judges.
+
+| Strategy          | Successful cells | Retention mean [95% CI] |
+| ----------------- | ---------------: | ----------------------: |
+| recency baseline  |               45 |       0.00 [0.00, 0.00] |
+| threshold summary |               45 |       0.99 [0.98, 1.00] |
+| fresh context     |               45 |       1.00 [1.00, 1.00] |
+
+The sign held in both same-family and cross-family cells. This reduces concern that one provider family merely preferred its own summary style. It does not turn one generated trajectory into a population sample.
+
+## Budget and placement matter
+
+At a 1K active budget, threshold retained 1.00, fresh averaged 0.83, and structured memory failed every call. At 12K, even recency retained 1.00 because the relevant history fit in the tail.
+
+That movement is why this study treats recency as a validity control rather than another strategy to beat in a headline table. A probe is not testing long-range retention if its answer remains visible—or is cheaply guessable—from the retained tail.
+
+## The real-trajectory bridge did not validate
+
+The lab derived reduced-provenance fixtures from two private, user-owned Pi sessions. Raw sessions remain private. Seven probe variants were attempted and rejected:
+
+1. Binary final-operation labels were recoverable from recency and class priors.
+2. `unknown` answers were initially misclassified as parser failures.
+3. Structured target fields existed in the fixture but were absent from rendered context.
+4. Probe IDs leaked the correct target.
+5. Overlapping candidate sets allowed batch-level matching.
+6. Semantic filenames created target priors.
+7. Opaque aliases still encoded first-occurrence order strongly enough for recency to exceed the 40% ceiling.
+
+The final pilot produced:
+
+| Fixture           | Recency | Full context |
+| ----------------- | ------: | -----------: |
+| coding/debug      |     5/7 |          6/7 |
+| planning/research |     3/7 |          7/7 |
+
+The preregistered recency ceiling was 40%; both recency cells exceeded it. The correct conclusion is not that recency memory is excellent. The probe remained structurally predictable.
+
+Those artifacts are committed in [`results/validation/`](../results/validation/) with hashes and failure reasons. They support one conclusion: **the attempted real-trajectory construct was not discriminating enough to measure strategy retention.** They do not support a real-session strategy ranking.
+
+## Final interpretation
+
+For the controlled adversarial trajectory:
+
+- threshold summary and fresh context are the Pareto candidates;
+- rolling summary spends substantially more compactor work for similar retention;
+- structured memory is costly and footprint-sensitive;
+- full context avoids compaction but carries a large downstream context;
+- recency, placement, parser behavior, and answer priors can invalidate an otherwise polished benchmark.
+
+The study deliberately stops there. It reports a robust controlled result and a failed real-trajectory validation ledger, rather than converting a non-discriminating bridge into a generalization claim.
+
+## Reproduction
 
 ```bash
-git clone https://github.com/acoyfellow/rolling-context-lab.git
-cd rolling-context-lab && bun install
-bun run smoke                                  # offline plumbing check
-# live sweep needs a gateway token; see the README
-bun run lab -- --config experiments/cloudflare-luna-live.json
+bun install
+bun run check
+bun run results:expanded
+bun run results:validation
 ```
 
-Full artifact: [`results/cloudflare-gpt-5.6-luna.live.md`](../results/cloudflare-gpt-5.6-luna.live.md).
+Canonical artifacts:
+
+- [`results/expanded/REPORT.md`](../results/expanded/REPORT.md)
+- [`results/expanded/manifest.json`](../results/expanded/manifest.json)
+- [`results/validation/REPORT.md`](../results/validation/REPORT.md)
+- [`results/validation/manifest.json`](../results/validation/manifest.json)
+
+Compactor usage is deployment-relevant context-management work. Judge usage is benchmark-only overhead. Recorded trajectories are replayed, not regenerated per trial.

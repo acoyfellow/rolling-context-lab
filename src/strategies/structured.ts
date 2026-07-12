@@ -43,7 +43,7 @@ export class StructuredMemoryStrategy implements ContextStrategy {
 
     const allVisible = [...state.visible, event];
     const prefix = memoryEvent(result.memory);
-    assertMemoryFits(prefix, budget);
+    assertMemoryFits(prefix, budget, addUsage(state.usage, result.usage));
     const tail = takeTailWithin(allVisible, budget.recentTailTokens);
     const evicted = evictOutsideTail(allVisible, tail);
 

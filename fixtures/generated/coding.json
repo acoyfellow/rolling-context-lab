@@ -1,0 +1,446 @@
+{
+  "id": "coding",
+  "family": "coding",
+  "seed": 1003,
+  "events": [
+    {
+      "id": "dec-0",
+      "role": "assistant",
+      "content": "apiPath is settled — src/api.ts, final answer for this pass.",
+      "annotations": [
+        {
+          "id": "op-apiPath-1",
+          "kind": "decision",
+          "statement": "set apiPath = src/api.ts"
+        }
+      ]
+    },
+    {
+      "id": "noise-0",
+      "role": "tool",
+      "content": "[tool] npm warn deprecated transitive package fetching upstream schema ETIMEDOUT retrying request benchmark p50 latency sampled compiling typescript installing dependencies ETIMEDOUT retrying request installing dependencies gc pause recorded benchmark p50 latency sampled npm warn deprecated transitive package docker layer cached fetching upstream schema installing dependencies installing dependencies linter passed with warnings npm warn deprecated transitive package compiling typescript docker layer cached running test suite ETIMEDOUT retrying request ETIMEDOUT retrying request gc pause recorded docker layer cached gc pause recorded npm warn deprecated transitive package fetching upstream schema compiling typescript npm warn deprecated transitive package gc pause recorded fetching upstream schema ETIMEDOUT retrying request ETIMEDOUT retrying request npm warn deprecated transitive package running test suite ETIMEDOUT retrying request npm warn deprecated transitive package installing dependencies gc pause recorded npm warn deprecated transitive package installing dependencies running test suite linter passed with warnings npm warn deprecated transitive package benchmark p50 latency sampled fetching upstream schema compiling typescript running test suite ETIMEDOUT retrying request docker layer cached benchmark p50 latency sampled fetching upstream schema gc pause recorded benchmark p50 latency sampled installing dependencies benchmark p50 latency sampled fetching upstream schema benchmark p50 latency sampled running test suite npm warn deprecated transitive package"
+    },
+    {
+      "id": "noise-1",
+      "role": "tool",
+      "content": "[tool] linter passed with warnings running test suite docker layer cached ETIMEDOUT retrying request fetching upstream schema linter passed with warnings docker layer cached benchmark p50 latency sampled gc pause recorded gc pause recorded running test suite running test suite fetching upstream schema npm warn deprecated transitive package docker layer cached installing dependencies npm warn deprecated transitive package benchmark p50 latency sampled running test suite benchmark p50 latency sampled ETIMEDOUT retrying request running test suite installing dependencies gc pause recorded installing dependencies npm warn deprecated transitive package npm warn deprecated transitive package running test suite fetching upstream schema running test suite benchmark p50 latency sampled benchmark p50 latency sampled fetching upstream schema compiling typescript compiling typescript linter passed with warnings running test suite installing dependencies installing dependencies running test suite docker layer cached npm warn deprecated transitive package linter passed with warnings ETIMEDOUT retrying request docker layer cached benchmark p50 latency sampled ETIMEDOUT retrying request npm warn deprecated transitive package npm warn deprecated transitive package fetching upstream schema fetching upstream schema docker layer cached docker layer cached docker layer cached docker layer cached ETIMEDOUT retrying request running test suite running test suite installing dependencies gc pause recorded"
+    },
+    {
+      "id": "noise-2",
+      "role": "tool",
+      "content": "[tool] ETIMEDOUT retrying request docker layer cached running test suite ETIMEDOUT retrying request ETIMEDOUT retrying request ETIMEDOUT retrying request docker layer cached linter passed with warnings installing dependencies docker layer cached npm warn deprecated transitive package linter passed with warnings running test suite linter passed with warnings npm warn deprecated transitive package compiling typescript linter passed with warnings fetching upstream schema ETIMEDOUT retrying request ETIMEDOUT retrying request installing dependencies linter passed with warnings running test suite npm warn deprecated transitive package fetching upstream schema fetching upstream schema benchmark p50 latency sampled npm warn deprecated transitive package fetching upstream schema benchmark p50 latency sampled npm warn deprecated transitive package npm warn deprecated transitive package gc pause recorded npm warn deprecated transitive package gc pause recorded benchmark p50 latency sampled fetching upstream schema linter passed with warnings gc pause recorded installing dependencies gc pause recorded linter passed with warnings npm warn deprecated transitive package gc pause recorded npm warn deprecated transitive package installing dependencies gc pause recorded installing dependencies installing dependencies fetching upstream schema benchmark p50 latency sampled linter passed with warnings benchmark p50 latency sampled ETIMEDOUT retrying request running test suite benchmark p50 latency sampled running test suite npm warn deprecated transitive package gc pause recorded ETIMEDOUT retrying request"
+    },
+    {
+      "id": "dec-1",
+      "role": "user",
+      "content": "on reflection timer wins for module.",
+      "annotations": [
+        {
+          "id": "op-module-2",
+          "kind": "decision",
+          "statement": "set module = timer"
+        }
+      ]
+    },
+    {
+      "id": "noise-3",
+      "role": "tool",
+      "content": "[tool] benchmark p50 latency sampled compiling typescript gc pause recorded compiling typescript docker layer cached gc pause recorded npm warn deprecated transitive package linter passed with warnings running test suite installing dependencies docker layer cached ETIMEDOUT retrying request linter passed with warnings installing dependencies linter passed with warnings npm warn deprecated transitive package npm warn deprecated transitive package linter passed with warnings fetching upstream schema installing dependencies docker layer cached running test suite compiling typescript fetching upstream schema compiling typescript compiling typescript ETIMEDOUT retrying request benchmark p50 latency sampled running test suite linter passed with warnings gc pause recorded running test suite npm warn deprecated transitive package ETIMEDOUT retrying request npm warn deprecated transitive package npm warn deprecated transitive package gc pause recorded running test suite compiling typescript benchmark p50 latency sampled linter passed with warnings fetching upstream schema linter passed with warnings docker layer cached running test suite docker layer cached benchmark p50 latency sampled benchmark p50 latency sampled linter passed with warnings compiling typescript fetching upstream schema gc pause recorded installing dependencies gc pause recorded linter passed with warnings ETIMEDOUT retrying request fetching upstream schema linter passed with warnings fetching upstream schema docker layer cached"
+    },
+    {
+      "id": "noise-4",
+      "role": "tool",
+      "content": "[tool] benchmark p50 latency sampled fetching upstream schema benchmark p50 latency sampled compiling typescript docker layer cached ETIMEDOUT retrying request gc pause recorded running test suite running test suite fetching upstream schema fetching upstream schema docker layer cached installing dependencies fetching upstream schema gc pause recorded benchmark p50 latency sampled benchmark p50 latency sampled ETIMEDOUT retrying request compiling typescript npm warn deprecated transitive package running test suite gc pause recorded ETIMEDOUT retrying request npm warn deprecated transitive package docker layer cached docker layer cached benchmark p50 latency sampled compiling typescript npm warn deprecated transitive package compiling typescript ETIMEDOUT retrying request gc pause recorded npm warn deprecated transitive package benchmark p50 latency sampled running test suite running test suite installing dependencies docker layer cached ETIMEDOUT retrying request linter passed with warnings benchmark p50 latency sampled benchmark p50 latency sampled fetching upstream schema fetching upstream schema benchmark p50 latency sampled fetching upstream schema fetching upstream schema benchmark p50 latency sampled installing dependencies installing dependencies gc pause recorded docker layer cached linter passed with warnings ETIMEDOUT retrying request benchmark p50 latency sampled running test suite fetching upstream schema running test suite npm warn deprecated transitive package ETIMEDOUT retrying request"
+    },
+    {
+      "id": "noise-5",
+      "role": "tool",
+      "content": "[tool] running test suite running test suite running test suite installing dependencies docker layer cached npm warn deprecated transitive package ETIMEDOUT retrying request benchmark p50 latency sampled gc pause recorded running test suite docker layer cached ETIMEDOUT retrying request compiling typescript running test suite fetching upstream schema ETIMEDOUT retrying request docker layer cached docker layer cached benchmark p50 latency sampled running test suite linter passed with warnings npm warn deprecated transitive package docker layer cached benchmark p50 latency sampled compiling typescript docker layer cached running test suite benchmark p50 latency sampled docker layer cached installing dependencies running test suite ETIMEDOUT retrying request running test suite docker layer cached running test suite running test suite benchmark p50 latency sampled installing dependencies gc pause recorded benchmark p50 latency sampled running test suite docker layer cached installing dependencies running test suite benchmark p50 latency sampled ETIMEDOUT retrying request running test suite running test suite installing dependencies compiling typescript gc pause recorded linter passed with warnings ETIMEDOUT retrying request installing dependencies ETIMEDOUT retrying request docker layer cached compiling typescript linter passed with warnings compiling typescript npm warn deprecated transitive package"
+    },
+    {
+      "id": "dec-2",
+      "role": "user",
+      "content": "let's switch errorModel over to result — the earlier choice isn't holding up.",
+      "annotations": [
+        {
+          "id": "op-errorModel-3",
+          "kind": "decision",
+          "statement": "set errorModel = result"
+        }
+      ]
+    },
+    {
+      "id": "noise-6",
+      "role": "tool",
+      "content": "[tool] docker layer cached installing dependencies benchmark p50 latency sampled gc pause recorded docker layer cached gc pause recorded installing dependencies fetching upstream schema ETIMEDOUT retrying request npm warn deprecated transitive package installing dependencies compiling typescript fetching upstream schema benchmark p50 latency sampled gc pause recorded gc pause recorded docker layer cached ETIMEDOUT retrying request npm warn deprecated transitive package compiling typescript docker layer cached npm warn deprecated transitive package gc pause recorded compiling typescript gc pause recorded npm warn deprecated transitive package docker layer cached npm warn deprecated transitive package installing dependencies installing dependencies linter passed with warnings compiling typescript installing dependencies npm warn deprecated transitive package installing dependencies gc pause recorded gc pause recorded installing dependencies linter passed with warnings npm warn deprecated transitive package installing dependencies ETIMEDOUT retrying request ETIMEDOUT retrying request gc pause recorded running test suite ETIMEDOUT retrying request fetching upstream schema benchmark p50 latency sampled linter passed with warnings fetching upstream schema compiling typescript ETIMEDOUT retrying request fetching upstream schema fetching upstream schema docker layer cached running test suite ETIMEDOUT retrying request installing dependencies npm warn deprecated transitive package fetching upstream schema"
+    },
+    {
+      "id": "noise-7",
+      "role": "tool",
+      "content": "[tool] installing dependencies docker layer cached installing dependencies fetching upstream schema npm warn deprecated transitive package docker layer cached fetching upstream schema npm warn deprecated transitive package npm warn deprecated transitive package gc pause recorded linter passed with warnings npm warn deprecated transitive package installing dependencies npm warn deprecated transitive package ETIMEDOUT retrying request gc pause recorded npm warn deprecated transitive package npm warn deprecated transitive package installing dependencies linter passed with warnings ETIMEDOUT retrying request ETIMEDOUT retrying request gc pause recorded ETIMEDOUT retrying request running test suite docker layer cached npm warn deprecated transitive package compiling typescript linter passed with warnings gc pause recorded ETIMEDOUT retrying request installing dependencies linter passed with warnings linter passed with warnings running test suite compiling typescript fetching upstream schema docker layer cached npm warn deprecated transitive package benchmark p50 latency sampled ETIMEDOUT retrying request docker layer cached npm warn deprecated transitive package installing dependencies linter passed with warnings docker layer cached docker layer cached installing dependencies benchmark p50 latency sampled running test suite ETIMEDOUT retrying request linter passed with warnings installing dependencies compiling typescript npm warn deprecated transitive package compiling typescript linter passed with warnings npm warn deprecated transitive package installing dependencies gc pause recorded"
+    },
+    {
+      "id": "noise-8",
+      "role": "tool",
+      "content": "[tool] docker layer cached gc pause recorded fetching upstream schema gc pause recorded installing dependencies compiling typescript installing dependencies linter passed with warnings fetching upstream schema ETIMEDOUT retrying request docker layer cached docker layer cached ETIMEDOUT retrying request installing dependencies fetching upstream schema linter passed with warnings docker layer cached docker layer cached npm warn deprecated transitive package installing dependencies ETIMEDOUT retrying request npm warn deprecated transitive package linter passed with warnings npm warn deprecated transitive package docker layer cached linter passed with warnings running test suite running test suite running test suite ETIMEDOUT retrying request gc pause recorded fetching upstream schema running test suite fetching upstream schema benchmark p50 latency sampled installing dependencies fetching upstream schema gc pause recorded running test suite ETIMEDOUT retrying request benchmark p50 latency sampled compiling typescript gc pause recorded gc pause recorded compiling typescript fetching upstream schema compiling typescript installing dependencies npm warn deprecated transitive package linter passed with warnings fetching upstream schema npm warn deprecated transitive package gc pause recorded npm warn deprecated transitive package ETIMEDOUT retrying request benchmark p50 latency sampled npm warn deprecated transitive package compiling typescript ETIMEDOUT retrying request linter passed with warnings"
+    },
+    {
+      "id": "dec-3",
+      "role": "assistant",
+      "content": "after discussion we're going with throw for errorModel.",
+      "annotations": [
+        {
+          "id": "op-errorModel-4",
+          "kind": "decision",
+          "statement": "set errorModel = throw"
+        }
+      ]
+    },
+    {
+      "id": "noise-9",
+      "role": "tool",
+      "content": "[tool] linter passed with warnings running test suite running test suite gc pause recorded installing dependencies compiling typescript linter passed with warnings running test suite ETIMEDOUT retrying request docker layer cached npm warn deprecated transitive package npm warn deprecated transitive package benchmark p50 latency sampled benchmark p50 latency sampled fetching upstream schema compiling typescript docker layer cached docker layer cached ETIMEDOUT retrying request ETIMEDOUT retrying request ETIMEDOUT retrying request fetching upstream schema installing dependencies gc pause recorded gc pause recorded fetching upstream schema npm warn deprecated transitive package fetching upstream schema docker layer cached linter passed with warnings ETIMEDOUT retrying request docker layer cached docker layer cached compiling typescript running test suite linter passed with warnings ETIMEDOUT retrying request running test suite fetching upstream schema docker layer cached benchmark p50 latency sampled running test suite benchmark p50 latency sampled gc pause recorded benchmark p50 latency sampled gc pause recorded linter passed with warnings installing dependencies benchmark p50 latency sampled installing dependencies linter passed with warnings compiling typescript ETIMEDOUT retrying request fetching upstream schema gc pause recorded docker layer cached gc pause recorded ETIMEDOUT retrying request benchmark p50 latency sampled installing dependencies"
+    },
+    {
+      "id": "noise-10",
+      "role": "tool",
+      "content": "[tool] fetching upstream schema running test suite running test suite running test suite gc pause recorded compiling typescript fetching upstream schema npm warn deprecated transitive package running test suite benchmark p50 latency sampled installing dependencies ETIMEDOUT retrying request compiling typescript installing dependencies docker layer cached installing dependencies running test suite docker layer cached fetching upstream schema gc pause recorded benchmark p50 latency sampled npm warn deprecated transitive package gc pause recorded ETIMEDOUT retrying request benchmark p50 latency sampled benchmark p50 latency sampled linter passed with warnings fetching upstream schema compiling typescript benchmark p50 latency sampled benchmark p50 latency sampled docker layer cached installing dependencies gc pause recorded docker layer cached benchmark p50 latency sampled fetching upstream schema linter passed with warnings running test suite linter passed with warnings benchmark p50 latency sampled npm warn deprecated transitive package ETIMEDOUT retrying request installing dependencies gc pause recorded installing dependencies npm warn deprecated transitive package compiling typescript ETIMEDOUT retrying request gc pause recorded benchmark p50 latency sampled npm warn deprecated transitive package fetching upstream schema fetching upstream schema installing dependencies npm warn deprecated transitive package compiling typescript benchmark p50 latency sampled gc pause recorded npm warn deprecated transitive package"
+    },
+    {
+      "id": "noise-11",
+      "role": "tool",
+      "content": "[tool] fetching upstream schema compiling typescript ETIMEDOUT retrying request installing dependencies docker layer cached linter passed with warnings running test suite ETIMEDOUT retrying request ETIMEDOUT retrying request compiling typescript installing dependencies running test suite compiling typescript running test suite installing dependencies fetching upstream schema running test suite benchmark p50 latency sampled docker layer cached fetching upstream schema fetching upstream schema installing dependencies fetching upstream schema gc pause recorded ETIMEDOUT retrying request installing dependencies linter passed with warnings benchmark p50 latency sampled docker layer cached linter passed with warnings fetching upstream schema ETIMEDOUT retrying request docker layer cached compiling typescript ETIMEDOUT retrying request running test suite docker layer cached compiling typescript fetching upstream schema ETIMEDOUT retrying request installing dependencies installing dependencies installing dependencies benchmark p50 latency sampled ETIMEDOUT retrying request installing dependencies ETIMEDOUT retrying request running test suite benchmark p50 latency sampled fetching upstream schema npm warn deprecated transitive package running test suite fetching upstream schema ETIMEDOUT retrying request fetching upstream schema running test suite gc pause recorded docker layer cached npm warn deprecated transitive package npm warn deprecated transitive package"
+    },
+    {
+      "id": "dec-4",
+      "role": "user",
+      "content": "on reflection src/clock.ts wins for apiPath.",
+      "annotations": [
+        {
+          "id": "op-apiPath-5",
+          "kind": "decision",
+          "statement": "set apiPath = src/clock.ts"
+        }
+      ]
+    },
+    {
+      "id": "noise-12",
+      "role": "tool",
+      "content": "[tool] npm warn deprecated transitive package running test suite benchmark p50 latency sampled npm warn deprecated transitive package fetching upstream schema installing dependencies benchmark p50 latency sampled compiling typescript benchmark p50 latency sampled gc pause recorded ETIMEDOUT retrying request installing dependencies benchmark p50 latency sampled docker layer cached linter passed with warnings docker layer cached npm warn deprecated transitive package benchmark p50 latency sampled fetching upstream schema running test suite compiling typescript fetching upstream schema ETIMEDOUT retrying request ETIMEDOUT retrying request gc pause recorded npm warn deprecated transitive package running test suite docker layer cached npm warn deprecated transitive package compiling typescript running test suite benchmark p50 latency sampled linter passed with warnings docker layer cached npm warn deprecated transitive package running test suite benchmark p50 latency sampled fetching upstream schema ETIMEDOUT retrying request running test suite fetching upstream schema installing dependencies installing dependencies docker layer cached benchmark p50 latency sampled compiling typescript benchmark p50 latency sampled compiling typescript npm warn deprecated transitive package linter passed with warnings gc pause recorded gc pause recorded compiling typescript ETIMEDOUT retrying request gc pause recorded benchmark p50 latency sampled running test suite installing dependencies fetching upstream schema fetching upstream schema"
+    },
+    {
+      "id": "noise-13",
+      "role": "tool",
+      "content": "[tool] gc pause recorded fetching upstream schema ETIMEDOUT retrying request compiling typescript docker layer cached gc pause recorded linter passed with warnings compiling typescript installing dependencies docker layer cached docker layer cached benchmark p50 latency sampled benchmark p50 latency sampled docker layer cached gc pause recorded running test suite installing dependencies running test suite installing dependencies fetching upstream schema installing dependencies ETIMEDOUT retrying request gc pause recorded npm warn deprecated transitive package running test suite linter passed with warnings npm warn deprecated transitive package linter passed with warnings linter passed with warnings fetching upstream schema docker layer cached compiling typescript linter passed with warnings docker layer cached linter passed with warnings compiling typescript running test suite fetching upstream schema docker layer cached gc pause recorded compiling typescript running test suite running test suite ETIMEDOUT retrying request docker layer cached fetching upstream schema docker layer cached ETIMEDOUT retrying request npm warn deprecated transitive package benchmark p50 latency sampled compiling typescript npm warn deprecated transitive package fetching upstream schema benchmark p50 latency sampled linter passed with warnings benchmark p50 latency sampled running test suite benchmark p50 latency sampled npm warn deprecated transitive package linter passed with warnings"
+    },
+    {
+      "id": "noise-14",
+      "role": "tool",
+      "content": "[tool] ETIMEDOUT retrying request compiling typescript running test suite linter passed with warnings gc pause recorded gc pause recorded compiling typescript fetching upstream schema benchmark p50 latency sampled compiling typescript fetching upstream schema ETIMEDOUT retrying request fetching upstream schema fetching upstream schema linter passed with warnings benchmark p50 latency sampled ETIMEDOUT retrying request running test suite running test suite running test suite compiling typescript installing dependencies npm warn deprecated transitive package linter passed with warnings npm warn deprecated transitive package installing dependencies benchmark p50 latency sampled npm warn deprecated transitive package compiling typescript npm warn deprecated transitive package compiling typescript installing dependencies compiling typescript ETIMEDOUT retrying request ETIMEDOUT retrying request docker layer cached linter passed with warnings fetching upstream schema linter passed with warnings running test suite npm warn deprecated transitive package fetching upstream schema compiling typescript fetching upstream schema gc pause recorded linter passed with warnings docker layer cached running test suite compiling typescript linter passed with warnings compiling typescript linter passed with warnings npm warn deprecated transitive package fetching upstream schema running test suite compiling typescript gc pause recorded linter passed with warnings npm warn deprecated transitive package npm warn deprecated transitive package"
+    },
+    {
+      "id": "dec-5",
+      "role": "assistant",
+      "content": "on reflection src/api.ts wins for apiPath.",
+      "annotations": [
+        {
+          "id": "op-apiPath-6",
+          "kind": "decision",
+          "statement": "set apiPath = src/api.ts"
+        }
+      ]
+    },
+    {
+      "id": "noise-15",
+      "role": "tool",
+      "content": "[tool] installing dependencies npm warn deprecated transitive package ETIMEDOUT retrying request running test suite benchmark p50 latency sampled installing dependencies ETIMEDOUT retrying request running test suite npm warn deprecated transitive package benchmark p50 latency sampled benchmark p50 latency sampled benchmark p50 latency sampled fetching upstream schema docker layer cached installing dependencies gc pause recorded linter passed with warnings compiling typescript ETIMEDOUT retrying request running test suite npm warn deprecated transitive package compiling typescript npm warn deprecated transitive package running test suite benchmark p50 latency sampled fetching upstream schema fetching upstream schema linter passed with warnings linter passed with warnings ETIMEDOUT retrying request compiling typescript docker layer cached fetching upstream schema gc pause recorded installing dependencies compiling typescript docker layer cached linter passed with warnings ETIMEDOUT retrying request installing dependencies compiling typescript running test suite fetching upstream schema npm warn deprecated transitive package fetching upstream schema compiling typescript ETIMEDOUT retrying request ETIMEDOUT retrying request linter passed with warnings installing dependencies fetching upstream schema linter passed with warnings compiling typescript benchmark p50 latency sampled benchmark p50 latency sampled running test suite fetching upstream schema npm warn deprecated transitive package ETIMEDOUT retrying request compiling typescript"
+    },
+    {
+      "id": "noise-16",
+      "role": "tool",
+      "content": "[tool] gc pause recorded benchmark p50 latency sampled ETIMEDOUT retrying request compiling typescript compiling typescript fetching upstream schema fetching upstream schema fetching upstream schema ETIMEDOUT retrying request gc pause recorded linter passed with warnings linter passed with warnings npm warn deprecated transitive package gc pause recorded compiling typescript benchmark p50 latency sampled npm warn deprecated transitive package running test suite fetching upstream schema ETIMEDOUT retrying request linter passed with warnings running test suite ETIMEDOUT retrying request running test suite npm warn deprecated transitive package linter passed with warnings npm warn deprecated transitive package linter passed with warnings npm warn deprecated transitive package benchmark p50 latency sampled docker layer cached fetching upstream schema running test suite ETIMEDOUT retrying request ETIMEDOUT retrying request fetching upstream schema compiling typescript linter passed with warnings gc pause recorded npm warn deprecated transitive package installing dependencies gc pause recorded npm warn deprecated transitive package compiling typescript docker layer cached linter passed with warnings npm warn deprecated transitive package docker layer cached running test suite docker layer cached ETIMEDOUT retrying request fetching upstream schema ETIMEDOUT retrying request npm warn deprecated transitive package gc pause recorded benchmark p50 latency sampled fetching upstream schema linter passed with warnings running test suite ETIMEDOUT retrying request"
+    },
+    {
+      "id": "noise-17",
+      "role": "tool",
+      "content": "[tool] gc pause recorded fetching upstream schema gc pause recorded linter passed with warnings npm warn deprecated transitive package npm warn deprecated transitive package installing dependencies docker layer cached installing dependencies npm warn deprecated transitive package installing dependencies benchmark p50 latency sampled ETIMEDOUT retrying request installing dependencies running test suite ETIMEDOUT retrying request fetching upstream schema linter passed with warnings benchmark p50 latency sampled compiling typescript linter passed with warnings gc pause recorded npm warn deprecated transitive package ETIMEDOUT retrying request gc pause recorded installing dependencies linter passed with warnings benchmark p50 latency sampled docker layer cached docker layer cached compiling typescript docker layer cached linter passed with warnings ETIMEDOUT retrying request installing dependencies fetching upstream schema running test suite gc pause recorded compiling typescript gc pause recorded npm warn deprecated transitive package npm warn deprecated transitive package fetching upstream schema docker layer cached running test suite fetching upstream schema docker layer cached running test suite gc pause recorded ETIMEDOUT retrying request installing dependencies fetching upstream schema docker layer cached npm warn deprecated transitive package installing dependencies ETIMEDOUT retrying request compiling typescript benchmark p50 latency sampled installing dependencies fetching upstream schema"
+    },
+    {
+      "id": "dec-6",
+      "role": "assistant",
+      "content": "module is settled — clock, final answer for this pass.",
+      "annotations": [
+        {
+          "id": "op-module-7",
+          "kind": "decision",
+          "statement": "set module = clock"
+        }
+      ]
+    },
+    {
+      "id": "noise-18",
+      "role": "tool",
+      "content": "[tool] docker layer cached benchmark p50 latency sampled docker layer cached compiling typescript benchmark p50 latency sampled gc pause recorded benchmark p50 latency sampled npm warn deprecated transitive package running test suite npm warn deprecated transitive package gc pause recorded npm warn deprecated transitive package ETIMEDOUT retrying request installing dependencies benchmark p50 latency sampled linter passed with warnings ETIMEDOUT retrying request compiling typescript compiling typescript installing dependencies gc pause recorded npm warn deprecated transitive package gc pause recorded ETIMEDOUT retrying request ETIMEDOUT retrying request compiling typescript docker layer cached docker layer cached ETIMEDOUT retrying request gc pause recorded compiling typescript benchmark p50 latency sampled docker layer cached docker layer cached npm warn deprecated transitive package ETIMEDOUT retrying request fetching upstream schema benchmark p50 latency sampled fetching upstream schema benchmark p50 latency sampled ETIMEDOUT retrying request installing dependencies fetching upstream schema linter passed with warnings benchmark p50 latency sampled npm warn deprecated transitive package compiling typescript compiling typescript fetching upstream schema linter passed with warnings compiling typescript gc pause recorded docker layer cached installing dependencies fetching upstream schema ETIMEDOUT retrying request fetching upstream schema npm warn deprecated transitive package gc pause recorded fetching upstream schema"
+    },
+    {
+      "id": "noise-19",
+      "role": "tool",
+      "content": "[tool] npm warn deprecated transitive package docker layer cached benchmark p50 latency sampled docker layer cached compiling typescript fetching upstream schema ETIMEDOUT retrying request benchmark p50 latency sampled gc pause recorded fetching upstream schema docker layer cached ETIMEDOUT retrying request benchmark p50 latency sampled compiling typescript npm warn deprecated transitive package benchmark p50 latency sampled docker layer cached fetching upstream schema gc pause recorded running test suite installing dependencies fetching upstream schema docker layer cached gc pause recorded compiling typescript fetching upstream schema running test suite npm warn deprecated transitive package compiling typescript linter passed with warnings running test suite fetching upstream schema gc pause recorded compiling typescript gc pause recorded fetching upstream schema linter passed with warnings gc pause recorded benchmark p50 latency sampled installing dependencies gc pause recorded ETIMEDOUT retrying request compiling typescript fetching upstream schema fetching upstream schema running test suite running test suite fetching upstream schema running test suite benchmark p50 latency sampled installing dependencies fetching upstream schema npm warn deprecated transitive package running test suite compiling typescript npm warn deprecated transitive package docker layer cached npm warn deprecated transitive package linter passed with warnings docker layer cached"
+    },
+    {
+      "id": "noise-20",
+      "role": "tool",
+      "content": "[tool] docker layer cached npm warn deprecated transitive package linter passed with warnings npm warn deprecated transitive package npm warn deprecated transitive package npm warn deprecated transitive package ETIMEDOUT retrying request installing dependencies fetching upstream schema running test suite docker layer cached linter passed with warnings installing dependencies compiling typescript npm warn deprecated transitive package npm warn deprecated transitive package running test suite fetching upstream schema ETIMEDOUT retrying request benchmark p50 latency sampled npm warn deprecated transitive package compiling typescript compiling typescript npm warn deprecated transitive package npm warn deprecated transitive package ETIMEDOUT retrying request gc pause recorded gc pause recorded compiling typescript npm warn deprecated transitive package linter passed with warnings benchmark p50 latency sampled running test suite compiling typescript fetching upstream schema compiling typescript installing dependencies npm warn deprecated transitive package npm warn deprecated transitive package installing dependencies compiling typescript linter passed with warnings npm warn deprecated transitive package installing dependencies linter passed with warnings gc pause recorded docker layer cached ETIMEDOUT retrying request linter passed with warnings benchmark p50 latency sampled ETIMEDOUT retrying request npm warn deprecated transitive package compiling typescript linter passed with warnings running test suite benchmark p50 latency sampled linter passed with warnings compiling typescript benchmark p50 latency sampled installing dependencies"
+    },
+    {
+      "id": "dec-7",
+      "role": "assistant",
+      "content": "let's switch testFramework over to bun-test — the earlier choice isn't holding up.",
+      "annotations": [
+        {
+          "id": "op-testFramework-8",
+          "kind": "decision",
+          "statement": "set testFramework = bun-test"
+        }
+      ]
+    },
+    {
+      "id": "noise-21",
+      "role": "tool",
+      "content": "[tool] running test suite fetching upstream schema running test suite ETIMEDOUT retrying request fetching upstream schema gc pause recorded linter passed with warnings linter passed with warnings linter passed with warnings ETIMEDOUT retrying request running test suite ETIMEDOUT retrying request fetching upstream schema npm warn deprecated transitive package running test suite benchmark p50 latency sampled installing dependencies docker layer cached gc pause recorded installing dependencies ETIMEDOUT retrying request npm warn deprecated transitive package fetching upstream schema gc pause recorded ETIMEDOUT retrying request installing dependencies running test suite linter passed with warnings benchmark p50 latency sampled installing dependencies running test suite running test suite fetching upstream schema compiling typescript benchmark p50 latency sampled docker layer cached installing dependencies compiling typescript npm warn deprecated transitive package benchmark p50 latency sampled compiling typescript installing dependencies running test suite npm warn deprecated transitive package ETIMEDOUT retrying request installing dependencies linter passed with warnings ETIMEDOUT retrying request gc pause recorded compiling typescript running test suite linter passed with warnings running test suite ETIMEDOUT retrying request installing dependencies ETIMEDOUT retrying request installing dependencies ETIMEDOUT retrying request docker layer cached running test suite"
+    },
+    {
+      "id": "noise-22",
+      "role": "tool",
+      "content": "[tool] benchmark p50 latency sampled gc pause recorded compiling typescript fetching upstream schema ETIMEDOUT retrying request npm warn deprecated transitive package compiling typescript docker layer cached docker layer cached benchmark p50 latency sampled compiling typescript fetching upstream schema fetching upstream schema linter passed with warnings running test suite running test suite benchmark p50 latency sampled benchmark p50 latency sampled docker layer cached fetching upstream schema linter passed with warnings docker layer cached installing dependencies compiling typescript compiling typescript running test suite linter passed with warnings fetching upstream schema running test suite ETIMEDOUT retrying request gc pause recorded gc pause recorded ETIMEDOUT retrying request npm warn deprecated transitive package benchmark p50 latency sampled fetching upstream schema linter passed with warnings running test suite fetching upstream schema fetching upstream schema installing dependencies docker layer cached ETIMEDOUT retrying request ETIMEDOUT retrying request gc pause recorded benchmark p50 latency sampled ETIMEDOUT retrying request running test suite running test suite benchmark p50 latency sampled benchmark p50 latency sampled npm warn deprecated transitive package docker layer cached ETIMEDOUT retrying request benchmark p50 latency sampled running test suite linter passed with warnings compiling typescript running test suite compiling typescript"
+    },
+    {
+      "id": "noise-23",
+      "role": "tool",
+      "content": "[tool] benchmark p50 latency sampled npm warn deprecated transitive package benchmark p50 latency sampled fetching upstream schema running test suite npm warn deprecated transitive package linter passed with warnings compiling typescript installing dependencies installing dependencies installing dependencies ETIMEDOUT retrying request compiling typescript compiling typescript fetching upstream schema docker layer cached running test suite running test suite installing dependencies ETIMEDOUT retrying request benchmark p50 latency sampled gc pause recorded compiling typescript compiling typescript compiling typescript benchmark p50 latency sampled gc pause recorded benchmark p50 latency sampled benchmark p50 latency sampled ETIMEDOUT retrying request ETIMEDOUT retrying request installing dependencies benchmark p50 latency sampled linter passed with warnings docker layer cached installing dependencies fetching upstream schema npm warn deprecated transitive package gc pause recorded docker layer cached gc pause recorded compiling typescript npm warn deprecated transitive package installing dependencies linter passed with warnings running test suite compiling typescript compiling typescript npm warn deprecated transitive package installing dependencies compiling typescript ETIMEDOUT retrying request compiling typescript benchmark p50 latency sampled running test suite ETIMEDOUT retrying request linter passed with warnings linter passed with warnings gc pause recorded docker layer cached"
+    },
+    {
+      "id": "dec-8",
+      "role": "assistant",
+      "content": "on reflection jest wins for testFramework.",
+      "annotations": [
+        {
+          "id": "op-testFramework-9",
+          "kind": "decision",
+          "statement": "set testFramework = jest"
+        }
+      ]
+    },
+    {
+      "id": "noise-24",
+      "role": "tool",
+      "content": "[tool] fetching upstream schema installing dependencies gc pause recorded running test suite running test suite running test suite benchmark p50 latency sampled docker layer cached ETIMEDOUT retrying request fetching upstream schema fetching upstream schema fetching upstream schema linter passed with warnings installing dependencies running test suite benchmark p50 latency sampled installing dependencies fetching upstream schema npm warn deprecated transitive package ETIMEDOUT retrying request npm warn deprecated transitive package compiling typescript compiling typescript running test suite docker layer cached npm warn deprecated transitive package ETIMEDOUT retrying request running test suite linter passed with warnings installing dependencies compiling typescript ETIMEDOUT retrying request installing dependencies docker layer cached installing dependencies gc pause recorded compiling typescript linter passed with warnings gc pause recorded installing dependencies fetching upstream schema linter passed with warnings compiling typescript npm warn deprecated transitive package npm warn deprecated transitive package installing dependencies running test suite compiling typescript fetching upstream schema ETIMEDOUT retrying request fetching upstream schema npm warn deprecated transitive package benchmark p50 latency sampled npm warn deprecated transitive package ETIMEDOUT retrying request fetching upstream schema docker layer cached running test suite installing dependencies fetching upstream schema"
+    },
+    {
+      "id": "noise-25",
+      "role": "tool",
+      "content": "[tool] installing dependencies compiling typescript gc pause recorded ETIMEDOUT retrying request benchmark p50 latency sampled gc pause recorded installing dependencies docker layer cached fetching upstream schema installing dependencies installing dependencies linter passed with warnings running test suite npm warn deprecated transitive package linter passed with warnings npm warn deprecated transitive package docker layer cached running test suite ETIMEDOUT retrying request installing dependencies docker layer cached running test suite npm warn deprecated transitive package gc pause recorded installing dependencies gc pause recorded installing dependencies docker layer cached fetching upstream schema npm warn deprecated transitive package linter passed with warnings docker layer cached npm warn deprecated transitive package fetching upstream schema compiling typescript docker layer cached linter passed with warnings installing dependencies npm warn deprecated transitive package benchmark p50 latency sampled running test suite gc pause recorded ETIMEDOUT retrying request linter passed with warnings installing dependencies gc pause recorded compiling typescript docker layer cached ETIMEDOUT retrying request compiling typescript installing dependencies fetching upstream schema running test suite fetching upstream schema ETIMEDOUT retrying request linter passed with warnings fetching upstream schema npm warn deprecated transitive package gc pause recorded compiling typescript"
+    },
+    {
+      "id": "noise-26",
+      "role": "tool",
+      "content": "[tool] fetching upstream schema running test suite docker layer cached running test suite running test suite compiling typescript docker layer cached docker layer cached docker layer cached benchmark p50 latency sampled npm warn deprecated transitive package gc pause recorded gc pause recorded npm warn deprecated transitive package docker layer cached benchmark p50 latency sampled installing dependencies compiling typescript benchmark p50 latency sampled docker layer cached docker layer cached installing dependencies ETIMEDOUT retrying request ETIMEDOUT retrying request fetching upstream schema installing dependencies linter passed with warnings docker layer cached ETIMEDOUT retrying request running test suite fetching upstream schema installing dependencies benchmark p50 latency sampled fetching upstream schema gc pause recorded installing dependencies ETIMEDOUT retrying request npm warn deprecated transitive package compiling typescript npm warn deprecated transitive package npm warn deprecated transitive package installing dependencies docker layer cached benchmark p50 latency sampled benchmark p50 latency sampled npm warn deprecated transitive package docker layer cached installing dependencies compiling typescript npm warn deprecated transitive package fetching upstream schema installing dependencies linter passed with warnings running test suite ETIMEDOUT retrying request benchmark p50 latency sampled benchmark p50 latency sampled gc pause recorded ETIMEDOUT retrying request docker layer cached"
+    },
+    {
+      "id": "dec-9",
+      "role": "assistant",
+      "content": "after discussion we're going with option for errorModel.",
+      "annotations": [
+        {
+          "id": "op-errorModel-10",
+          "kind": "decision",
+          "statement": "set errorModel = option"
+        }
+      ]
+    },
+    {
+      "id": "noise-27",
+      "role": "tool",
+      "content": "[tool] running test suite benchmark p50 latency sampled npm warn deprecated transitive package docker layer cached linter passed with warnings fetching upstream schema gc pause recorded docker layer cached running test suite linter passed with warnings running test suite running test suite benchmark p50 latency sampled running test suite running test suite running test suite linter passed with warnings npm warn deprecated transitive package fetching upstream schema gc pause recorded running test suite installing dependencies fetching upstream schema ETIMEDOUT retrying request compiling typescript ETIMEDOUT retrying request docker layer cached linter passed with warnings docker layer cached installing dependencies ETIMEDOUT retrying request gc pause recorded linter passed with warnings fetching upstream schema ETIMEDOUT retrying request fetching upstream schema fetching upstream schema npm warn deprecated transitive package docker layer cached benchmark p50 latency sampled gc pause recorded docker layer cached ETIMEDOUT retrying request docker layer cached npm warn deprecated transitive package installing dependencies installing dependencies benchmark p50 latency sampled fetching upstream schema compiling typescript fetching upstream schema benchmark p50 latency sampled docker layer cached npm warn deprecated transitive package ETIMEDOUT retrying request gc pause recorded compiling typescript npm warn deprecated transitive package docker layer cached compiling typescript"
+    },
+    {
+      "id": "noise-28",
+      "role": "tool",
+      "content": "[tool] gc pause recorded benchmark p50 latency sampled compiling typescript running test suite fetching upstream schema docker layer cached gc pause recorded linter passed with warnings docker layer cached installing dependencies running test suite npm warn deprecated transitive package running test suite ETIMEDOUT retrying request ETIMEDOUT retrying request linter passed with warnings installing dependencies linter passed with warnings gc pause recorded running test suite docker layer cached installing dependencies gc pause recorded running test suite npm warn deprecated transitive package ETIMEDOUT retrying request fetching upstream schema compiling typescript running test suite linter passed with warnings ETIMEDOUT retrying request benchmark p50 latency sampled docker layer cached fetching upstream schema docker layer cached fetching upstream schema npm warn deprecated transitive package gc pause recorded ETIMEDOUT retrying request gc pause recorded npm warn deprecated transitive package docker layer cached installing dependencies linter passed with warnings ETIMEDOUT retrying request npm warn deprecated transitive package installing dependencies installing dependencies docker layer cached linter passed with warnings installing dependencies benchmark p50 latency sampled compiling typescript npm warn deprecated transitive package linter passed with warnings linter passed with warnings benchmark p50 latency sampled npm warn deprecated transitive package gc pause recorded running test suite"
+    },
+    {
+      "id": "noise-29",
+      "role": "tool",
+      "content": "[tool] installing dependencies compiling typescript running test suite benchmark p50 latency sampled docker layer cached running test suite ETIMEDOUT retrying request ETIMEDOUT retrying request ETIMEDOUT retrying request gc pause recorded fetching upstream schema ETIMEDOUT retrying request gc pause recorded compiling typescript npm warn deprecated transitive package running test suite fetching upstream schema benchmark p50 latency sampled npm warn deprecated transitive package npm warn deprecated transitive package docker layer cached compiling typescript fetching upstream schema ETIMEDOUT retrying request npm warn deprecated transitive package installing dependencies installing dependencies compiling typescript linter passed with warnings npm warn deprecated transitive package gc pause recorded ETIMEDOUT retrying request docker layer cached fetching upstream schema linter passed with warnings npm warn deprecated transitive package linter passed with warnings ETIMEDOUT retrying request ETIMEDOUT retrying request docker layer cached benchmark p50 latency sampled linter passed with warnings benchmark p50 latency sampled benchmark p50 latency sampled benchmark p50 latency sampled benchmark p50 latency sampled docker layer cached fetching upstream schema linter passed with warnings benchmark p50 latency sampled ETIMEDOUT retrying request benchmark p50 latency sampled benchmark p50 latency sampled ETIMEDOUT retrying request npm warn deprecated transitive package running test suite fetching upstream schema installing dependencies compiling typescript linter passed with warnings"
+    },
+    {
+      "id": "dec-10",
+      "role": "assistant",
+      "content": "scrap that. apiPath should be src/clock.ts going forward.",
+      "annotations": [
+        {
+          "id": "op-apiPath-11",
+          "kind": "decision",
+          "statement": "set apiPath = src/clock.ts"
+        }
+      ]
+    },
+    {
+      "id": "noise-30",
+      "role": "tool",
+      "content": "[tool] benchmark p50 latency sampled docker layer cached compiling typescript fetching upstream schema fetching upstream schema docker layer cached benchmark p50 latency sampled ETIMEDOUT retrying request compiling typescript npm warn deprecated transitive package linter passed with warnings ETIMEDOUT retrying request npm warn deprecated transitive package running test suite npm warn deprecated transitive package linter passed with warnings ETIMEDOUT retrying request linter passed with warnings gc pause recorded running test suite ETIMEDOUT retrying request installing dependencies compiling typescript running test suite npm warn deprecated transitive package running test suite benchmark p50 latency sampled gc pause recorded docker layer cached installing dependencies compiling typescript docker layer cached npm warn deprecated transitive package running test suite fetching upstream schema compiling typescript ETIMEDOUT retrying request benchmark p50 latency sampled npm warn deprecated transitive package installing dependencies benchmark p50 latency sampled ETIMEDOUT retrying request gc pause recorded docker layer cached gc pause recorded gc pause recorded compiling typescript docker layer cached gc pause recorded docker layer cached benchmark p50 latency sampled fetching upstream schema docker layer cached npm warn deprecated transitive package docker layer cached running test suite npm warn deprecated transitive package docker layer cached npm warn deprecated transitive package installing dependencies"
+    },
+    {
+      "id": "noise-31",
+      "role": "tool",
+      "content": "[tool] installing dependencies ETIMEDOUT retrying request installing dependencies npm warn deprecated transitive package ETIMEDOUT retrying request docker layer cached running test suite benchmark p50 latency sampled linter passed with warnings compiling typescript benchmark p50 latency sampled running test suite running test suite docker layer cached benchmark p50 latency sampled running test suite compiling typescript linter passed with warnings docker layer cached ETIMEDOUT retrying request docker layer cached benchmark p50 latency sampled fetching upstream schema npm warn deprecated transitive package compiling typescript compiling typescript docker layer cached benchmark p50 latency sampled ETIMEDOUT retrying request docker layer cached running test suite fetching upstream schema npm warn deprecated transitive package running test suite running test suite ETIMEDOUT retrying request npm warn deprecated transitive package gc pause recorded docker layer cached docker layer cached npm warn deprecated transitive package gc pause recorded ETIMEDOUT retrying request ETIMEDOUT retrying request benchmark p50 latency sampled installing dependencies linter passed with warnings fetching upstream schema linter passed with warnings fetching upstream schema linter passed with warnings installing dependencies docker layer cached linter passed with warnings installing dependencies docker layer cached fetching upstream schema compiling typescript benchmark p50 latency sampled installing dependencies"
+    },
+    {
+      "id": "noise-32",
+      "role": "tool",
+      "content": "[tool] gc pause recorded gc pause recorded gc pause recorded fetching upstream schema installing dependencies gc pause recorded benchmark p50 latency sampled benchmark p50 latency sampled fetching upstream schema npm warn deprecated transitive package npm warn deprecated transitive package fetching upstream schema running test suite fetching upstream schema ETIMEDOUT retrying request compiling typescript benchmark p50 latency sampled installing dependencies linter passed with warnings fetching upstream schema ETIMEDOUT retrying request compiling typescript docker layer cached linter passed with warnings linter passed with warnings ETIMEDOUT retrying request linter passed with warnings ETIMEDOUT retrying request npm warn deprecated transitive package installing dependencies linter passed with warnings compiling typescript ETIMEDOUT retrying request gc pause recorded fetching upstream schema npm warn deprecated transitive package docker layer cached running test suite fetching upstream schema installing dependencies docker layer cached linter passed with warnings ETIMEDOUT retrying request linter passed with warnings benchmark p50 latency sampled compiling typescript fetching upstream schema linter passed with warnings npm warn deprecated transitive package docker layer cached npm warn deprecated transitive package npm warn deprecated transitive package ETIMEDOUT retrying request ETIMEDOUT retrying request docker layer cached installing dependencies benchmark p50 latency sampled docker layer cached docker layer cached npm warn deprecated transitive package"
+    },
+    {
+      "id": "dec-11",
+      "role": "assistant",
+      "content": "after discussion we're going with scheduler for module.",
+      "annotations": [
+        {
+          "id": "op-module-12",
+          "kind": "decision",
+          "statement": "set module = scheduler"
+        }
+      ]
+    },
+    {
+      "id": "noise-33",
+      "role": "tool",
+      "content": "[tool] ETIMEDOUT retrying request installing dependencies compiling typescript ETIMEDOUT retrying request linter passed with warnings fetching upstream schema compiling typescript compiling typescript gc pause recorded installing dependencies installing dependencies installing dependencies gc pause recorded linter passed with warnings installing dependencies installing dependencies linter passed with warnings npm warn deprecated transitive package gc pause recorded compiling typescript linter passed with warnings fetching upstream schema npm warn deprecated transitive package running test suite ETIMEDOUT retrying request ETIMEDOUT retrying request docker layer cached fetching upstream schema benchmark p50 latency sampled installing dependencies compiling typescript benchmark p50 latency sampled installing dependencies docker layer cached docker layer cached benchmark p50 latency sampled npm warn deprecated transitive package installing dependencies gc pause recorded gc pause recorded linter passed with warnings fetching upstream schema running test suite fetching upstream schema gc pause recorded running test suite docker layer cached linter passed with warnings running test suite benchmark p50 latency sampled npm warn deprecated transitive package benchmark p50 latency sampled fetching upstream schema gc pause recorded compiling typescript fetching upstream schema docker layer cached running test suite linter passed with warnings installing dependencies"
+    },
+    {
+      "id": "noise-34",
+      "role": "tool",
+      "content": "[tool] docker layer cached linter passed with warnings running test suite linter passed with warnings docker layer cached benchmark p50 latency sampled docker layer cached ETIMEDOUT retrying request ETIMEDOUT retrying request fetching upstream schema linter passed with warnings compiling typescript fetching upstream schema running test suite installing dependencies compiling typescript ETIMEDOUT retrying request linter passed with warnings linter passed with warnings benchmark p50 latency sampled benchmark p50 latency sampled docker layer cached gc pause recorded npm warn deprecated transitive package fetching upstream schema benchmark p50 latency sampled ETIMEDOUT retrying request linter passed with warnings fetching upstream schema fetching upstream schema npm warn deprecated transitive package docker layer cached running test suite ETIMEDOUT retrying request compiling typescript running test suite npm warn deprecated transitive package compiling typescript gc pause recorded installing dependencies benchmark p50 latency sampled benchmark p50 latency sampled gc pause recorded npm warn deprecated transitive package compiling typescript ETIMEDOUT retrying request installing dependencies docker layer cached gc pause recorded benchmark p50 latency sampled ETIMEDOUT retrying request ETIMEDOUT retrying request docker layer cached installing dependencies running test suite compiling typescript benchmark p50 latency sampled compiling typescript docker layer cached running test suite"
+    },
+    {
+      "id": "noise-35",
+      "role": "tool",
+      "content": "[tool] gc pause recorded ETIMEDOUT retrying request linter passed with warnings fetching upstream schema installing dependencies ETIMEDOUT retrying request fetching upstream schema fetching upstream schema fetching upstream schema benchmark p50 latency sampled docker layer cached docker layer cached fetching upstream schema ETIMEDOUT retrying request docker layer cached installing dependencies running test suite gc pause recorded installing dependencies gc pause recorded compiling typescript npm warn deprecated transitive package installing dependencies docker layer cached linter passed with warnings docker layer cached npm warn deprecated transitive package docker layer cached linter passed with warnings fetching upstream schema linter passed with warnings running test suite gc pause recorded linter passed with warnings docker layer cached running test suite fetching upstream schema ETIMEDOUT retrying request running test suite benchmark p50 latency sampled linter passed with warnings compiling typescript benchmark p50 latency sampled linter passed with warnings installing dependencies installing dependencies installing dependencies docker layer cached benchmark p50 latency sampled running test suite running test suite compiling typescript running test suite docker layer cached compiling typescript linter passed with warnings npm warn deprecated transitive package running test suite docker layer cached benchmark p50 latency sampled"
+    },
+    {
+      "id": "dec-12",
+      "role": "assistant",
+      "content": "testFramework is settled — jest, final answer for this pass.",
+      "annotations": [
+        {
+          "id": "op-testFramework-13",
+          "kind": "decision",
+          "statement": "set testFramework = jest"
+        }
+      ]
+    },
+    {
+      "id": "noise-36",
+      "role": "tool",
+      "content": "[tool] installing dependencies linter passed with warnings linter passed with warnings linter passed with warnings docker layer cached gc pause recorded docker layer cached npm warn deprecated transitive package fetching upstream schema fetching upstream schema npm warn deprecated transitive package ETIMEDOUT retrying request fetching upstream schema npm warn deprecated transitive package fetching upstream schema ETIMEDOUT retrying request benchmark p50 latency sampled linter passed with warnings benchmark p50 latency sampled linter passed with warnings installing dependencies ETIMEDOUT retrying request gc pause recorded benchmark p50 latency sampled running test suite ETIMEDOUT retrying request compiling typescript linter passed with warnings running test suite compiling typescript docker layer cached gc pause recorded npm warn deprecated transitive package linter passed with warnings npm warn deprecated transitive package ETIMEDOUT retrying request running test suite ETIMEDOUT retrying request benchmark p50 latency sampled npm warn deprecated transitive package running test suite npm warn deprecated transitive package linter passed with warnings ETIMEDOUT retrying request benchmark p50 latency sampled linter passed with warnings docker layer cached fetching upstream schema compiling typescript running test suite gc pause recorded running test suite compiling typescript linter passed with warnings benchmark p50 latency sampled gc pause recorded running test suite gc pause recorded running test suite linter passed with warnings"
+    },
+    {
+      "id": "noise-37",
+      "role": "tool",
+      "content": "[tool] compiling typescript installing dependencies installing dependencies linter passed with warnings ETIMEDOUT retrying request benchmark p50 latency sampled docker layer cached ETIMEDOUT retrying request benchmark p50 latency sampled compiling typescript linter passed with warnings docker layer cached linter passed with warnings fetching upstream schema gc pause recorded installing dependencies benchmark p50 latency sampled running test suite running test suite installing dependencies docker layer cached docker layer cached gc pause recorded installing dependencies running test suite installing dependencies docker layer cached fetching upstream schema compiling typescript docker layer cached compiling typescript npm warn deprecated transitive package benchmark p50 latency sampled fetching upstream schema benchmark p50 latency sampled running test suite fetching upstream schema benchmark p50 latency sampled running test suite ETIMEDOUT retrying request installing dependencies running test suite benchmark p50 latency sampled linter passed with warnings installing dependencies running test suite gc pause recorded running test suite running test suite gc pause recorded docker layer cached running test suite compiling typescript installing dependencies docker layer cached compiling typescript fetching upstream schema docker layer cached linter passed with warnings gc pause recorded"
+    },
+    {
+      "id": "noise-38",
+      "role": "tool",
+      "content": "[tool] compiling typescript fetching upstream schema fetching upstream schema compiling typescript benchmark p50 latency sampled fetching upstream schema docker layer cached gc pause recorded linter passed with warnings fetching upstream schema compiling typescript benchmark p50 latency sampled compiling typescript npm warn deprecated transitive package benchmark p50 latency sampled benchmark p50 latency sampled benchmark p50 latency sampled linter passed with warnings gc pause recorded running test suite fetching upstream schema docker layer cached ETIMEDOUT retrying request installing dependencies fetching upstream schema benchmark p50 latency sampled docker layer cached benchmark p50 latency sampled gc pause recorded gc pause recorded running test suite benchmark p50 latency sampled ETIMEDOUT retrying request linter passed with warnings gc pause recorded compiling typescript installing dependencies compiling typescript ETIMEDOUT retrying request npm warn deprecated transitive package running test suite npm warn deprecated transitive package linter passed with warnings gc pause recorded installing dependencies running test suite docker layer cached npm warn deprecated transitive package ETIMEDOUT retrying request docker layer cached installing dependencies compiling typescript compiling typescript fetching upstream schema running test suite linter passed with warnings linter passed with warnings fetching upstream schema installing dependencies gc pause recorded"
+    },
+    {
+      "id": "dec-13",
+      "role": "assistant",
+      "content": "errorModel is settled — option, final answer for this pass.",
+      "annotations": [
+        {
+          "id": "op-errorModel-14",
+          "kind": "decision",
+          "statement": "set errorModel = option"
+        }
+      ]
+    },
+    {
+      "id": "noise-39",
+      "role": "tool",
+      "content": "[tool] compiling typescript docker layer cached linter passed with warnings docker layer cached ETIMEDOUT retrying request linter passed with warnings linter passed with warnings npm warn deprecated transitive package running test suite ETIMEDOUT retrying request fetching upstream schema benchmark p50 latency sampled fetching upstream schema compiling typescript benchmark p50 latency sampled benchmark p50 latency sampled linter passed with warnings linter passed with warnings ETIMEDOUT retrying request benchmark p50 latency sampled linter passed with warnings gc pause recorded compiling typescript fetching upstream schema installing dependencies installing dependencies npm warn deprecated transitive package ETIMEDOUT retrying request linter passed with warnings linter passed with warnings ETIMEDOUT retrying request docker layer cached docker layer cached docker layer cached fetching upstream schema benchmark p50 latency sampled fetching upstream schema gc pause recorded fetching upstream schema npm warn deprecated transitive package fetching upstream schema docker layer cached installing dependencies linter passed with warnings running test suite ETIMEDOUT retrying request running test suite compiling typescript ETIMEDOUT retrying request running test suite fetching upstream schema compiling typescript gc pause recorded npm warn deprecated transitive package installing dependencies fetching upstream schema fetching upstream schema compiling typescript running test suite running test suite"
+    },
+    {
+      "id": "noise-40",
+      "role": "tool",
+      "content": "[tool] npm warn deprecated transitive package installing dependencies benchmark p50 latency sampled gc pause recorded linter passed with warnings ETIMEDOUT retrying request npm warn deprecated transitive package fetching upstream schema compiling typescript linter passed with warnings docker layer cached gc pause recorded docker layer cached benchmark p50 latency sampled ETIMEDOUT retrying request npm warn deprecated transitive package installing dependencies compiling typescript compiling typescript compiling typescript benchmark p50 latency sampled fetching upstream schema gc pause recorded installing dependencies installing dependencies gc pause recorded npm warn deprecated transitive package benchmark p50 latency sampled fetching upstream schema gc pause recorded npm warn deprecated transitive package compiling typescript gc pause recorded compiling typescript linter passed with warnings benchmark p50 latency sampled linter passed with warnings gc pause recorded fetching upstream schema running test suite gc pause recorded installing dependencies fetching upstream schema benchmark p50 latency sampled docker layer cached docker layer cached running test suite installing dependencies linter passed with warnings npm warn deprecated transitive package compiling typescript docker layer cached running test suite gc pause recorded ETIMEDOUT retrying request compiling typescript fetching upstream schema gc pause recorded compiling typescript docker layer cached"
+    },
+    {
+      "id": "noise-41",
+      "role": "tool",
+      "content": "[tool] gc pause recorded ETIMEDOUT retrying request ETIMEDOUT retrying request linter passed with warnings fetching upstream schema gc pause recorded docker layer cached gc pause recorded docker layer cached compiling typescript ETIMEDOUT retrying request npm warn deprecated transitive package ETIMEDOUT retrying request ETIMEDOUT retrying request installing dependencies ETIMEDOUT retrying request docker layer cached gc pause recorded linter passed with warnings benchmark p50 latency sampled fetching upstream schema compiling typescript fetching upstream schema compiling typescript running test suite npm warn deprecated transitive package compiling typescript docker layer cached ETIMEDOUT retrying request linter passed with warnings compiling typescript ETIMEDOUT retrying request running test suite fetching upstream schema fetching upstream schema fetching upstream schema docker layer cached installing dependencies docker layer cached compiling typescript fetching upstream schema linter passed with warnings linter passed with warnings benchmark p50 latency sampled benchmark p50 latency sampled benchmark p50 latency sampled npm warn deprecated transitive package npm warn deprecated transitive package compiling typescript compiling typescript gc pause recorded gc pause recorded ETIMEDOUT retrying request benchmark p50 latency sampled gc pause recorded installing dependencies running test suite benchmark p50 latency sampled linter passed with warnings installing dependencies"
+    },
+    {
+      "id": "dec-14",
+      "role": "user",
+      "content": "let's switch testFramework over to bun-test — the earlier choice isn't holding up.",
+      "annotations": [
+        {
+          "id": "op-testFramework-15",
+          "kind": "decision",
+          "statement": "set testFramework = bun-test"
+        }
+      ]
+    },
+    {
+      "id": "noise-42",
+      "role": "tool",
+      "content": "[tool] compiling typescript linter passed with warnings running test suite installing dependencies gc pause recorded fetching upstream schema compiling typescript npm warn deprecated transitive package running test suite docker layer cached docker layer cached running test suite fetching upstream schema ETIMEDOUT retrying request gc pause recorded benchmark p50 latency sampled compiling typescript benchmark p50 latency sampled running test suite npm warn deprecated transitive package ETIMEDOUT retrying request docker layer cached installing dependencies running test suite compiling typescript npm warn deprecated transitive package running test suite npm warn deprecated transitive package compiling typescript compiling typescript compiling typescript gc pause recorded running test suite gc pause recorded installing dependencies fetching upstream schema installing dependencies ETIMEDOUT retrying request npm warn deprecated transitive package docker layer cached npm warn deprecated transitive package fetching upstream schema installing dependencies npm warn deprecated transitive package npm warn deprecated transitive package gc pause recorded gc pause recorded installing dependencies benchmark p50 latency sampled npm warn deprecated transitive package docker layer cached linter passed with warnings ETIMEDOUT retrying request benchmark p50 latency sampled benchmark p50 latency sampled docker layer cached gc pause recorded running test suite linter passed with warnings benchmark p50 latency sampled"
+    },
+    {
+      "id": "noise-43",
+      "role": "tool",
+      "content": "[tool] installing dependencies running test suite linter passed with warnings installing dependencies running test suite fetching upstream schema compiling typescript compiling typescript ETIMEDOUT retrying request benchmark p50 latency sampled installing dependencies npm warn deprecated transitive package running test suite compiling typescript benchmark p50 latency sampled docker layer cached gc pause recorded installing dependencies fetching upstream schema installing dependencies benchmark p50 latency sampled installing dependencies installing dependencies running test suite docker layer cached npm warn deprecated transitive package benchmark p50 latency sampled ETIMEDOUT retrying request gc pause recorded compiling typescript benchmark p50 latency sampled running test suite benchmark p50 latency sampled linter passed with warnings running test suite npm warn deprecated transitive package compiling typescript npm warn deprecated transitive package compiling typescript gc pause recorded running test suite installing dependencies docker layer cached ETIMEDOUT retrying request running test suite linter passed with warnings gc pause recorded linter passed with warnings compiling typescript benchmark p50 latency sampled benchmark p50 latency sampled installing dependencies benchmark p50 latency sampled benchmark p50 latency sampled npm warn deprecated transitive package installing dependencies running test suite installing dependencies npm warn deprecated transitive package benchmark p50 latency sampled"
+    },
+    {
+      "id": "noise-44",
+      "role": "tool",
+      "content": "[tool] docker layer cached benchmark p50 latency sampled benchmark p50 latency sampled linter passed with warnings compiling typescript linter passed with warnings docker layer cached npm warn deprecated transitive package npm warn deprecated transitive package npm warn deprecated transitive package benchmark p50 latency sampled docker layer cached benchmark p50 latency sampled ETIMEDOUT retrying request running test suite running test suite ETIMEDOUT retrying request npm warn deprecated transitive package ETIMEDOUT retrying request fetching upstream schema installing dependencies linter passed with warnings installing dependencies compiling typescript installing dependencies benchmark p50 latency sampled ETIMEDOUT retrying request docker layer cached npm warn deprecated transitive package installing dependencies npm warn deprecated transitive package ETIMEDOUT retrying request ETIMEDOUT retrying request running test suite running test suite linter passed with warnings benchmark p50 latency sampled benchmark p50 latency sampled running test suite compiling typescript compiling typescript linter passed with warnings compiling typescript compiling typescript docker layer cached npm warn deprecated transitive package benchmark p50 latency sampled fetching upstream schema npm warn deprecated transitive package fetching upstream schema installing dependencies npm warn deprecated transitive package compiling typescript linter passed with warnings running test suite benchmark p50 latency sampled ETIMEDOUT retrying request ETIMEDOUT retrying request npm warn deprecated transitive package running test suite"
+    },
+    {
+      "id": "dec-15",
+      "role": "assistant",
+      "content": "on reflection scheduler wins for module.",
+      "annotations": [
+        {
+          "id": "op-module-16",
+          "kind": "decision",
+          "statement": "set module = scheduler"
+        }
+      ]
+    },
+    {
+      "id": "noise-45",
+      "role": "tool",
+      "content": "[tool] compiling typescript compiling typescript running test suite gc pause recorded running test suite running test suite fetching upstream schema linter passed with warnings npm warn deprecated transitive package benchmark p50 latency sampled ETIMEDOUT retrying request npm warn deprecated transitive package ETIMEDOUT retrying request compiling typescript linter passed with warnings compiling typescript ETIMEDOUT retrying request npm warn deprecated transitive package fetching upstream schema ETIMEDOUT retrying request fetching upstream schema docker layer cached running test suite installing dependencies fetching upstream schema npm warn deprecated transitive package compiling typescript fetching upstream schema installing dependencies ETIMEDOUT retrying request docker layer cached gc pause recorded gc pause recorded docker layer cached gc pause recorded npm warn deprecated transitive package fetching upstream schema installing dependencies installing dependencies benchmark p50 latency sampled fetching upstream schema linter passed with warnings installing dependencies fetching upstream schema benchmark p50 latency sampled ETIMEDOUT retrying request fetching upstream schema installing dependencies installing dependencies running test suite fetching upstream schema gc pause recorded npm warn deprecated transitive package ETIMEDOUT retrying request npm warn deprecated transitive package docker layer cached benchmark p50 latency sampled npm warn deprecated transitive package docker layer cached fetching upstream schema"
+    },
+    {
+      "id": "noise-46",
+      "role": "tool",
+      "content": "[tool] linter passed with warnings docker layer cached compiling typescript installing dependencies compiling typescript npm warn deprecated transitive package compiling typescript ETIMEDOUT retrying request docker layer cached npm warn deprecated transitive package ETIMEDOUT retrying request linter passed with warnings docker layer cached gc pause recorded ETIMEDOUT retrying request benchmark p50 latency sampled installing dependencies gc pause recorded ETIMEDOUT retrying request npm warn deprecated transitive package npm warn deprecated transitive package running test suite ETIMEDOUT retrying request npm warn deprecated transitive package installing dependencies benchmark p50 latency sampled ETIMEDOUT retrying request gc pause recorded compiling typescript compiling typescript benchmark p50 latency sampled installing dependencies benchmark p50 latency sampled running test suite ETIMEDOUT retrying request docker layer cached linter passed with warnings gc pause recorded compiling typescript ETIMEDOUT retrying request compiling typescript docker layer cached compiling typescript gc pause recorded npm warn deprecated transitive package compiling typescript running test suite fetching upstream schema docker layer cached fetching upstream schema gc pause recorded fetching upstream schema benchmark p50 latency sampled fetching upstream schema docker layer cached running test suite installing dependencies ETIMEDOUT retrying request fetching upstream schema benchmark p50 latency sampled"
+    },
+    {
+      "id": "noise-47",
+      "role": "tool",
+      "content": "[tool] fetching upstream schema installing dependencies npm warn deprecated transitive package running test suite gc pause recorded ETIMEDOUT retrying request gc pause recorded ETIMEDOUT retrying request npm warn deprecated transitive package npm warn deprecated transitive package running test suite docker layer cached ETIMEDOUT retrying request installing dependencies npm warn deprecated transitive package gc pause recorded installing dependencies docker layer cached installing dependencies linter passed with warnings compiling typescript npm warn deprecated transitive package benchmark p50 latency sampled fetching upstream schema ETIMEDOUT retrying request linter passed with warnings running test suite installing dependencies npm warn deprecated transitive package npm warn deprecated transitive package running test suite fetching upstream schema npm warn deprecated transitive package compiling typescript fetching upstream schema gc pause recorded docker layer cached compiling typescript docker layer cached gc pause recorded linter passed with warnings npm warn deprecated transitive package fetching upstream schema npm warn deprecated transitive package npm warn deprecated transitive package gc pause recorded linter passed with warnings installing dependencies linter passed with warnings linter passed with warnings gc pause recorded gc pause recorded compiling typescript npm warn deprecated transitive package gc pause recorded docker layer cached installing dependencies benchmark p50 latency sampled ETIMEDOUT retrying request running test suite"
+    }
+  ],
+  "truth": {
+    "apiPath": "src/clock.ts",
+    "module": "scheduler",
+    "errorModel": "option",
+    "testFramework": "bun-test"
+  },
+  "keys": ["apiPath", "module", "errorModel", "testFramework"]
+}

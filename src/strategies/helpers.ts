@@ -14,6 +14,16 @@ export const EMPTY_USAGE: CompactionUsage = {
   outputTokens: 0,
 };
 
+export class StrategyExecutionError extends Error {
+  constructor(
+    message: string,
+    readonly usage: CompactionUsage,
+  ) {
+    super(message);
+    this.name = "StrategyExecutionError";
+  }
+}
+
 export function addUsage(
   left: CompactionUsage,
   right: CompactionUsage,
@@ -81,11 +91,16 @@ export function evictOutsideTail(
     .map((event) => event.id);
 }
 
-export function assertMemoryFits(prefix: AgentEvent, budget: Budget): void {
+export function assertMemoryFits(
+  prefix: AgentEvent,
+  budget: Budget,
+  usage: CompactionUsage = EMPTY_USAGE,
+): void {
   const tokens = contextTokens([prefix]);
   if (tokens > budget.activeTokens) {
-    throw new Error(
+    throw new StrategyExecutionError(
       `Compacted memory (${tokens} estimated tokens) exceeds active budget (${budget.activeTokens})`,
+      usage,
     );
   }
 }

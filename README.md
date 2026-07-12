@@ -1,63 +1,120 @@
 # rolling-context-lab
 
-A reproducible lab for measuring what happens when an agent continuously replaces raw history with bounded working memory.
+A reproducible experiment suite for measuring retention, context footprint, compactor cost, and failure modes across long-running agent context strategies.
 
-Most context compaction waits until a conversation approaches the model window, then summarizes a large block at once. This project tests the inverse: update a compact representation throughout the run and keep only a small recent raw tail.
+The main result is not that one memory design always wins. On the controlled adversarial trajectory in this repository, **threshold summary and fresh-context checkpoints form the practical Pareto frontier**: they match rolling summary's retention with far fewer compactor calls. Structured memory is substantially more expensive and can fail hard at tight budgets. Full context avoids compactor calls but moves cost into every downstream application request.
 
 ```text
-recorded event log ──▶ context strategy ──▶ final bounded context
-                              │                       │
-                              │                       └──▶ evaluator / judge
-                              │                              (benchmark only)
-                              ├── full history: no compactor calls
-                              ├── threshold: call on overflow
-                              ├── rolling: call after every event
-                              └── structured: call after every event
+recorded trajectory ──▶ context strategy ──▶ bounded context ──▶ independent judge
+                              │                                      (benchmark only)
+                              ├── recency baseline: no compactor
+                              ├── threshold: compact on overflow
+                              ├── fresh: rebuild at checkpoints
+                              ├── rolling: compact every event
+                              ├── structured: update typed memory every event
+                              └── full context: retain all raw events
 ```
 
-## Model calls: two roles, not simply 2×
+## Evidence at a glance
 
-A model-based experiment can have a **compactor model** and an independent **evaluator/judge model**, but that does not mean every trial makes two calls:
+The expanded evidence bundle contains **225 completed synthetic cells**:
 
-| Strategy                         | Compactor calls during one trajectory | Final model-evaluator calls (when enabled) |
-| -------------------------------- | ------------------------------------: | -----------------------------------------: |
-| `full-context`                   |                                     0 |                                          1 |
-| recency-only control             |                                     0 |                                          1 |
-| `threshold-summary`              | On budget overflow—often one or a few |                                          1 |
-| fresh-context/checkpoint control |                    On each checkpoint |                                          1 |
-| `rolling-summary`                |                        Once per event |                                          1 |
-| `structured-memory`              |                        Once per event |                                          1 |
+- **135-cell cross-family sweep:** 3 compactor families × 3 judge families × 3 strategies × 5 repeated calls.
+- **30-cell retention/cost comparison:** 6 strategies × 5 repeated calls.
+- **60-cell budget sweep:** 4 budgets × 5 strategies × 3 repeated calls.
 
-For example, a 56-event rolling-summary trial normally makes 56 compactor calls and one final judge call—not two calls total. Purely deterministic/offline evaluations make zero judge-model calls.
+All use a generated 64-event adversarial recency-trap trajectory. Ground truth comes from event order, not judge opinion or substring matching. The judge receives paraphrased recovery questions. Requested and served model metadata, usage, latency, failures, raw cell distributions, configs, and hashes are preserved in [`results/expanded/`](results/expanded/).
 
-The event trajectory is recorded before the trial; the lab does not pay a model to regenerate every conversation turn. The final evaluator reads the context produced by the strategy and answers recovery or continuation questions. Deterministic ground truth—never the judge's opinion—determines the score. Invalid model output can cause bounded retries, which are included in usage and failure reporting.
+### Cross-family sign stability
 
-The two model roles are selected independently in cross-family experiments. A cell is `(compactor model, judge model, strategy, trajectory, trial)`, so an OpenAI compactor can be evaluated by Anthropic or Google rather than only grading its own output style. Same-family cells remain as controls.
+At a 6K window and 25% active cap:
 
-**Deployment cost and benchmark cost are reported separately.** The judge is measurement overhead and would not be part of a production context manager. Production context-management cost is the compactor calls; normal application/agent model calls are outside this comparison.
+| Strategy          | Successful cells | Mean retention [95% CI] | Strategy failures | Infrastructure failures |
+| ----------------- | ---------------: | ----------------------: | ----------------: | ----------------------: |
+| recency baseline  |               45 |       0.00 [0.00, 0.00] |                 0 |                       0 |
+| threshold summary |               45 |       0.99 [0.98, 1.00] |                 0 |                       0 |
+| fresh context     |               45 |       1.00 [1.00, 1.00] |                 0 |                       0 |
 
-## Status
+The direction survives OpenAI-, Anthropic-, and Google-family compactors and judges, including same-family and cross-family cells. This is sign stability on one controlled trajectory, not population-level model independence.
 
-Working harness with a first complete live comparison. The offline smoke result verifies plumbing with an **oracle fixture compactor**; it is not a model-quality claim. The live result below runs the same fixture through a real model (`gpt-5.6-luna`) over 45 checkpointed trials and is reproducible from a committed config.
+### Retention versus compactor work
 
-This is one model on one synthetic trajectory. It is a method and a starting data point, not a universal ranking of context strategies. See [Results](#results) and [Experiment roadmap](#experiment-roadmap).
+OpenAI-family compactor, Anthropic-family judge, 6K window, 25% active cap:
 
-## Question
+| Strategy          |                   Retention | Mean compactor calls | Mean compactor tokens | Mean final context | Strategy failures |
+| ----------------- | --------------------------: | -------------------: | --------------------: | -----------------: | ----------------: |
+| recency baseline  |                        0.00 |                    0 |                     0 |              1,227 |               0/5 |
+| threshold summary |                        1.00 |                   11 |                18,210 |                258 |               0/5 |
+| fresh context     |                        1.00 |                   11 |                18,718 |              1,026 |               0/5 |
+| rolling summary   |                        1.00 |                   64 |                48,760 |                381 |               0/5 |
+| structured memory | 1.00 among successful cells |                   64 |               100,882 |              1,216 |               4/5 |
+| full context      |                        1.00 |                    0 |                     0 |             19,585 |               0/5 |
 
-Can continuously updated structured memory plus a small raw tail preserve task quality at a lower active-context budget than full history or threshold prose compaction, after compactor calls are included in the cost?
+Historical failed structured-memory cells did not retain partial provider usage, so their displayed cost is conservative. Current runners preserve compactor usage when a strategy exceeds its footprint.
 
-The answer needs more than a memory-recall score. The lab tracks:
+### Budget sensitivity
 
-- goals, files, and conventions;
-- corrections and superseded decisions;
-- failed approaches and negative constraints;
-- decision reasons and unresolved questions;
-- unsupported provenance and stale superseded memory;
-- deterministic requirements and prohibitions in later task-model output;
-- raw events still exposed to the tested strategy;
-- estimated active tokens and provider-reported compactor usage.
+The budget sweep reinforces the trade-off:
 
-## Quickstart
+- At a **1K active budget**, threshold retained 1.00, fresh averaged 0.83, and structured memory failed in all three calls.
+- At **2K and 4K**, threshold, rolling, structured, and fresh all retained 1.00, but rolling and structured required 64 compactor calls per trajectory.
+- At **12K**, recency also reached 1.00 because the answer-bearing history fit in its tail. This placement dependency is why the suite includes an explicit recency control rather than treating raw retention as comprehension.
+
+See the generated [`results/expanded/REPORT.md`](results/expanded/REPORT.md) for full tables and accounting notes.
+
+## Real-trajectory validation result
+
+Two private, user-owned Pi sessions were deterministically sanitized into reduced-provenance fixtures. Raw sessions are neither committed nor published. The lab attempted seven real-trajectory probe variants and rejected every one before using it for a strategy claim.
+
+The failures included:
+
+- a binary label recoverable from recency and class priors;
+- parser behavior that retried valid `unknown` outcomes;
+- answer-bearing target fields missing from rendered context;
+- target paths leaked through probe IDs;
+- overlapping candidates enabling batch-level matching;
+- semantic filename priors;
+- first-occurrence alias numbering remaining predictive.
+
+The final alias-controlled pilot still scored recency above the preregistered 40% ceiling. Therefore:
+
+> **This repository makes no real-trajectory generalization or semantic-comprehension claim.**
+
+That is a completed negative validation result, not a hidden run. Raw invalid artifacts, hashes, per-variant diagnostics, and the stopping decision are in [`results/validation/`](results/validation/).
+
+## What the evidence supports
+
+Within the controlled synthetic trajectory and tested configurations:
+
+1. Threshold and fresh-context strategies preserve the answer-bearing state with much less compactor work than per-event rolling strategies.
+2. Rolling summary can reach the same retention but spends roughly 2.6× threshold's compactor tokens in the central comparison.
+3. Structured memory has the highest compactor cost and the highest tight-budget failure risk; the data do not support it as a universal winner.
+4. Full context is compactor-free, not cost-free: it supplies a much larger context to each ordinary application-model request.
+5. Recency baselines are mandatory. Their score changes sharply with budget, placement, label priors, and evaluator leakage.
+
+The evidence does **not** establish production task success, semantic comprehension on private sessions, or a universal ranking across trajectories.
+
+## Model calls and cost accounting
+
+A compactor model and judge model are separate roles, but that does not imply two calls per cell.
+
+| Strategy          | Compactor calls during a trajectory | Final judge calls |
+| ----------------- | ----------------------------------: | ----------------: |
+| full context      |                                   0 |        normally 1 |
+| recency baseline  |                                   0 |        normally 1 |
+| threshold summary |                         on overflow |        normally 1 |
+| fresh context     |                       on checkpoint |        normally 1 |
+| rolling summary   |                      once per event |        normally 1 |
+| structured memory |                      once per event |        normally 1 |
+
+A 64-event rolling cell normally incurs 64 compactor calls plus one judge call. Recorded trajectories are replayed; no agent model regenerates each event.
+
+- **Compactor usage** is deployment-relevant context-management work.
+- **Judge usage** is benchmark overhead.
+- **Ordinary application-model calls** are outside the context-manager comparison.
+- Retries, cache usage, served models, latency, and failure kind are recorded per cell.
+
+## Reproduce
 
 Requires [Bun](https://bun.sh/) 1.2 or newer.
 
@@ -67,187 +124,64 @@ cd rolling-context-lab
 bun install
 bun run check
 bun run smoke
+bun run results:expanded
+bun run results:validation
 ```
 
-The smoke command writes:
+`smoke` is an offline plumbing check using fixture annotations as an oracle. Its scores are not model-quality results.
 
-```text
-results/smoke.latest.json
-results/smoke.latest.md
-```
+The expanded raw artifacts are committed, so report regeneration needs no provider credentials. Fresh provider runs require explicit environment-only configuration; the repository contains no private endpoint defaults and never reads local authentication stores.
 
-The committed report is generated by the same command. Its disclosure is part of the output:
-
-> Offline plumbing check using fixture annotations as an oracle. These scores are not model-quality benchmark results.
-
-## Strategies
-
-| Strategy            | Behavior                                                                                                                | Intended comparison                        |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| `full-context`      | Retains every raw event. It may exceed a configured cap because it is the control.                                      | Quality ceiling and token-growth baseline. |
-| `threshold-summary` | Compacts older events only when active context crosses the cap.                                                         | Conventional near-limit compaction.        |
-| `rolling-summary`   | Updates one continuation summary after every event and keeps a recent raw tail.                                         | Simple continuous compaction.              |
-| `structured-memory` | Updates typed goals, constraints, decisions, corrections, failures, unresolved items, and provenance after every event. | Continuous memory with explicit state.     |
-
-The fixture compactor reads planted annotations from a separate oracle event log. Strategies receive annotation-free events, so live compactors and behavioral replay cannot see the planted answers. Tests enforce that boundary for live gateway requests.
-
-## Run a live compactor
-
-Copy the example configuration and provide a key locally:
+### Direct providers
 
 ```bash
-cp experiments/anthropic.example.json experiments/anthropic.local.json
+export OPENAI_API_KEY=...
 export ANTHROPIC_API_KEY=...
-bun run lab -- --config experiments/anthropic.local.json
+export GOOGLE_API_KEY=...
 ```
 
-Or run the repeated sweep against an OpenAI-compatible gateway. Supply the endpoint and API key explicitly through environment variables; the repository has no private endpoint default and does not inspect local authentication stores:
+### Explicit OpenAI-compatible transport
 
 ```bash
 export OPENAI_COMPATIBLE_BASE_URL=https://api.example.com/v1
 export OPENAI_COMPATIBLE_API_KEY=...
-bun run lab -- --config experiments/cloudflare-luna-live.json
 ```
 
-Any OpenAI-compatible `chat/completions` endpoint using bearer authentication works. Reasoning models are supported: the client uses `max_completion_tokens` and the default temperature.
+Never commit `.env` files, raw private sessions, endpoint-specific credentials, or private experiment outputs.
 
-The live configuration checkpoints each completed trial and resumes from its result file. It records compactor and behavioral-replay usage separately, including cache reads and writes when the endpoint reports them. Never commit `.env` files or live results containing private prompts.
+## Repository map
 
-A complete artifact is committed only after all configured trials finish. Partial sweeps that cannot support a full comparison are kept locally, not published as results.
+- [`results/expanded/`](results/expanded/) — canonical synthetic raw artifacts, manifest, and generated report.
+- [`results/validation/`](results/validation/) — rejected real-trajectory probe artifacts and deterministic validation ledger.
+- [`fixtures/generated/`](fixtures/generated/) — generated controlled trajectory families.
+- [`fixtures/real/`](fixtures/real/) — reduced-provenance sanitized fixtures; no raw sessions.
+- [`experiments/r2-cross-family.ts`](experiments/r2-cross-family.ts) — cross-family matrix runner.
+- [`experiments/real-bridge.ts`](experiments/real-bridge.ts) — resumable, checkpointed real-trajectory validation runner.
+- [`tools/summarize-expanded.ts`](tools/summarize-expanded.ts) — deterministic expanded report generator.
+- [`tools/summarize-validation.ts`](tools/summarize-validation.ts) — deterministic invalid-probe ledger generator.
+- [`tools/select-real-session.ts`](tools/select-real-session.ts) — deterministic private-corpus fixture selection; emits no raw paths or text.
+- [`docs/FINDINGS.md`](docs/FINDINGS.md) — narrative interpretation.
 
-## Results
+## Methodological safeguards
 
-First live sweep: `gpt-5.6-luna` as both compactor and replay model, over `fixtures/coding-session.json` (a ~5.7K-token synthetic coding trajectory), 5 trials per cell, in a 16K working window so the active caps actually bind. Config: [`experiments/cloudflare-luna-live.json`](experiments/cloudflare-luna-live.json). Full artifact: [`results/cloudflare-gpt-5.6-luna.live.md`](results/cloudflare-gpt-5.6-luna.live.md).
+- Ground truth is derived from event order; last-writer state is never inferred from prose keywords.
+- Strategies receive annotation-free events.
+- Recency controls must fail before a comprehension-style probe is accepted.
+- Same-family and cross-family compactor/judge cells are separated.
+- Infrastructure, evaluator, fixture, and strategy failures are distinct.
+- Failed cells remain in primary denominators.
+- Atomic per-cell checkpoints make interrupted runs resumable.
+- Fixture privacy is enforced by deterministic scans; LLM de-anonymization guesses are not treated as authoritative.
+- Artifact hashes and expected cell inventories are tested in CI.
+- Claims are narrower than the available artifacts, never broader.
 
-All numbers are **per-trial means over 5 trials** (what one run costs), not sums.
+## Historical first sweep
 
-| Strategy          | Cap | Retention | Behavior | Compactor calls | Compactor tokens (in+out) | Mean active context |
-| ----------------- | --: | --------: | -------: | --------------: | ------------------------: | ------------------: |
-| threshold-summary | 15% |    7.00/7 |   7.00/7 |               1 |                     4,302 |                 384 |
-| threshold-summary | 25% |    7.00/7 |   6.80/7 |               1 |                     4,253 |                 373 |
-| threshold-summary | 75% |    7.00/7 |   6.60/7 |               0 |                         0 |               5,729 |
-| rolling-summary   | 15% |    6.80/7 |   6.80/7 |              12 |                    13,426 |                 797 |
-| rolling-summary   | 25% |    6.80/7 |   6.40/7 |              12 |                    11,732 |                 618 |
-| rolling-summary   | 75% |    7.00/7 |   6.80/7 |              12 |                    12,950 |                 729 |
-| structured-memory | 15% |    7.00/7 |   6.80/7 |              12 |                    15,340 |               1,161 |
-| structured-memory | 25% |    7.00/7 |   6.80/7 |              12 |                    15,356 |               1,172 |
-| structured-memory | 75% |    7.00/7 |   6.80/7 |              12 |                    15,499 |               1,187 |
-
-Retention and behavior are means over 5 trials; no significance test is implied. Active context is the provider-neutral estimate (UTF-8 bytes / 4). Compactor tokens are the provider-reported input plus output.
-
-What this run shows on this trajectory:
-
-- **Continuous compaction bought a much smaller active context, but not for free.** Rolling and structured memory held the active context near 0.6K–1.2K tokens regardless of the cap, versus threshold-summary carrying the full 5.7K transcript whenever it fit under the cap. They ran the compactor 12 times instead of 0–1, paying **3–4× the compactor tokens** to do it.
-- **Structured memory kept retention at 7/7 with zero integrity violations in all 45 cells** — no invented state, no stale superseded items. It was also the most expensive strategy.
-- **Rolling prose summary is where quality slipped**: retention fell to 6.8/7 and behavioral replay to 6.4/7 at the 25% cap. This is the cumulative-distortion cost of repeatedly rewriting one prose blob showing up as data, not speculation.
-- **Threshold-summary only compacts when it must.** At a 75% cap it never triggered and kept the whole transcript live (5,729 tokens); at tighter caps it compacted once and dropped active context to ~380 tokens while holding 7/7 retention.
-
-The honest takeaway: on this short, well-structured trajectory every strategy preserved most of what mattered, so the interesting differences are in **cost and failure mode**, not headline accuracy. Continuous structured memory is the safest to compress aggressively; rolling prose is the cheapest continuous option but the first to distort; threshold is cheapest of all when the window has room to spare. A general ranking needs longer, messier trajectories and more models — see the roadmap.
-
-A narrative writeup of this run is in [docs/FINDINGS.md](docs/FINDINGS.md).
-
-## Configuration
-
-```json
-{
-  "modelWindowTokens": 16000,
-  "activePercents": [15, 25, 75],
-  "recentTailPercent": 25,
-  "strategies": ["threshold", "rolling", "structured"],
-  "compactor": "cloudflare-gateway",
-  "model": "gpt-5.6-luna",
-  "trials": 5
-}
-```
-
-Choose `modelWindowTokens` and `activePercents` so the caps actually bind on your trajectory. If every cap sits above the whole transcript, threshold-summary never triggers and the comparison is meaningless — the live config uses a 16K window against a ~5.7K trajectory so the 15% and 25% caps force compaction while 75% does not.
-
-Active-context percentage and memory design are separate variables. Two strategies can both use a 5% cap while dividing it differently between compacted memory and untouched recent events.
-
-Offline token counts use a provider-neutral estimate of UTF-8 bytes divided by four. They are useful for enforcing the same harness budget, not for predicting a provider invoice. Live provider usage is recorded separately.
-
-## Why keep the raw transcript?
-
-A tested agent should not regain evicted history accidentally. The evaluator still needs the original trajectory to determine what disappeared.
-
-The harness therefore treats the raw transcript as an append-only event log. A strategy receives new events as they occur, but its rendered context contains only the state and tail that strategy retained. Tests verify that evicted event IDs are absent from the exposed raw tail.
-
-This makes a future **compaction-loss ledger** possible:
-
-```text
-preserved     facts recoverable from compacted state
-omitted       relevant facts no longer recoverable
-distorted     retained facts whose meaning changed
-invented      state unsupported by any source event
-stale         superseded state still presented as active
-```
-
-## Current smoke fixture
-
-`fixtures/coding-session.json` contains a synthetic coding trajectory with planted:
-
-- task and file goals;
-- conventions;
-- a correction from `Layer.sync` to `Layer.effect`;
-- a read-only path that must not be retried;
-- a decision and its reason;
-- a later file-path decision that supersedes the first;
-- an unresolved question;
-- verbose irrelevant tool output.
-
-The fixture is intentionally inspectable. It tests accounting, eviction, supersession, and reporting. It does not simulate natural model errors.
-
-## Experiment roadmap
-
-### Stage 1: semantic compactor retention — done (first pass)
-
-Threshold, rolling, and structured strategies were run through the fixed trajectory at 15%, 25%, and 75% caps, 5 trials each, with `gpt-5.6-luna` as the compactor. See [Results](#results). `full-context` is retained as the offline control; it was not part of the live sweep because it never compacts.
-
-### Stage 2: behavioral replay — done (first pass)
-
-A separate `gpt-5.6-luna` pass continued from each rendered context and was scored on deterministic behaviors: retrying a known failed action, using the corrected API, following the active file decision over the superseded one, and explaining a decision. Scores are in the Results table.
-
-Both first passes are one model on one synthetic trajectory. They establish the method and a baseline, not a general ranking.
-
-### Stage 3: repository tasks
-
-Use paired coding tasks with tests and blinded review. Record main-agent tokens, compactor tokens, cache reads and writes when available, tool calls, latency, repeated work, and task success.
-
-### Stage 4: million-token trajectories
-
-Only after the harness survives smaller controlled runs, replay trajectories long enough for 2%–90% caps of a one-million-token window to differ materially. A percentage sweep on a short transcript would measure configuration labels rather than compaction behavior.
+The repository retains the original 45-cell, one-model synthetic sweep for provenance in [`results/cloudflare-gpt-5.6-luna.live.md`](results/cloudflare-gpt-5.6-luna.live.md). It is superseded by the expanded evidence bundle for conclusions.
 
 ## Prior work
 
-These projects motivate the experiment but do not answer the exact percentage-sweep question:
-
-- [MemGPT](https://arxiv.org/abs/2310.08560) treats context management as hierarchical virtual memory.
-- [ReSum](https://arxiv.org/abs/2509.13313) periodically summarizes long search trajectories and reports gains over its ReAct baseline on long-horizon search tasks.
-- [Active Context Compression](https://arxiv.org/abs/2601.07190) reports lower token use with equal aggregate success in a small five-task SWE-bench Lite study; that sample is too small for a general claim.
-- [Mastra Observational Memory](https://mastra.ai/research/observational-memory) replaces processed messages with structured observations and reports strong LongMemEval results. Those are vendor-reported conversational-memory results, not coding-agent results.
-- [Multi-Head Recurrent Memory Agents](https://arxiv.org/abs/2607.01523) studies fixed-size recurrent textual memory on long-context reasoning up to one million tokens.
-- [Anthropic server-side compaction](https://platform.claude.com/docs/en/build-with-claude/compaction) documents summary replacement, prompt-cache boundaries, and the additional billed sampling iteration used to generate a compaction block.
-
-There is no cited head-to-head benchmark here proving that continuous compaction is cheaper or better than fresh-context loops, full history, or threshold compaction.
-
-## Design principles
-
-- **Raw logs are evidence, not active memory.** Store them for evaluation without quietly returning them to bounded strategies.
-- **Costs include the compactor.** A smaller main prompt can still cost more overall.
-- **Negative evidence matters.** Failed attempts and closed paths are first-class memory.
-- **Provenance survives compression.** Structured items keep source event IDs.
-- **Offline scores stay labeled.** Oracle-fixture results never become model-quality claims.
-- **No source, no claim.** Results should be reproducible from committed configs and artifacts.
-
-## Development
-
-```bash
-bun run format:check
-bun run check
-bun run smoke
-```
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for experiment and evidence requirements.
+Related systems include [MemGPT](https://arxiv.org/abs/2310.08560), [ReSum](https://arxiv.org/abs/2509.13313), [Active Context Compression](https://arxiv.org/abs/2601.07190), [Mastra Observational Memory](https://mastra.ai/research/observational-memory), [Multi-Head Recurrent Memory Agents](https://arxiv.org/abs/2607.01523), and [Anthropic server-side compaction](https://platform.claude.com/docs/en/build-with-claude/compaction). None substitutes for the head-to-head cost, failure, placement, and recency controls reported here.
 
 ## License
 

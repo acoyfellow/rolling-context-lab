@@ -1,0 +1,1243 @@
+{
+  "schemaVersion": 1,
+  "status": "complete",
+  "createdAt": "2026-07-12T11:43:16.982Z",
+  "updatedAt": "2026-07-12T11:54:45.376Z",
+  "configHash": "09a62e9d86139bd9",
+  "config": {
+    "compactor": "openai:gpt-5.6-luna",
+    "judge": "anthropic:claude-opus-4-8",
+    "windowTokens": 8000,
+    "activePercent": 25,
+    "recentTailPercent": 25,
+    "trials": 3,
+    "maxEvents": 250,
+    "fixturePaths": [
+      "fixtures/real/coding-debug.json",
+      "fixtures/real/planning-research.json"
+    ],
+    "strategies": [
+      "recency-baseline",
+      "threshold-summary",
+      "fresh-context",
+      "full-context"
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "real-coding-debug",
+      "family": "coding-debug",
+      "sessionSha": "021a1c455b822305",
+      "sourceDate": "2026-07-08",
+      "source": "local-pi-session (sanitized)",
+      "eventsUsed": 250,
+      "probes": [
+        {
+          "path": "chat-ax/.context/LOOP.md",
+          "finalOp": "write",
+          "editCount": 1,
+          "firstIndex": 67,
+          "lastIndex": 67
+        },
+        {
+          "path": "chat-ax/.context/STATUS.md",
+          "finalOp": "edit",
+          "editCount": 3,
+          "firstIndex": 68,
+          "lastIndex": 98
+        },
+        {
+          "path": "chat-ax/wrangler.jsonc",
+          "finalOp": "edit",
+          "editCount": 2,
+          "firstIndex": 159,
+          "lastIndex": 215
+        },
+        {
+          "path": "chat-ax/build.mjs",
+          "finalOp": "edit",
+          "editCount": 2,
+          "firstIndex": 160,
+          "lastIndex": 191
+        },
+        {
+          "path": "chat-ax/src/mcp.ts",
+          "finalOp": "write",
+          "editCount": 2,
+          "firstIndex": 167,
+          "lastIndex": 201
+        },
+        {
+          "path": "chat-ax/src/ui/Mono.svelte",
+          "finalOp": "edit",
+          "editCount": 2,
+          "firstIndex": 171,
+          "lastIndex": 239
+        },
+        {
+          "path": "chat-ax/src/ui/Triage.svelte",
+          "finalOp": "edit",
+          "editCount": 2,
+          "firstIndex": 172,
+          "lastIndex": 240
+        },
+        {
+          "path": "chat-ax/src/ui/Space.svelte",
+          "finalOp": "edit",
+          "editCount": 2,
+          "firstIndex": 173,
+          "lastIndex": 244
+        }
+      ]
+    },
+    {
+      "id": "real-planning-research",
+      "family": "planning-research",
+      "sessionSha": "f159f55bba9ed86d",
+      "sourceDate": "2026-06-16",
+      "source": "local-pi-session (sanitized)",
+      "eventsUsed": 250,
+      "probes": [
+        {
+          "path": "machinectl/src/cmux.ts",
+          "finalOp": "edit",
+          "editCount": 7,
+          "firstIndex": 129,
+          "lastIndex": 243
+        },
+        {
+          "path": "machinectl/src/tools.ts",
+          "finalOp": "edit",
+          "editCount": 1,
+          "firstIndex": 133,
+          "lastIndex": 133
+        },
+        {
+          "path": "machinectl/test/cmux.test.mjs",
+          "finalOp": "write",
+          "editCount": 1,
+          "firstIndex": 141,
+          "lastIndex": 141
+        },
+        {
+          "path": "machinectl/README.md",
+          "finalOp": "edit",
+          "editCount": 2,
+          "firstIndex": 165,
+          "lastIndex": 245
+        },
+        {
+          "path": "my-ax/README.md",
+          "finalOp": "edit",
+          "editCount": 2,
+          "firstIndex": 169,
+          "lastIndex": 173
+        }
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "fresh-context",
+      "trial": 1,
+      "cellId": "real-coding-debug:fresh-context:trial-1",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha": "021a1c455b822305",
+      "events": 250,
+      "probes": 8,
+      "recovered": 7,
+      "retention": 0.875,
+      "detail": {
+        "chat-ax/.context/LOOP.md": true,
+        "chat-ax/.context/STATUS.md": false,
+        "chat-ax/wrangler.jsonc": true,
+        "chat-ax/build.mjs": true,
+        "chat-ax/src/mcp.ts": true,
+        "chat-ax/src/ui/Mono.svelte": true,
+        "chat-ax/src/ui/Triage.svelte": true,
+        "chat-ax/src/ui/Space.svelte": true
+      },
+      "answer": {
+        "chat-ax/.context/LOOP.md": "write",
+        "chat-ax/.context/STATUS.md": "write",
+        "chat-ax/wrangler.jsonc": "edit",
+        "chat-ax/build.mjs": "edit",
+        "chat-ax/src/mcp.ts": "write",
+        "chat-ax/src/ui/Mono.svelte": "edit",
+        "chat-ax/src/ui/Triage.svelte": "edit",
+        "chat-ax/src/ui/Space.svelte": "edit"
+      },
+      "finalContextTokens": 1897,
+      "compactorUsage": {
+        "calls": 6,
+        "inputTokens": 15040,
+        "outputTokens": 7576,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 3385,
+        "outputTokens": 171,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [
+        "gpt-5.6-luna"
+      ],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 39392,
+      "completedAt": "2026-07-12T11:44:00.429Z"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "fresh-context",
+      "trial": 2,
+      "cellId": "real-coding-debug:fresh-context:trial-2",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha": "021a1c455b822305",
+      "events": 250,
+      "probes": 8,
+      "recovered": 7,
+      "retention": 0.875,
+      "detail": {
+        "chat-ax/.context/LOOP.md": true,
+        "chat-ax/.context/STATUS.md": false,
+        "chat-ax/wrangler.jsonc": true,
+        "chat-ax/build.mjs": true,
+        "chat-ax/src/mcp.ts": true,
+        "chat-ax/src/ui/Mono.svelte": true,
+        "chat-ax/src/ui/Triage.svelte": true,
+        "chat-ax/src/ui/Space.svelte": true
+      },
+      "answer": {
+        "chat-ax/.context/LOOP.md": "write",
+        "chat-ax/.context/STATUS.md": "write",
+        "chat-ax/wrangler.jsonc": "edit",
+        "chat-ax/build.mjs": "edit",
+        "chat-ax/src/mcp.ts": "write",
+        "chat-ax/src/ui/Mono.svelte": "edit",
+        "chat-ax/src/ui/Triage.svelte": "edit",
+        "chat-ax/src/ui/Space.svelte": "edit"
+      },
+      "finalContextTokens": 1933,
+      "compactorUsage": {
+        "calls": 8,
+        "inputTokens": 19081,
+        "outputTokens": 11680,
+        "cacheReadTokens": 2908,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 3417,
+        "outputTokens": 171,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [
+        "gpt-5.6-luna"
+      ],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 55509,
+      "completedAt": "2026-07-12T11:44:55.939Z"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "fresh-context",
+      "trial": 3,
+      "cellId": "real-coding-debug:fresh-context:trial-3",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha": "021a1c455b822305",
+      "events": 250,
+      "probes": 8,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {},
+      "answer": {},
+      "finalContextTokens": 0,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "models": []
+      },
+      "judgeUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "models": []
+      },
+      "compactorServed": [],
+      "judgeServed": "",
+      "durationMs": 57051,
+      "completedAt": "2026-07-12T11:45:52.991Z",
+      "error": "Compacted memory (2004 estimated tokens) exceeds active budget (2000)",
+      "failureKind": "strategy"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "full-context",
+      "trial": 1,
+      "cellId": "real-coding-debug:full-context:trial-1",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha": "021a1c455b822305",
+      "events": 250,
+      "probes": 8,
+      "recovered": 8,
+      "retention": 1,
+      "detail": {
+        "chat-ax/.context/LOOP.md": true,
+        "chat-ax/.context/STATUS.md": true,
+        "chat-ax/wrangler.jsonc": true,
+        "chat-ax/build.mjs": true,
+        "chat-ax/src/mcp.ts": true,
+        "chat-ax/src/ui/Mono.svelte": true,
+        "chat-ax/src/ui/Triage.svelte": true,
+        "chat-ax/src/ui/Space.svelte": true
+      },
+      "answer": {
+        "chat-ax/.context/LOOP.md": "write",
+        "chat-ax/.context/STATUS.md": "edit",
+        "chat-ax/wrangler.jsonc": "edit",
+        "chat-ax/build.mjs": "edit",
+        "chat-ax/src/mcp.ts": "write",
+        "chat-ax/src/ui/Mono.svelte": "edit",
+        "chat-ax/src/ui/Triage.svelte": "edit",
+        "chat-ax/src/ui/Space.svelte": "edit"
+      },
+      "finalContextTokens": 6250,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 11052,
+        "outputTokens": 172,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 2646,
+      "completedAt": "2026-07-12T11:45:55.638Z"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "full-context",
+      "trial": 2,
+      "cellId": "real-coding-debug:full-context:trial-2",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha": "021a1c455b822305",
+      "events": 250,
+      "probes": 8,
+      "recovered": 8,
+      "retention": 1,
+      "detail": {
+        "chat-ax/.context/LOOP.md": true,
+        "chat-ax/.context/STATUS.md": true,
+        "chat-ax/wrangler.jsonc": true,
+        "chat-ax/build.mjs": true,
+        "chat-ax/src/mcp.ts": true,
+        "chat-ax/src/ui/Mono.svelte": true,
+        "chat-ax/src/ui/Triage.svelte": true,
+        "chat-ax/src/ui/Space.svelte": true
+      },
+      "answer": {
+        "chat-ax/.context/LOOP.md": "write",
+        "chat-ax/.context/STATUS.md": "edit",
+        "chat-ax/wrangler.jsonc": "edit",
+        "chat-ax/build.mjs": "edit",
+        "chat-ax/src/mcp.ts": "write",
+        "chat-ax/src/ui/Mono.svelte": "edit",
+        "chat-ax/src/ui/Triage.svelte": "edit",
+        "chat-ax/src/ui/Space.svelte": "edit"
+      },
+      "finalContextTokens": 6250,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 11052,
+        "outputTokens": 172,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 2631,
+      "completedAt": "2026-07-12T11:45:58.269Z"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "full-context",
+      "trial": 3,
+      "cellId": "real-coding-debug:full-context:trial-3",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha": "021a1c455b822305",
+      "events": 250,
+      "probes": 8,
+      "recovered": 8,
+      "retention": 1,
+      "detail": {
+        "chat-ax/.context/LOOP.md": true,
+        "chat-ax/.context/STATUS.md": true,
+        "chat-ax/wrangler.jsonc": true,
+        "chat-ax/build.mjs": true,
+        "chat-ax/src/mcp.ts": true,
+        "chat-ax/src/ui/Mono.svelte": true,
+        "chat-ax/src/ui/Triage.svelte": true,
+        "chat-ax/src/ui/Space.svelte": true
+      },
+      "answer": {
+        "chat-ax/.context/LOOP.md": "write",
+        "chat-ax/.context/STATUS.md": "edit",
+        "chat-ax/wrangler.jsonc": "edit",
+        "chat-ax/build.mjs": "edit",
+        "chat-ax/src/mcp.ts": "write",
+        "chat-ax/src/ui/Mono.svelte": "edit",
+        "chat-ax/src/ui/Triage.svelte": "edit",
+        "chat-ax/src/ui/Space.svelte": "edit"
+      },
+      "finalContextTokens": 6250,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 11052,
+        "outputTokens": 172,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 2568,
+      "completedAt": "2026-07-12T11:46:00.838Z"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "recency-baseline",
+      "trial": 1,
+      "cellId": "real-coding-debug:recency-baseline:trial-1",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha": "021a1c455b822305",
+      "events": 250,
+      "probes": 8,
+      "recovered": 6,
+      "retention": 0.75,
+      "detail": {
+        "chat-ax/.context/LOOP.md": false,
+        "chat-ax/.context/STATUS.md": false,
+        "chat-ax/wrangler.jsonc": true,
+        "chat-ax/build.mjs": true,
+        "chat-ax/src/mcp.ts": true,
+        "chat-ax/src/ui/Mono.svelte": true,
+        "chat-ax/src/ui/Triage.svelte": true,
+        "chat-ax/src/ui/Space.svelte": true
+      },
+      "answer": {
+        "chat-ax/.context/LOOP.md": null,
+        "chat-ax/.context/STATUS.md": null,
+        "chat-ax/wrangler.jsonc": "edit",
+        "chat-ax/build.mjs": "edit",
+        "chat-ax/src/mcp.ts": "write",
+        "chat-ax/src/ui/Mono.svelte": "edit",
+        "chat-ax/src/ui/Triage.svelte": "edit",
+        "chat-ax/src/ui/Space.svelte": "edit"
+      },
+      "finalContextTokens": 1994,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 3980,
+        "outputTokens": 171,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 2682,
+      "completedAt": "2026-07-12T11:43:19.665Z"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "recency-baseline",
+      "trial": 2,
+      "cellId": "real-coding-debug:recency-baseline:trial-2",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha": "021a1c455b822305",
+      "events": 250,
+      "probes": 8,
+      "recovered": 8,
+      "retention": 1,
+      "detail": {
+        "chat-ax/.context/LOOP.md": true,
+        "chat-ax/.context/STATUS.md": true,
+        "chat-ax/wrangler.jsonc": true,
+        "chat-ax/build.mjs": true,
+        "chat-ax/src/mcp.ts": true,
+        "chat-ax/src/ui/Mono.svelte": true,
+        "chat-ax/src/ui/Triage.svelte": true,
+        "chat-ax/src/ui/Space.svelte": true
+      },
+      "answer": {
+        "chat-ax/.context/LOOP.md": "write|edit",
+        "chat-ax/.context/STATUS.md": "write|edit",
+        "chat-ax/wrangler.jsonc": "edit",
+        "chat-ax/build.mjs": "edit",
+        "chat-ax/src/mcp.ts": "write",
+        "chat-ax/src/ui/Mono.svelte": "edit",
+        "chat-ax/src/ui/Triage.svelte": "edit",
+        "chat-ax/src/ui/Space.svelte": "edit"
+      },
+      "finalContextTokens": 1994,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 3980,
+        "outputTokens": 177,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 4053,
+      "completedAt": "2026-07-12T11:43:21.036Z"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "recency-baseline",
+      "trial": 3,
+      "cellId": "real-coding-debug:recency-baseline:trial-3",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha": "021a1c455b822305",
+      "events": 250,
+      "probes": 8,
+      "recovered": 7,
+      "retention": 0.875,
+      "detail": {
+        "chat-ax/.context/LOOP.md": true,
+        "chat-ax/.context/STATUS.md": false,
+        "chat-ax/wrangler.jsonc": true,
+        "chat-ax/build.mjs": true,
+        "chat-ax/src/mcp.ts": true,
+        "chat-ax/src/ui/Mono.svelte": true,
+        "chat-ax/src/ui/Triage.svelte": true,
+        "chat-ax/src/ui/Space.svelte": true
+      },
+      "answer": {
+        "chat-ax/.context/LOOP.md": "write",
+        "chat-ax/.context/STATUS.md": "write",
+        "chat-ax/wrangler.jsonc": "edit",
+        "chat-ax/build.mjs": "edit",
+        "chat-ax/src/mcp.ts": "write",
+        "chat-ax/src/ui/Mono.svelte": "edit",
+        "chat-ax/src/ui/Triage.svelte": "edit",
+        "chat-ax/src/ui/Space.svelte": "edit"
+      },
+      "finalContextTokens": 1994,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 3980,
+        "outputTokens": 171,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 3678,
+      "completedAt": "2026-07-12T11:43:20.661Z"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "threshold-summary",
+      "trial": 1,
+      "cellId": "real-coding-debug:threshold-summary:trial-1",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha": "021a1c455b822305",
+      "events": 250,
+      "probes": 8,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {},
+      "answer": {},
+      "finalContextTokens": 0,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "models": []
+      },
+      "judgeUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "models": []
+      },
+      "compactorServed": [],
+      "judgeServed": "",
+      "durationMs": 688392,
+      "completedAt": "2026-07-12T11:54:45.375Z",
+      "error": "Compacted memory (2006 estimated tokens) exceeds active budget (2000)",
+      "failureKind": "strategy"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "threshold-summary",
+      "trial": 2,
+      "cellId": "real-coding-debug:threshold-summary:trial-2",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha": "021a1c455b822305",
+      "events": 250,
+      "probes": 8,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {},
+      "answer": {},
+      "finalContextTokens": 0,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "models": []
+      },
+      "judgeUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "models": []
+      },
+      "compactorServed": [],
+      "judgeServed": "",
+      "durationMs": 271225,
+      "completedAt": "2026-07-12T11:47:50.890Z",
+      "error": "Compacted memory (2006 estimated tokens) exceeds active budget (2000)",
+      "failureKind": "strategy"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "threshold-summary",
+      "trial": 3,
+      "cellId": "real-coding-debug:threshold-summary:trial-3",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha": "021a1c455b822305",
+      "events": 250,
+      "probes": 8,
+      "recovered": 7,
+      "retention": 0.875,
+      "detail": {
+        "chat-ax/.context/LOOP.md": true,
+        "chat-ax/.context/STATUS.md": false,
+        "chat-ax/wrangler.jsonc": true,
+        "chat-ax/build.mjs": true,
+        "chat-ax/src/mcp.ts": true,
+        "chat-ax/src/ui/Mono.svelte": true,
+        "chat-ax/src/ui/Triage.svelte": true,
+        "chat-ax/src/ui/Space.svelte": true
+      },
+      "answer": {
+        "chat-ax/.context/LOOP.md": "write",
+        "chat-ax/.context/STATUS.md": "write",
+        "chat-ax/wrangler.jsonc": "edit",
+        "chat-ax/build.mjs": "edit",
+        "chat-ax/src/mcp.ts": "write",
+        "chat-ax/src/ui/Mono.svelte": "edit",
+        "chat-ax/src/ui/Triage.svelte": "edit",
+        "chat-ax/src/ui/Space.svelte": "edit"
+      },
+      "finalContextTokens": 1988,
+      "compactorUsage": {
+        "calls": 72,
+        "inputTokens": 123846,
+        "outputTokens": 109940,
+        "cacheReadTokens": 7552,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 3671,
+        "outputTokens": 171,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [
+        "gpt-5.6-luna"
+      ],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 519275,
+      "completedAt": "2026-07-12T11:51:59.937Z"
+    },
+    {
+      "fixtureId": "real-planning-research",
+      "fixturePath": "fixtures/real/planning-research.json",
+      "strategy": "fresh-context",
+      "trial": 1,
+      "cellId": "real-planning-research:fresh-context:trial-1",
+      "fixtureFamily": "planning-research",
+      "fixtureSha": "f159f55bba9ed86d",
+      "events": 250,
+      "probes": 5,
+      "recovered": 4,
+      "retention": 0.8,
+      "detail": {
+        "machinectl/src/cmux.ts": true,
+        "machinectl/src/tools.ts": true,
+        "machinectl/test/cmux.test.mjs": true,
+        "machinectl/README.md": true,
+        "my-ax/README.md": false
+      },
+      "answer": {
+        "machinectl/src/cmux.ts": "edit",
+        "machinectl/src/tools.ts": "edit",
+        "machinectl/test/cmux.test.mjs": "write",
+        "machinectl/README.md": "edit",
+        "my-ax/README.md": "write"
+      },
+      "finalContextTokens": 1943,
+      "compactorUsage": {
+        "calls": 8,
+        "inputTokens": 19381,
+        "outputTokens": 12004,
+        "cacheReadTokens": 2325,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 3234,
+        "outputTokens": 91,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [
+        "gpt-5.6-luna"
+      ],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 236670,
+      "completedAt": "2026-07-12T11:52:24.952Z"
+    },
+    {
+      "fixtureId": "real-planning-research",
+      "fixturePath": "fixtures/real/planning-research.json",
+      "strategy": "fresh-context",
+      "trial": 2,
+      "cellId": "real-planning-research:fresh-context:trial-2",
+      "fixtureFamily": "planning-research",
+      "fixtureSha": "f159f55bba9ed86d",
+      "events": 250,
+      "probes": 5,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {},
+      "answer": {},
+      "finalContextTokens": 0,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "models": []
+      },
+      "judgeUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "models": []
+      },
+      "compactorServed": [],
+      "judgeServed": "",
+      "durationMs": 47881,
+      "completedAt": "2026-07-12T11:52:47.819Z",
+      "error": "Compacted memory (2066 estimated tokens) exceeds active budget (2000)",
+      "failureKind": "strategy"
+    },
+    {
+      "fixtureId": "real-planning-research",
+      "fixturePath": "fixtures/real/planning-research.json",
+      "strategy": "fresh-context",
+      "trial": 3,
+      "cellId": "real-planning-research:fresh-context:trial-3",
+      "fixtureFamily": "planning-research",
+      "fixtureSha": "f159f55bba9ed86d",
+      "events": 250,
+      "probes": 5,
+      "recovered": 4,
+      "retention": 0.8,
+      "detail": {
+        "machinectl/src/cmux.ts": true,
+        "machinectl/src/tools.ts": true,
+        "machinectl/test/cmux.test.mjs": false,
+        "machinectl/README.md": true,
+        "my-ax/README.md": true
+      },
+      "answer": {
+        "machinectl/src/cmux.ts": "edit",
+        "machinectl/src/tools.ts": "edit",
+        "machinectl/test/cmux.test.mjs": "edit",
+        "machinectl/README.md": "edit",
+        "my-ax/README.md": "edit"
+      },
+      "finalContextTokens": 1809,
+      "compactorUsage": {
+        "calls": 6,
+        "inputTokens": 15140,
+        "outputTokens": 8219,
+        "cacheReadTokens": 2964,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 3103,
+        "outputTokens": 93,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [
+        "gpt-5.6-luna"
+      ],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 41920,
+      "completedAt": "2026-07-12T11:53:03.640Z"
+    },
+    {
+      "fixtureId": "real-planning-research",
+      "fixturePath": "fixtures/real/planning-research.json",
+      "strategy": "full-context",
+      "trial": 1,
+      "cellId": "real-planning-research:full-context:trial-1",
+      "fixtureFamily": "planning-research",
+      "fixtureSha": "f159f55bba9ed86d",
+      "events": 250,
+      "probes": 5,
+      "recovered": 5,
+      "retention": 1,
+      "detail": {
+        "machinectl/src/cmux.ts": true,
+        "machinectl/src/tools.ts": true,
+        "machinectl/test/cmux.test.mjs": true,
+        "machinectl/README.md": true,
+        "my-ax/README.md": true
+      },
+      "answer": {
+        "machinectl/src/cmux.ts": "edit",
+        "machinectl/src/tools.ts": "edit",
+        "machinectl/test/cmux.test.mjs": "write",
+        "machinectl/README.md": "edit",
+        "my-ax/README.md": "edit"
+      },
+      "finalContextTokens": 5573,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 9831,
+        "outputTokens": 92,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 2344,
+      "completedAt": "2026-07-12T11:52:27.297Z"
+    },
+    {
+      "fixtureId": "real-planning-research",
+      "fixturePath": "fixtures/real/planning-research.json",
+      "strategy": "full-context",
+      "trial": 2,
+      "cellId": "real-planning-research:full-context:trial-2",
+      "fixtureFamily": "planning-research",
+      "fixtureSha": "f159f55bba9ed86d",
+      "events": 250,
+      "probes": 5,
+      "recovered": 5,
+      "retention": 1,
+      "detail": {
+        "machinectl/src/cmux.ts": true,
+        "machinectl/src/tools.ts": true,
+        "machinectl/test/cmux.test.mjs": true,
+        "machinectl/README.md": true,
+        "my-ax/README.md": true
+      },
+      "answer": {
+        "machinectl/src/cmux.ts": "edit",
+        "machinectl/src/tools.ts": "edit",
+        "machinectl/test/cmux.test.mjs": "write",
+        "machinectl/README.md": "edit",
+        "my-ax/README.md": "edit"
+      },
+      "finalContextTokens": 5573,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 9831,
+        "outputTokens": 92,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 2239,
+      "completedAt": "2026-07-12T11:52:29.537Z"
+    },
+    {
+      "fixtureId": "real-planning-research",
+      "fixturePath": "fixtures/real/planning-research.json",
+      "strategy": "full-context",
+      "trial": 3,
+      "cellId": "real-planning-research:full-context:trial-3",
+      "fixtureFamily": "planning-research",
+      "fixtureSha": "f159f55bba9ed86d",
+      "events": 250,
+      "probes": 5,
+      "recovered": 5,
+      "retention": 1,
+      "detail": {
+        "machinectl/src/cmux.ts": true,
+        "machinectl/src/tools.ts": true,
+        "machinectl/test/cmux.test.mjs": true,
+        "machinectl/README.md": true,
+        "my-ax/README.md": true
+      },
+      "answer": {
+        "machinectl/src/cmux.ts": "edit",
+        "machinectl/src/tools.ts": "edit",
+        "machinectl/test/cmux.test.mjs": "write",
+        "machinectl/README.md": "edit",
+        "my-ax/README.md": "edit"
+      },
+      "finalContextTokens": 5573,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 9831,
+        "outputTokens": 92,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 1841,
+      "completedAt": "2026-07-12T11:52:31.379Z"
+    },
+    {
+      "fixtureId": "real-planning-research",
+      "fixturePath": "fixtures/real/planning-research.json",
+      "strategy": "recency-baseline",
+      "trial": 1,
+      "cellId": "real-planning-research:recency-baseline:trial-1",
+      "fixtureFamily": "planning-research",
+      "fixtureSha": "f159f55bba9ed86d",
+      "events": 250,
+      "probes": 5,
+      "recovered": 5,
+      "retention": 1,
+      "detail": {
+        "machinectl/src/cmux.ts": true,
+        "machinectl/src/tools.ts": true,
+        "machinectl/test/cmux.test.mjs": true,
+        "machinectl/README.md": true,
+        "my-ax/README.md": true
+      },
+      "answer": {
+        "machinectl/src/cmux.ts": "edit",
+        "machinectl/src/tools.ts": "edit",
+        "machinectl/test/cmux.test.mjs": "write",
+        "machinectl/README.md": "edit",
+        "my-ax/README.md": "edit"
+      },
+      "finalContextTokens": 1839,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 3788,
+        "outputTokens": 92,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 2228,
+      "completedAt": "2026-07-12T11:46:03.067Z"
+    },
+    {
+      "fixtureId": "real-planning-research",
+      "fixturePath": "fixtures/real/planning-research.json",
+      "strategy": "recency-baseline",
+      "trial": 2,
+      "cellId": "real-planning-research:recency-baseline:trial-2",
+      "fixtureFamily": "planning-research",
+      "fixtureSha": "f159f55bba9ed86d",
+      "events": 250,
+      "probes": 5,
+      "recovered": 5,
+      "retention": 1,
+      "detail": {
+        "machinectl/src/cmux.ts": true,
+        "machinectl/src/tools.ts": true,
+        "machinectl/test/cmux.test.mjs": true,
+        "machinectl/README.md": true,
+        "my-ax/README.md": true
+      },
+      "answer": {
+        "machinectl/src/cmux.ts": "edit",
+        "machinectl/src/tools.ts": "edit",
+        "machinectl/test/cmux.test.mjs": "write",
+        "machinectl/README.md": "edit",
+        "my-ax/README.md": "edit"
+      },
+      "finalContextTokens": 1839,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 3788,
+        "outputTokens": 92,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 2065,
+      "completedAt": "2026-07-12T11:46:05.133Z"
+    },
+    {
+      "fixtureId": "real-planning-research",
+      "fixturePath": "fixtures/real/planning-research.json",
+      "strategy": "recency-baseline",
+      "trial": 3,
+      "cellId": "real-planning-research:recency-baseline:trial-3",
+      "fixtureFamily": "planning-research",
+      "fixtureSha": "f159f55bba9ed86d",
+      "events": 250,
+      "probes": 5,
+      "recovered": 5,
+      "retention": 1,
+      "detail": {
+        "machinectl/src/cmux.ts": true,
+        "machinectl/src/tools.ts": true,
+        "machinectl/test/cmux.test.mjs": true,
+        "machinectl/README.md": true,
+        "my-ax/README.md": true
+      },
+      "answer": {
+        "machinectl/src/cmux.ts": "edit",
+        "machinectl/src/tools.ts": "edit",
+        "machinectl/test/cmux.test.mjs": "write",
+        "machinectl/README.md": "edit",
+        "my-ax/README.md": "edit"
+      },
+      "finalContextTokens": 1839,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 3788,
+        "outputTokens": 92,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 3121,
+      "completedAt": "2026-07-12T11:46:08.254Z"
+    },
+    {
+      "fixtureId": "real-planning-research",
+      "fixturePath": "fixtures/real/planning-research.json",
+      "strategy": "threshold-summary",
+      "trial": 1,
+      "cellId": "real-planning-research:threshold-summary:trial-1",
+      "fixtureFamily": "planning-research",
+      "fixtureSha": "f159f55bba9ed86d",
+      "events": 250,
+      "probes": 5,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {},
+      "answer": {},
+      "finalContextTokens": 0,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "models": []
+      },
+      "judgeUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "models": []
+      },
+      "compactorServed": [],
+      "judgeServed": "",
+      "durationMs": 74749,
+      "completedAt": "2026-07-12T11:47:23.003Z",
+      "error": "Compacted memory (2032 estimated tokens) exceeds active budget (2000)",
+      "failureKind": "strategy"
+    },
+    {
+      "fixtureId": "real-planning-research",
+      "fixturePath": "fixtures/real/planning-research.json",
+      "strategy": "threshold-summary",
+      "trial": 2,
+      "cellId": "real-planning-research:threshold-summary:trial-2",
+      "fixtureFamily": "planning-research",
+      "fixtureSha": "f159f55bba9ed86d",
+      "events": 250,
+      "probes": 5,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {},
+      "answer": {},
+      "finalContextTokens": 0,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "models": []
+      },
+      "judgeUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "models": []
+      },
+      "compactorServed": [],
+      "judgeServed": "",
+      "durationMs": 298717,
+      "completedAt": "2026-07-12T11:52:21.720Z",
+      "error": "Compacted memory (2033 estimated tokens) exceeds active budget (2000)",
+      "failureKind": "strategy"
+    },
+    {
+      "fixtureId": "real-planning-research",
+      "fixturePath": "fixtures/real/planning-research.json",
+      "strategy": "threshold-summary",
+      "trial": 3,
+      "cellId": "real-planning-research:threshold-summary:trial-3",
+      "fixtureFamily": "planning-research",
+      "fixtureSha": "f159f55bba9ed86d",
+      "events": 250,
+      "probes": 5,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {},
+      "answer": {},
+      "finalContextTokens": 0,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "models": []
+      },
+      "judgeUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "models": []
+      },
+      "compactorServed": [],
+      "judgeServed": "",
+      "durationMs": 37391,
+      "completedAt": "2026-07-12T11:48:28.282Z",
+      "error": "Compacted memory (2135 estimated tokens) exceeds active budget (2000)",
+      "failureKind": "strategy"
+    }
+  ]
+}

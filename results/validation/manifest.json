@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "bun tools/summarize-validation.ts",
+  "conclusion": "No real-trajectory probe passed the preregistered recency/full-context discrimination gate.",
+  "artifacts": [
+    {
+      "file": "01-binary-recency.invalid.json",
+      "sha256": "411cede00de25926e507440f329fc30fefb581ee02e86529e023a1c6d46be9af",
+      "bytes": 36143,
+      "status": "complete",
+      "expectedCells": 24,
+      "cells": 24,
+      "reason": "Binary labels were recoverable from recency/class priors.",
+      "groups": {
+        "real-coding-debug/fresh-context": {
+          "n": 3,
+          "mean": 0.5833333333333334,
+          "failures": 1
+        },
+        "real-coding-debug/full-context": {
+          "n": 3,
+          "mean": 1,
+          "failures": 0
+        },
+        "real-coding-debug/recency-baseline": {
+          "n": 3,
+          "mean": 0.875,
+          "failures": 0
+        },
+        "real-coding-debug/threshold-summary": {
+          "n": 3,
+          "mean": 0.2916666666666667,
+          "failures": 2
+        },
+        "real-planning-research/fresh-context": {
+          "n": 3,
+          "mean": 0.5333333333333333,
+          "failures": 1
+        },
+        "real-planning-research/full-context": {
+          "n": 3,
+          "mean": 1,
+          "failures": 0
+        },
+        "real-planning-research/recency-baseline": {
+          "n": 3,
+          "mean": 1,
+          "failures": 0
+        },
+        "real-planning-research/threshold-summary": {
+          "n": 3,
+          "mean": 0,
+          "failures": 3
+        }
+      }
+    },
+    {
+      "file": "02-v2-parser-aborted.invalid.json",
+      "sha256": "7d054f6e4755a71cf61e877ef52dbf1600469e0079a4b045d02ade90698969a3",
+      "bytes": 10671,
+      "status": "partial",
+      "expectedCells": 24,
+      "cells": 3,
+      "reason": "Aborted after the evaluator treated unknown answers as parser failures.",
+      "groups": {
+        "real-coding-debug/recency-baseline": {
+          "n": 3,
+          "mean": 0,
+          "failures": 3
+        }
+      }
+    },
+    {
+      "file": "03-signature-free-generation.invalid.json",
+      "sha256": "d046555d24994fe7680306c64a3e5dc090d23afdb0cc9227cd943d7624f491c8",
+      "bytes": 45464,
+      "status": "complete-with-strategy-failures",
+      "expectedCells": 24,
+      "cells": 24,
+      "reason": "Answer-bearing targets were absent from context; signatures remained guessable.",
+      "groups": {
+        "real-coding-debug/fresh-context": {
+          "n": 3,
+          "mean": 0,
+          "failures": 3
+        },
+        "real-coding-debug/full-context": {
+          "n": 3,
+          "mean": 1,
+          "failures": 0
+        },
+        "real-coding-debug/recency-baseline": {
+          "n": 3,
+          "mean": 0,
+          "failures": 0
+        },
+        "real-coding-debug/threshold-summary": {
+          "n": 3,
+          "mean": 0,
+          "failures": 3
+        },
+        "real-planning-research-v2/fresh-context": {
+          "n": 3,
+          "mean": 0,
+          "failures": 0
+        },
+        "real-planning-research-v2/full-context": {
+          "n": 3,
+          "mean": 0,
+          "failures": 0
+        },
+        "real-planning-research-v2/recency-baseline": {
+          "n": 3,
+          "mean": 0.6666666666666666,
+          "failures": 0
+        },
+        "real-planning-research-v2/threshold-summary": {
+          "n": 3,
+          "mean": 0,
+          "failures": 0
+        }
+      }
+    },
+    {
+      "file": "04-target-id-leak.invalid.json",
+      "sha256": "c39a281b6223cbb168e85cfae9a4c5a93f2a02681db6340a1dcd6f65849af691",
+      "bytes": 15237,
+      "status": "complete",
+      "expectedCells": 4,
+      "cells": 4,
+      "reason": "Probe IDs directly contained the correct target.",
+      "groups": {
+        "real-coding-debug/full-context": {
+          "n": 1,
+          "mean": 1,
+          "failures": 0
+        },
+        "real-coding-debug/recency-baseline": {
+          "n": 1,
+          "mean": 1,
+          "failures": 0
+        },
+        "real-planning-research-v2/full-context": {
+          "n": 1,
+          "mean": 1,
+          "failures": 0
+        },
+        "real-planning-research-v2/recency-baseline": {
+          "n": 1,
+          "mean": 1,
+          "failures": 0
+        }
+      }
+    },
+    {
+      "file": "05-cross-probe-overlap.invalid.json",
+      "sha256": "f58768b1b2bc415cfad3b748d0921a80c35d479c5ea356fc0c7fda2d37e1b92e",
+      "bytes": 14274,
+      "status": "complete",
+      "expectedCells": 4,
+      "cells": 4,
+      "reason": "Overlapping candidate sets enabled batch-level matching.",
+      "groups": {
+        "real-coding-debug/full-context": {
+          "n": 1,
+          "mean": 1,
+          "failures": 0
+        },
+        "real-coding-debug/recency-baseline": {
+          "n": 1,
+          "mean": 0.5714285714285714,
+          "failures": 0
+        },
+        "real-planning-research-v2/full-context": {
+          "n": 1,
+          "mean": 1,
+          "failures": 0
+        },
+        "real-planning-research-v2/recency-baseline": {
+          "n": 1,
+          "mean": 0.5714285714285714,
+          "failures": 0
+        }
+      }
+    },
+    {
+      "file": "06-semantic-prior.invalid.json",
+      "sha256": "2562e4ff732a044cca486cdf13dfa481c212b677b6ca95769a69f103587fbea0",
+      "bytes": 14442,
+      "status": "complete",
+      "expectedCells": 4,
+      "cells": 4,
+      "reason": "Filename and target priors kept recency above the preregistered floor.",
+      "groups": {
+        "real-coding-debug/full-context": {
+          "n": 1,
+          "mean": 1,
+          "failures": 0
+        },
+        "real-coding-debug/recency-baseline": {
+          "n": 1,
+          "mean": 0.5714285714285714,
+          "failures": 0
+        },
+        "real-planning-research-v2/full-context": {
+          "n": 1,
+          "mean": 0.8571428571428571,
+          "failures": 0
+        },
+        "real-planning-research-v2/recency-baseline": {
+          "n": 1,
+          "mean": 0.42857142857142855,
+          "failures": 0
+        }
+      }
+    },
+    {
+      "file": "07-alias-order-prior.invalid.json",
+      "sha256": "4a3749b68438ee5c32381309566984e6902da773657ba9376b950b8844161dc0",
+      "bytes": 13852,
+      "status": "complete",
+      "expectedCells": 4,
+      "cells": 4,
+      "reason": "First-occurrence alias numbering remained predictive; recency still failed the gate.",
+      "groups": {
+        "real-coding-debug/full-context": {
+          "n": 1,
+          "mean": 0.8571428571428571,
+          "failures": 0
+        },
+        "real-coding-debug/recency-baseline": {
+          "n": 1,
+          "mean": 0.7142857142857143,
+          "failures": 0
+        },
+        "real-planning-research-v2/full-context": {
+          "n": 1,
+          "mean": 1,
+          "failures": 0
+        },
+        "real-planning-research-v2/recency-baseline": {
+          "n": 1,
+          "mean": 0.42857142857142855,
+          "failures": 0
+        }
+      }
+    }
+  ]
+}

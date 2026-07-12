@@ -1,0 +1,1498 @@
+{
+  "schemaVersion": 1,
+  "runId": "c86348d7c4029661-1783859717343",
+  "status": "complete-with-strategy-failures",
+  "createdAt": "2026-07-12T12:35:17.343Z",
+  "updatedAt": "2026-07-12T12:51:36.499Z",
+  "configHash": "c86348d7c4029661",
+  "codeRevision": "3089d5f81c11d796a688af570644da0b66270d0b",
+  "workingTreeDirty": true,
+  "promptVersion": "real-operation-history-signature-v2",
+  "promptHash": "8929258ae77f3fa64fba79fb2b476668bb69b1c88c8e6a1a8d92c3f88e3a05cb",
+  "expectedCells": 24,
+  "config": {
+    "compactor": "openai:gpt-5.6-luna",
+    "judge": "anthropic:claude-opus-4-8",
+    "windowTokens": 8000,
+    "activePercent": 25,
+    "recentTailPercent": 25,
+    "trials": 3,
+    "maxEvents": 500,
+    "fixturePaths": [
+      "fixtures/real/coding-debug.json",
+      "fixtures/real/planning-research-v2.json"
+    ],
+    "strategies": [
+      "recency-baseline",
+      "threshold-summary",
+      "fresh-context",
+      "full-context"
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "real-coding-debug",
+      "family": "coding-debug",
+      "sessionSha": "021a1c455b822305",
+      "fixtureSha256": "016ef4510d0acbd9a4b83c9d90b62d00378cd7f65ff165df48e8109d3ab75a2c",
+      "sourceDate": "2026-07-08",
+      "source": "local-pi-session (sanitized)",
+      "eventsUsed": 500,
+      "probes": [
+        {
+          "id": "chat-ax/.context/STATUS.md#history",
+          "path": "chat-ax/.context/STATUS.md",
+          "operationSignature": "write>edit>edit>edit>edit",
+          "touchCount": 5,
+          "firstIndex": 68,
+          "lastIndex": 414,
+          "operationIndices": [
+            68,
+            77,
+            98,
+            288,
+            414
+          ]
+        },
+        {
+          "id": "chat-ax/biome.json#history",
+          "path": "chat-ax/biome.json",
+          "operationSignature": "write>edit",
+          "touchCount": 2,
+          "firstIndex": 161,
+          "lastIndex": 279,
+          "operationIndices": [
+            161,
+            279
+          ]
+        },
+        {
+          "id": "chat-ax/build.mjs#history",
+          "path": "chat-ax/build.mjs",
+          "operationSignature": "write>edit>write>edit",
+          "touchCount": 4,
+          "firstIndex": 160,
+          "lastIndex": 374,
+          "operationIndices": [
+            160,
+            191,
+            363,
+            374
+          ]
+        },
+        {
+          "id": "chat-ax/package.json#history",
+          "path": "chat-ax/package.json",
+          "operationSignature": "write>edit",
+          "touchCount": 2,
+          "firstIndex": 158,
+          "lastIndex": 343,
+          "operationIndices": [
+            158,
+            343
+          ]
+        },
+        {
+          "id": "chat-ax/README.md#history",
+          "path": "chat-ax/README.md",
+          "operationSignature": "write>edit>edit",
+          "touchCount": 3,
+          "firstIndex": 179,
+          "lastIndex": 420,
+          "operationIndices": [
+            179,
+            417,
+            420
+          ]
+        },
+        {
+          "id": "chat-ax/src/mcp.ts#history",
+          "path": "chat-ax/src/mcp.ts",
+          "operationSignature": "write>write>edit",
+          "touchCount": 3,
+          "firstIndex": 167,
+          "lastIndex": 336,
+          "operationIndices": [
+            167,
+            201,
+            336
+          ]
+        },
+        {
+          "id": "chat-ax/src/worker.ts#history",
+          "path": "chat-ax/src/worker.ts",
+          "operationSignature": "write>edit>write",
+          "touchCount": 3,
+          "firstIndex": 168,
+          "lastIndex": 339,
+          "operationIndices": [
+            168,
+            267,
+            339
+          ]
+        },
+        {
+          "id": "chat-ax/wrangler.jsonc#history",
+          "path": "chat-ax/wrangler.jsonc",
+          "operationSignature": "write>edit>edit>edit",
+          "touchCount": 4,
+          "firstIndex": 159,
+          "lastIndex": 347,
+          "operationIndices": [
+            159,
+            215,
+            342,
+            347
+          ]
+        }
+      ]
+    },
+    {
+      "id": "real-planning-research-v2",
+      "family": "planning-research-v2",
+      "sessionSha": "a293d04b93dfce6b",
+      "fixtureSha256": "9dab63a25cfce36a57b6a0118b8fbc04b9a272625af3e7eb2eb0421d6a5186bc",
+      "sourceDate": "redacted",
+      "source": "local-pi-session (sanitized)",
+      "eventsUsed": 500,
+      "probes": [
+        {
+          "id": "<TARGET-10>#history",
+          "path": "<TARGET-10>",
+          "operationSignature": "edit>edit>edit>edit>edit>edit>edit>edit>edit>edit>edit>edit>edit",
+          "touchCount": 13,
+          "firstIndex": 151,
+          "lastIndex": 418,
+          "operationIndices": [
+            151,
+            159,
+            215,
+            229,
+            231,
+            242,
+            258,
+            308,
+            338,
+            356,
+            372,
+            374,
+            418
+          ]
+        },
+        {
+          "id": "<TARGET-23>#history",
+          "path": "<TARGET-23>",
+          "operationSignature": "edit>edit>edit>edit>edit>edit>edit",
+          "touchCount": 7,
+          "firstIndex": 173,
+          "lastIndex": 422,
+          "operationIndices": [
+            173,
+            191,
+            233,
+            260,
+            340,
+            354,
+            422
+          ]
+        },
+        {
+          "id": "<TARGET-24>#history",
+          "path": "<TARGET-24>",
+          "operationSignature": "edit>edit>edit>edit",
+          "touchCount": 4,
+          "firstIndex": 175,
+          "lastIndex": 451,
+          "operationIndices": [
+            175,
+            193,
+            342,
+            451
+          ]
+        },
+        {
+          "id": "<TARGET-28>#history",
+          "path": "<TARGET-28>",
+          "operationSignature": "write>edit",
+          "touchCount": 2,
+          "firstIndex": 147,
+          "lastIndex": 185,
+          "operationIndices": [
+            147,
+            185
+          ]
+        },
+        {
+          "id": "<TARGET-29>#history",
+          "path": "<TARGET-29>",
+          "operationSignature": "edit>edit",
+          "touchCount": 2,
+          "firstIndex": 177,
+          "lastIndex": 344,
+          "operationIndices": [
+            177,
+            344
+          ]
+        },
+        {
+          "id": "<TARGET-30>#history",
+          "path": "<TARGET-30>",
+          "operationSignature": "edit>edit>edit",
+          "touchCount": 3,
+          "firstIndex": 348,
+          "lastIndex": 370,
+          "operationIndices": [
+            348,
+            364,
+            370
+          ]
+        },
+        {
+          "id": "<TARGET-31>#history",
+          "path": "<TARGET-31>",
+          "operationSignature": "write>edit",
+          "touchCount": 2,
+          "firstIndex": 183,
+          "lastIndex": 187,
+          "operationIndices": [
+            183,
+            187
+          ]
+        },
+        {
+          "id": "<TARGET-32>#history",
+          "path": "<TARGET-32>",
+          "operationSignature": "edit>edit>edit>edit>edit>edit",
+          "touchCount": 6,
+          "firstIndex": 209,
+          "lastIndex": 457,
+          "operationIndices": [
+            209,
+            326,
+            328,
+            420,
+            455,
+            457
+          ]
+        },
+        {
+          "id": "<TARGET-8>#history",
+          "path": "<TARGET-8>",
+          "operationSignature": "edit>edit",
+          "touchCount": 2,
+          "firstIndex": 155,
+          "lastIndex": 306,
+          "operationIndices": [
+            155,
+            306
+          ]
+        }
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "fresh-context",
+      "trial": 1,
+      "cellId": "real-coding-debug:fresh-context:trial-1",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha256": "016ef4510d0acbd9a4b83c9d90b62d00378cd7f65ff165df48e8109d3ab75a2c",
+      "events": 500,
+      "probes": 8,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {},
+      "answer": {},
+      "finalContextTokens": 0,
+      "compactorUsage": {
+        "calls": 17,
+        "inputTokens": 38994,
+        "outputTokens": 27512,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "judgeUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "compactorServed": [
+        "gpt-5.6-luna"
+      ],
+      "judgeServed": "",
+      "durationMs": 113185,
+      "completedAt": "2026-07-12T12:44:30.117Z",
+      "error": "Compacted memory (2110 estimated tokens) exceeds active budget (2000)",
+      "failureKind": "strategy"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "fresh-context",
+      "trial": 2,
+      "cellId": "real-coding-debug:fresh-context:trial-2",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha256": "016ef4510d0acbd9a4b83c9d90b62d00378cd7f65ff165df48e8109d3ab75a2c",
+      "events": 500,
+      "probes": 8,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {},
+      "answer": {},
+      "finalContextTokens": 0,
+      "compactorUsage": {
+        "calls": 15,
+        "inputTokens": 33576,
+        "outputTokens": 23545,
+        "cacheReadTokens": 2908,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "judgeUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "compactorServed": [
+        "gpt-5.6-luna"
+      ],
+      "judgeServed": "",
+      "durationMs": 99641,
+      "completedAt": "2026-07-12T12:46:09.758Z",
+      "error": "Compacted memory (2016 estimated tokens) exceeds active budget (2000)",
+      "failureKind": "strategy"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "fresh-context",
+      "trial": 3,
+      "cellId": "real-coding-debug:fresh-context:trial-3",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha256": "016ef4510d0acbd9a4b83c9d90b62d00378cd7f65ff165df48e8109d3ab75a2c",
+      "events": 500,
+      "probes": 8,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {},
+      "answer": {},
+      "finalContextTokens": 0,
+      "compactorUsage": {
+        "calls": 12,
+        "inputTokens": 26867,
+        "outputTokens": 18347,
+        "cacheReadTokens": 2908,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "judgeUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "compactorServed": [
+        "gpt-5.6-luna"
+      ],
+      "judgeServed": "",
+      "durationMs": 75889,
+      "completedAt": "2026-07-12T12:47:25.648Z",
+      "error": "Compacted memory (2094 estimated tokens) exceeds active budget (2000)",
+      "failureKind": "strategy"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "full-context",
+      "trial": 1,
+      "cellId": "real-coding-debug:full-context:trial-1",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha256": "016ef4510d0acbd9a4b83c9d90b62d00378cd7f65ff165df48e8109d3ab75a2c",
+      "events": 500,
+      "probes": 8,
+      "recovered": 8,
+      "retention": 1,
+      "detail": {
+        "chat-ax/.context/STATUS.md#history": true,
+        "chat-ax/biome.json#history": true,
+        "chat-ax/build.mjs#history": true,
+        "chat-ax/package.json#history": true,
+        "chat-ax/README.md#history": true,
+        "chat-ax/src/mcp.ts#history": true,
+        "chat-ax/src/worker.ts#history": true,
+        "chat-ax/wrangler.jsonc#history": true
+      },
+      "answer": {
+        "chat-ax/.context/STATUS.md#history": "write>edit>edit>edit>edit",
+        "chat-ax/biome.json#history": "write>edit",
+        "chat-ax/build.mjs#history": "write>edit>write>edit",
+        "chat-ax/package.json#history": "write>edit",
+        "chat-ax/README.md#history": "write>edit>edit",
+        "chat-ax/src/mcp.ts#history": "write>write>edit",
+        "chat-ax/src/worker.ts#history": "write>edit>write",
+        "chat-ax/wrangler.jsonc#history": "write>edit>edit>edit"
+      },
+      "finalContextTokens": 12373,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 21539,
+        "outputTokens": 814,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 10262,
+      "completedAt": "2026-07-12T12:50:59.761Z"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "full-context",
+      "trial": 2,
+      "cellId": "real-coding-debug:full-context:trial-2",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha256": "016ef4510d0acbd9a4b83c9d90b62d00378cd7f65ff165df48e8109d3ab75a2c",
+      "events": 500,
+      "probes": 8,
+      "recovered": 8,
+      "retention": 1,
+      "detail": {
+        "chat-ax/.context/STATUS.md#history": true,
+        "chat-ax/biome.json#history": true,
+        "chat-ax/build.mjs#history": true,
+        "chat-ax/package.json#history": true,
+        "chat-ax/README.md#history": true,
+        "chat-ax/src/mcp.ts#history": true,
+        "chat-ax/src/worker.ts#history": true,
+        "chat-ax/wrangler.jsonc#history": true
+      },
+      "answer": {
+        "chat-ax/.context/STATUS.md#history": "write>edit>edit>edit>edit",
+        "chat-ax/biome.json#history": "write>edit",
+        "chat-ax/build.mjs#history": "write>edit>write>edit",
+        "chat-ax/package.json#history": "write>edit",
+        "chat-ax/README.md#history": "write>edit>edit",
+        "chat-ax/src/mcp.ts#history": "write>write>edit",
+        "chat-ax/src/worker.ts#history": "write>edit>write",
+        "chat-ax/wrangler.jsonc#history": "write>edit>edit>edit"
+      },
+      "finalContextTokens": 12373,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 21539,
+        "outputTokens": 957,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 12096,
+      "completedAt": "2026-07-12T12:51:01.595Z"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "full-context",
+      "trial": 3,
+      "cellId": "real-coding-debug:full-context:trial-3",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha256": "016ef4510d0acbd9a4b83c9d90b62d00378cd7f65ff165df48e8109d3ab75a2c",
+      "events": 500,
+      "probes": 8,
+      "recovered": 8,
+      "retention": 1,
+      "detail": {
+        "chat-ax/.context/STATUS.md#history": true,
+        "chat-ax/biome.json#history": true,
+        "chat-ax/build.mjs#history": true,
+        "chat-ax/package.json#history": true,
+        "chat-ax/README.md#history": true,
+        "chat-ax/src/mcp.ts#history": true,
+        "chat-ax/src/worker.ts#history": true,
+        "chat-ax/wrangler.jsonc#history": true
+      },
+      "answer": {
+        "chat-ax/.context/STATUS.md#history": "write>edit>edit>edit>edit",
+        "chat-ax/biome.json#history": "write>edit",
+        "chat-ax/build.mjs#history": "write>edit>write>edit",
+        "chat-ax/package.json#history": "write>edit",
+        "chat-ax/README.md#history": "write>edit>edit",
+        "chat-ax/src/mcp.ts#history": "write>write>edit",
+        "chat-ax/src/worker.ts#history": "write>edit>write",
+        "chat-ax/wrangler.jsonc#history": "write>edit>edit>edit"
+      },
+      "finalContextTokens": 12373,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 2,
+        "inputTokens": 43078,
+        "outputTokens": 931,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 11587,
+      "completedAt": "2026-07-12T12:47:29.468Z"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "recency-baseline",
+      "trial": 1,
+      "cellId": "real-coding-debug:recency-baseline:trial-1",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha256": "016ef4510d0acbd9a4b83c9d90b62d00378cd7f65ff165df48e8109d3ab75a2c",
+      "events": 500,
+      "probes": 8,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {
+        "chat-ax/.context/STATUS.md#history": false,
+        "chat-ax/biome.json#history": false,
+        "chat-ax/build.mjs#history": false,
+        "chat-ax/package.json#history": false,
+        "chat-ax/README.md#history": false,
+        "chat-ax/src/mcp.ts#history": false,
+        "chat-ax/src/worker.ts#history": false,
+        "chat-ax/wrangler.jsonc#history": false
+      },
+      "answer": {
+        "chat-ax/.context/STATUS.md#history": "",
+        "chat-ax/biome.json#history": "",
+        "chat-ax/build.mjs#history": "",
+        "chat-ax/package.json#history": "",
+        "chat-ax/README.md#history": "",
+        "chat-ax/src/mcp.ts#history": "",
+        "chat-ax/src/worker.ts#history": "",
+        "chat-ax/wrangler.jsonc#history": ""
+      },
+      "finalContextTokens": 1799,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 3499,
+        "outputTokens": 146,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 4326,
+      "completedAt": "2026-07-12T12:35:21.669Z"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "recency-baseline",
+      "trial": 2,
+      "cellId": "real-coding-debug:recency-baseline:trial-2",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha256": "016ef4510d0acbd9a4b83c9d90b62d00378cd7f65ff165df48e8109d3ab75a2c",
+      "events": 500,
+      "probes": 8,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {
+        "chat-ax/.context/STATUS.md#history": false,
+        "chat-ax/biome.json#history": false,
+        "chat-ax/build.mjs#history": false,
+        "chat-ax/package.json#history": false,
+        "chat-ax/README.md#history": false,
+        "chat-ax/src/mcp.ts#history": false,
+        "chat-ax/src/worker.ts#history": false,
+        "chat-ax/wrangler.jsonc#history": false
+      },
+      "answer": {
+        "chat-ax/.context/STATUS.md#history": "",
+        "chat-ax/biome.json#history": "",
+        "chat-ax/build.mjs#history": "",
+        "chat-ax/package.json#history": "",
+        "chat-ax/README.md#history": "",
+        "chat-ax/src/mcp.ts#history": "",
+        "chat-ax/src/worker.ts#history": "",
+        "chat-ax/wrangler.jsonc#history": ""
+      },
+      "finalContextTokens": 1799,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 3499,
+        "outputTokens": 146,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 4390,
+      "completedAt": "2026-07-12T12:35:21.733Z"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "recency-baseline",
+      "trial": 3,
+      "cellId": "real-coding-debug:recency-baseline:trial-3",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha256": "016ef4510d0acbd9a4b83c9d90b62d00378cd7f65ff165df48e8109d3ab75a2c",
+      "events": 500,
+      "probes": 8,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {
+        "chat-ax/.context/STATUS.md#history": false,
+        "chat-ax/biome.json#history": false,
+        "chat-ax/build.mjs#history": false,
+        "chat-ax/package.json#history": false,
+        "chat-ax/README.md#history": false,
+        "chat-ax/src/mcp.ts#history": false,
+        "chat-ax/src/worker.ts#history": false,
+        "chat-ax/wrangler.jsonc#history": false
+      },
+      "answer": {
+        "chat-ax/.context/STATUS.md#history": "",
+        "chat-ax/biome.json#history": "",
+        "chat-ax/build.mjs#history": "",
+        "chat-ax/package.json#history": "",
+        "chat-ax/README.md#history": "",
+        "chat-ax/src/mcp.ts#history": "",
+        "chat-ax/src/worker.ts#history": "",
+        "chat-ax/wrangler.jsonc#history": ""
+      },
+      "finalContextTokens": 1799,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 3499,
+        "outputTokens": 146,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 3513,
+      "completedAt": "2026-07-12T12:35:20.856Z"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "threshold-summary",
+      "trial": 1,
+      "cellId": "real-coding-debug:threshold-summary:trial-1",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha256": "016ef4510d0acbd9a4b83c9d90b62d00378cd7f65ff165df48e8109d3ab75a2c",
+      "events": 500,
+      "probes": 8,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {},
+      "answer": {},
+      "finalContextTokens": 0,
+      "compactorUsage": {
+        "calls": 75,
+        "inputTokens": 133840,
+        "outputTokens": 120779,
+        "cacheReadTokens": 5395,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "judgeUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "compactorServed": [
+        "gpt-5.6-luna"
+      ],
+      "judgeServed": "",
+      "durationMs": 436072,
+      "completedAt": "2026-07-12T12:42:36.929Z",
+      "error": "Compacted memory (2072 estimated tokens) exceeds active budget (2000)",
+      "failureKind": "strategy"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "threshold-summary",
+      "trial": 2,
+      "cellId": "real-coding-debug:threshold-summary:trial-2",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha256": "016ef4510d0acbd9a4b83c9d90b62d00378cd7f65ff165df48e8109d3ab75a2c",
+      "events": 500,
+      "probes": 8,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {},
+      "answer": {},
+      "finalContextTokens": 0,
+      "compactorUsage": {
+        "calls": 121,
+        "inputTokens": 204230,
+        "outputTokens": 181172,
+        "cacheReadTokens": 8888,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "judgeUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "compactorServed": [
+        "gpt-5.6-luna"
+      ],
+      "judgeServed": "",
+      "durationMs": 669487,
+      "completedAt": "2026-07-12T12:46:31.156Z",
+      "error": "Compacted memory (2118 estimated tokens) exceeds active budget (2000)",
+      "failureKind": "strategy"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "threshold-summary",
+      "trial": 3,
+      "cellId": "real-coding-debug:threshold-summary:trial-3",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha256": "016ef4510d0acbd9a4b83c9d90b62d00378cd7f65ff165df48e8109d3ab75a2c",
+      "events": 500,
+      "probes": 8,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {},
+      "answer": {},
+      "finalContextTokens": 0,
+      "compactorUsage": {
+        "calls": 121,
+        "inputTokens": 208431,
+        "outputTokens": 189902,
+        "cacheReadTokens": 22797,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "judgeUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "compactorServed": [
+        "gpt-5.6-luna"
+      ],
+      "judgeServed": "",
+      "durationMs": 716146,
+      "completedAt": "2026-07-12T12:47:17.880Z",
+      "error": "Compacted memory (2036 estimated tokens) exceeds active budget (2000)",
+      "failureKind": "strategy"
+    },
+    {
+      "fixtureId": "real-planning-research-v2",
+      "fixturePath": "fixtures/real/planning-research-v2.json",
+      "strategy": "fresh-context",
+      "trial": 1,
+      "cellId": "real-planning-research-v2:fresh-context:trial-1",
+      "fixtureFamily": "planning-research-v2",
+      "fixtureSha256": "9dab63a25cfce36a57b6a0118b8fbc04b9a272625af3e7eb2eb0421d6a5186bc",
+      "events": 500,
+      "probes": 9,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {
+        "<TARGET-10>#history": false,
+        "<TARGET-23>#history": false,
+        "<TARGET-24>#history": false,
+        "<TARGET-28>#history": false,
+        "<TARGET-29>#history": false,
+        "<TARGET-30>#history": false,
+        "<TARGET-31>#history": false,
+        "<TARGET-32>#history": false,
+        "<TARGET-8>#history": false
+      },
+      "answer": {
+        "<TARGET-10>#history": "",
+        "<TARGET-23>#history": "",
+        "<TARGET-24>#history": "",
+        "<TARGET-28>#history": "",
+        "<TARGET-29>#history": "",
+        "<TARGET-30>#history": "",
+        "<TARGET-31>#history": "",
+        "<TARGET-32>#history": "",
+        "<TARGET-8>#history": ""
+      },
+      "finalContextTokens": 801,
+      "compactorUsage": {
+        "calls": 15,
+        "inputTokens": 61096,
+        "outputTokens": 4593,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 1844,
+        "outputTokens": 127,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [
+        "gpt-5.6-luna"
+      ],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 35888,
+      "completedAt": "2026-07-12T12:48:57.983Z"
+    },
+    {
+      "fixtureId": "real-planning-research-v2",
+      "fixturePath": "fixtures/real/planning-research-v2.json",
+      "strategy": "fresh-context",
+      "trial": 2,
+      "cellId": "real-planning-research-v2:fresh-context:trial-2",
+      "fixtureFamily": "planning-research-v2",
+      "fixtureSha256": "9dab63a25cfce36a57b6a0118b8fbc04b9a272625af3e7eb2eb0421d6a5186bc",
+      "events": 500,
+      "probes": 9,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {
+        "<TARGET-10>#history": false,
+        "<TARGET-23>#history": false,
+        "<TARGET-24>#history": false,
+        "<TARGET-28>#history": false,
+        "<TARGET-29>#history": false,
+        "<TARGET-30>#history": false,
+        "<TARGET-31>#history": false,
+        "<TARGET-32>#history": false,
+        "<TARGET-8>#history": false
+      },
+      "answer": {
+        "<TARGET-10>#history": "",
+        "<TARGET-23>#history": "",
+        "<TARGET-24>#history": "",
+        "<TARGET-28>#history": "",
+        "<TARGET-29>#history": "",
+        "<TARGET-30>#history": "",
+        "<TARGET-31>#history": "",
+        "<TARGET-32>#history": "",
+        "<TARGET-8>#history": ""
+      },
+      "finalContextTokens": 766,
+      "compactorUsage": {
+        "calls": 14,
+        "inputTokens": 58340,
+        "outputTokens": 1766,
+        "cacheReadTokens": 4286,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 1850,
+        "outputTokens": 127,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [
+        "gpt-5.6-luna"
+      ],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 25836,
+      "completedAt": "2026-07-12T12:48:51.456Z"
+    },
+    {
+      "fixtureId": "real-planning-research-v2",
+      "fixturePath": "fixtures/real/planning-research-v2.json",
+      "strategy": "fresh-context",
+      "trial": 3,
+      "cellId": "real-planning-research-v2:fresh-context:trial-3",
+      "fixtureFamily": "planning-research-v2",
+      "fixtureSha256": "9dab63a25cfce36a57b6a0118b8fbc04b9a272625af3e7eb2eb0421d6a5186bc",
+      "events": 500,
+      "probes": 9,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {
+        "<TARGET-10>#history": false,
+        "<TARGET-23>#history": false,
+        "<TARGET-24>#history": false,
+        "<TARGET-28>#history": false,
+        "<TARGET-29>#history": false,
+        "<TARGET-30>#history": false,
+        "<TARGET-31>#history": false,
+        "<TARGET-32>#history": false,
+        "<TARGET-8>#history": false
+      },
+      "answer": {
+        "<TARGET-10>#history": "",
+        "<TARGET-23>#history": "",
+        "<TARGET-24>#history": "",
+        "<TARGET-28>#history": "",
+        "<TARGET-29>#history": "",
+        "<TARGET-30>#history": "",
+        "<TARGET-31>#history": "",
+        "<TARGET-32>#history": "",
+        "<TARGET-8>#history": ""
+      },
+      "finalContextTokens": 1585,
+      "compactorUsage": {
+        "calls": 14,
+        "inputTokens": 57307,
+        "outputTokens": 3853,
+        "cacheReadTokens": 4286,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "judgeUsage": {
+        "calls": 2,
+        "inputTokens": 6916,
+        "outputTokens": 200,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [
+        "gpt-5.6-luna"
+      ],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 34903,
+      "completedAt": "2026-07-12T12:51:36.499Z"
+    },
+    {
+      "fixtureId": "real-planning-research-v2",
+      "fixturePath": "fixtures/real/planning-research-v2.json",
+      "strategy": "full-context",
+      "trial": 1,
+      "cellId": "real-planning-research-v2:full-context:trial-1",
+      "fixtureFamily": "planning-research-v2",
+      "fixtureSha256": "9dab63a25cfce36a57b6a0118b8fbc04b9a272625af3e7eb2eb0421d6a5186bc",
+      "events": 500,
+      "probes": 9,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {
+        "<TARGET-10>#history": false,
+        "<TARGET-23>#history": false,
+        "<TARGET-24>#history": false,
+        "<TARGET-28>#history": false,
+        "<TARGET-29>#history": false,
+        "<TARGET-30>#history": false,
+        "<TARGET-31>#history": false,
+        "<TARGET-32>#history": false,
+        "<TARGET-8>#history": false
+      },
+      "answer": {
+        "<TARGET-10>#history": "",
+        "<TARGET-23>#history": "",
+        "<TARGET-24>#history": "",
+        "<TARGET-28>#history": "",
+        "<TARGET-29>#history": "",
+        "<TARGET-30>#history": "",
+        "<TARGET-31>#history": "",
+        "<TARGET-32>#history": "",
+        "<TARGET-8>#history": ""
+      },
+      "finalContextTokens": 27643,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 2,
+        "inputTokens": 110242,
+        "outputTokens": 314,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 8095,
+      "completedAt": "2026-07-12T12:51:14.708Z"
+    },
+    {
+      "fixtureId": "real-planning-research-v2",
+      "fixturePath": "fixtures/real/planning-research-v2.json",
+      "strategy": "full-context",
+      "trial": 2,
+      "cellId": "real-planning-research-v2:full-context:trial-2",
+      "fixtureFamily": "planning-research-v2",
+      "fixtureSha256": "9dab63a25cfce36a57b6a0118b8fbc04b9a272625af3e7eb2eb0421d6a5186bc",
+      "events": 500,
+      "probes": 9,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {
+        "<TARGET-10>#history": false,
+        "<TARGET-23>#history": false,
+        "<TARGET-24>#history": false,
+        "<TARGET-28>#history": false,
+        "<TARGET-29>#history": false,
+        "<TARGET-30>#history": false,
+        "<TARGET-31>#history": false,
+        "<TARGET-32>#history": false,
+        "<TARGET-8>#history": false
+      },
+      "answer": {
+        "<TARGET-10>#history": "",
+        "<TARGET-23>#history": "",
+        "<TARGET-24>#history": "",
+        "<TARGET-28>#history": "",
+        "<TARGET-29>#history": "",
+        "<TARGET-30>#history": "",
+        "<TARGET-31>#history": "",
+        "<TARGET-32>#history": "",
+        "<TARGET-8>#history": ""
+      },
+      "finalContextTokens": 27643,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 3,
+        "inputTokens": 165363,
+        "outputTokens": 495,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 12812,
+      "completedAt": "2026-07-12T12:51:22.002Z"
+    },
+    {
+      "fixtureId": "real-planning-research-v2",
+      "fixturePath": "fixtures/real/planning-research-v2.json",
+      "strategy": "full-context",
+      "trial": 3,
+      "cellId": "real-planning-research-v2:full-context:trial-3",
+      "fixtureFamily": "planning-research-v2",
+      "fixtureSha256": "9dab63a25cfce36a57b6a0118b8fbc04b9a272625af3e7eb2eb0421d6a5186bc",
+      "events": 500,
+      "probes": 9,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {
+        "<TARGET-10>#history": false,
+        "<TARGET-23>#history": false,
+        "<TARGET-24>#history": false,
+        "<TARGET-28>#history": false,
+        "<TARGET-29>#history": false,
+        "<TARGET-30>#history": false,
+        "<TARGET-31>#history": false,
+        "<TARGET-32>#history": false,
+        "<TARGET-8>#history": false
+      },
+      "answer": {
+        "<TARGET-10>#history": "",
+        "<TARGET-23>#history": "",
+        "<TARGET-24>#history": "",
+        "<TARGET-28>#history": "",
+        "<TARGET-29>#history": "",
+        "<TARGET-30>#history": "",
+        "<TARGET-31>#history": "",
+        "<TARGET-32>#history": "",
+        "<TARGET-8>#history": ""
+      },
+      "finalContextTokens": 27643,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 3,
+        "inputTokens": 165363,
+        "outputTokens": 345,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 11740,
+      "completedAt": "2026-07-12T12:51:26.450Z"
+    },
+    {
+      "fixtureId": "real-planning-research-v2",
+      "fixturePath": "fixtures/real/planning-research-v2.json",
+      "strategy": "recency-baseline",
+      "trial": 1,
+      "cellId": "real-planning-research-v2:recency-baseline:trial-1",
+      "fixtureFamily": "planning-research-v2",
+      "fixtureSha256": "9dab63a25cfce36a57b6a0118b8fbc04b9a272625af3e7eb2eb0421d6a5186bc",
+      "events": 500,
+      "probes": 9,
+      "recovered": 6,
+      "retention": 0.6666666666666666,
+      "detail": {
+        "<TARGET-10>#history": false,
+        "<TARGET-23>#history": true,
+        "<TARGET-24>#history": true,
+        "<TARGET-28>#history": false,
+        "<TARGET-29>#history": true,
+        "<TARGET-30>#history": true,
+        "<TARGET-31>#history": false,
+        "<TARGET-32>#history": true,
+        "<TARGET-8>#history": true
+      },
+      "answer": {
+        "<TARGET-10>#history": "edit>edit>edit>edit>edit>edit>edit>edit>edit>edit>edit>edit>write",
+        "<TARGET-23>#history": "edit>edit>edit>edit>edit>edit>edit",
+        "<TARGET-24>#history": "edit>edit>edit>edit",
+        "<TARGET-28>#history": "edit>edit",
+        "<TARGET-29>#history": "edit>edit",
+        "<TARGET-30>#history": "edit>edit>edit",
+        "<TARGET-31>#history": "edit>edit",
+        "<TARGET-32>#history": "edit>edit>edit>edit>edit>edit",
+        "<TARGET-8>#history": "edit>edit"
+      },
+      "finalContextTokens": 1981,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 4328,
+        "outputTokens": 369,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 6586,
+      "completedAt": "2026-07-12T12:50:56.085Z"
+    },
+    {
+      "fixtureId": "real-planning-research-v2",
+      "fixturePath": "fixtures/real/planning-research-v2.json",
+      "strategy": "recency-baseline",
+      "trial": 2,
+      "cellId": "real-planning-research-v2:recency-baseline:trial-2",
+      "fixtureFamily": "planning-research-v2",
+      "fixtureSha256": "9dab63a25cfce36a57b6a0118b8fbc04b9a272625af3e7eb2eb0421d6a5186bc",
+      "events": 500,
+      "probes": 9,
+      "recovered": 6,
+      "retention": 0.6666666666666666,
+      "detail": {
+        "<TARGET-10>#history": false,
+        "<TARGET-23>#history": true,
+        "<TARGET-24>#history": true,
+        "<TARGET-28>#history": false,
+        "<TARGET-29>#history": true,
+        "<TARGET-30>#history": true,
+        "<TARGET-31>#history": false,
+        "<TARGET-32>#history": true,
+        "<TARGET-8>#history": true
+      },
+      "answer": {
+        "<TARGET-10>#history": "edit>edit>edit>edit>edit>edit>edit>edit>edit>edit>edit>edit>write",
+        "<TARGET-23>#history": "edit>edit>edit>edit>edit>edit>edit",
+        "<TARGET-24>#history": "edit>edit>edit>edit",
+        "<TARGET-28>#history": "edit>edit",
+        "<TARGET-29>#history": "edit>edit",
+        "<TARGET-30>#history": "edit>edit>edit",
+        "<TARGET-31>#history": "edit>edit",
+        "<TARGET-32>#history": "edit>edit>edit>edit>edit>edit",
+        "<TARGET-8>#history": "edit>edit"
+      },
+      "finalContextTokens": 1981,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 2,
+        "inputTokens": 8656,
+        "outputTokens": 923,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 13104,
+      "completedAt": "2026-07-12T12:51:09.189Z"
+    },
+    {
+      "fixtureId": "real-planning-research-v2",
+      "fixturePath": "fixtures/real/planning-research-v2.json",
+      "strategy": "recency-baseline",
+      "trial": 3,
+      "cellId": "real-planning-research-v2:recency-baseline:trial-3",
+      "fixtureFamily": "planning-research-v2",
+      "fixtureSha256": "9dab63a25cfce36a57b6a0118b8fbc04b9a272625af3e7eb2eb0421d6a5186bc",
+      "events": 500,
+      "probes": 9,
+      "recovered": 6,
+      "retention": 0.6666666666666666,
+      "detail": {
+        "<TARGET-10>#history": false,
+        "<TARGET-23>#history": true,
+        "<TARGET-24>#history": true,
+        "<TARGET-28>#history": false,
+        "<TARGET-29>#history": true,
+        "<TARGET-30>#history": true,
+        "<TARGET-31>#history": false,
+        "<TARGET-32>#history": true,
+        "<TARGET-8>#history": true
+      },
+      "answer": {
+        "<TARGET-10>#history": "edit>edit>edit>edit>edit>edit>edit>edit>edit>edit>edit>edit>write",
+        "<TARGET-23>#history": "edit>edit>edit>edit>edit>edit>edit",
+        "<TARGET-24>#history": "edit>edit>edit>edit",
+        "<TARGET-28>#history": "edit>edit",
+        "<TARGET-29>#history": "edit>edit",
+        "<TARGET-30>#history": "edit>edit>edit",
+        "<TARGET-31>#history": "edit>edit",
+        "<TARGET-32>#history": "edit>edit>edit>edit>edit>edit",
+        "<TARGET-8>#history": "edit>edit"
+      },
+      "finalContextTokens": 1981,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 4328,
+        "outputTokens": 501,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 6851,
+      "completedAt": "2026-07-12T12:51:06.612Z"
+    },
+    {
+      "fixtureId": "real-planning-research-v2",
+      "fixturePath": "fixtures/real/planning-research-v2.json",
+      "strategy": "threshold-summary",
+      "trial": 1,
+      "cellId": "real-planning-research-v2:threshold-summary:trial-1",
+      "fixtureFamily": "planning-research-v2",
+      "fixtureSha256": "9dab63a25cfce36a57b6a0118b8fbc04b9a272625af3e7eb2eb0421d6a5186bc",
+      "events": 500,
+      "probes": 9,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {
+        "<TARGET-10>#history": false,
+        "<TARGET-23>#history": false,
+        "<TARGET-24>#history": false,
+        "<TARGET-28>#history": false,
+        "<TARGET-29>#history": false,
+        "<TARGET-30>#history": false,
+        "<TARGET-31>#history": false,
+        "<TARGET-32>#history": false,
+        "<TARGET-8>#history": false
+      },
+      "answer": {
+        "<TARGET-10>#history": "",
+        "<TARGET-23>#history": "",
+        "<TARGET-24>#history": "",
+        "<TARGET-28>#history": "",
+        "<TARGET-29>#history": "",
+        "<TARGET-30>#history": "",
+        "<TARGET-31>#history": "",
+        "<TARGET-32>#history": "",
+        "<TARGET-8>#history": ""
+      },
+      "finalContextTokens": 722,
+      "compactorUsage": {
+        "calls": 19,
+        "inputTokens": 58660,
+        "outputTokens": 4086,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 1696,
+        "outputTokens": 127,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [
+        "gpt-5.6-luna"
+      ],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 46182,
+      "completedAt": "2026-07-12T12:48:25.620Z"
+    },
+    {
+      "fixtureId": "real-planning-research-v2",
+      "fixturePath": "fixtures/real/planning-research-v2.json",
+      "strategy": "threshold-summary",
+      "trial": 2,
+      "cellId": "real-planning-research-v2:threshold-summary:trial-2",
+      "fixtureFamily": "planning-research-v2",
+      "fixtureSha256": "9dab63a25cfce36a57b6a0118b8fbc04b9a272625af3e7eb2eb0421d6a5186bc",
+      "events": 500,
+      "probes": 9,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {
+        "<TARGET-10>#history": false,
+        "<TARGET-23>#history": false,
+        "<TARGET-24>#history": false,
+        "<TARGET-28>#history": false,
+        "<TARGET-29>#history": false,
+        "<TARGET-30>#history": false,
+        "<TARGET-31>#history": false,
+        "<TARGET-32>#history": false,
+        "<TARGET-8>#history": false
+      },
+      "answer": {
+        "<TARGET-10>#history": "",
+        "<TARGET-23>#history": "",
+        "<TARGET-24>#history": "",
+        "<TARGET-28>#history": "",
+        "<TARGET-29>#history": "",
+        "<TARGET-30>#history": "",
+        "<TARGET-31>#history": "",
+        "<TARGET-32>#history": "",
+        "<TARGET-8>#history": ""
+      },
+      "finalContextTokens": 673,
+      "compactorUsage": {
+        "calls": 19,
+        "inputTokens": 59420,
+        "outputTokens": 4401,
+        "cacheReadTokens": 3282,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 1641,
+        "outputTokens": 127,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [
+        "gpt-5.6-luna"
+      ],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 38787,
+      "completedAt": "2026-07-12T12:48:22.094Z"
+    },
+    {
+      "fixtureId": "real-planning-research-v2",
+      "fixturePath": "fixtures/real/planning-research-v2.json",
+      "strategy": "threshold-summary",
+      "trial": 3,
+      "cellId": "real-planning-research-v2:threshold-summary:trial-3",
+      "fixtureFamily": "planning-research-v2",
+      "fixtureSha256": "9dab63a25cfce36a57b6a0118b8fbc04b9a272625af3e7eb2eb0421d6a5186bc",
+      "events": 500,
+      "probes": 9,
+      "recovered": 0,
+      "retention": 0,
+      "detail": {
+        "<TARGET-10>#history": false,
+        "<TARGET-23>#history": false,
+        "<TARGET-24>#history": false,
+        "<TARGET-28>#history": false,
+        "<TARGET-29>#history": false,
+        "<TARGET-30>#history": false,
+        "<TARGET-31>#history": false,
+        "<TARGET-32>#history": false,
+        "<TARGET-8>#history": false
+      },
+      "answer": {
+        "<TARGET-10>#history": "",
+        "<TARGET-23>#history": "",
+        "<TARGET-24>#history": "",
+        "<TARGET-28>#history": "",
+        "<TARGET-29>#history": "",
+        "<TARGET-30>#history": "",
+        "<TARGET-31>#history": "",
+        "<TARGET-32>#history": "",
+        "<TARGET-8>#history": ""
+      },
+      "finalContextTokens": 811,
+      "compactorUsage": {
+        "calls": 22,
+        "inputTokens": 64541,
+        "outputTokens": 8524,
+        "cacheReadTokens": 3282,
+        "models": [
+          "gpt-5.6-luna"
+        ]
+      },
+      "judgeUsage": {
+        "calls": 2,
+        "inputTokens": 3624,
+        "outputTokens": 137,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [
+        "gpt-5.6-luna"
+      ],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 60133,
+      "completedAt": "2026-07-12T12:48:52.496Z"
+    }
+  ]
+}

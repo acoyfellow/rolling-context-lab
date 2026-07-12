@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-11",
+  "transport": "operator-configured model APIs; endpoint and credentials are intentionally not stored",
+  "trajectory": {
+    "id": "recency-trap",
+    "fixture": "fixtures/generated/recency-trap.json",
+    "generator": "src/trajectory-adversarial.ts",
+    "groundTruth": "derived mechanically from annotated event order; annotations stripped before strategy and model access"
+  },
+  "artifacts": [
+    {
+      "id": "family-sweep",
+      "file": "family-sweep.raw.json",
+      "sha256": "40552c1da83b97155230e3bdd4daaa8c02ca3cecdc9d99ded9059653c4fbbec2",
+      "cells": 135,
+      "completedAt": "2026-07-11",
+      "config": {
+        "compactors": [
+          "openai:gpt-5.6-luna",
+          "anthropic:claude-opus-4-8",
+          "google:gemini-2.5-flash"
+        ],
+        "judges": [
+          "openai:gpt-5.6-luna",
+          "anthropic:claude-opus-4-8",
+          "google:gemini-2.5-flash"
+        ],
+        "strategies": [
+          "recency-baseline",
+          "threshold-summary",
+          "fresh-context"
+        ],
+        "trials": 5,
+        "windowTokens": 6000,
+        "activePercent": 25,
+        "recentTailPercent": 25
+      }
+    },
+    {
+      "id": "pareto",
+      "file": "pareto.raw.json",
+      "sha256": "6e5a21057e16a428ccf1ad36f0aea01257ff340116d7797dcd83d80c067ae29e",
+      "cells": 30,
+      "completedAt": "2026-07-11",
+      "config": {
+        "compactors": ["openai:gpt-5.6-luna"],
+        "judges": ["anthropic:claude-opus-4-8"],
+        "strategies": [
+          "recency-baseline",
+          "threshold-summary",
+          "rolling-summary",
+          "structured-memory",
+          "fresh-context",
+          "full-context"
+        ],
+        "trials": 5,
+        "windowTokens": 6000,
+        "activePercent": 25,
+        "recentTailPercent": 25
+      }
+    },
+    {
+      "id": "budget-sweep",
+      "file": "budget-sweep.raw.json",
+      "sha256": "6ce5db65034e5bd56742d3e2f7a12d388efc6229df1cfab44af2a11a84ce1515",
+      "cells": 60,
+      "completedAt": "2026-07-11",
+      "config": {
+        "compactors": ["openai:gpt-5.6-luna"],
+        "judges": ["anthropic:claude-opus-4-8"],
+        "strategies": [
+          "recency-baseline",
+          "threshold-summary",
+          "rolling-summary",
+          "structured-memory",
+          "fresh-context"
+        ],
+        "trials": 3,
+        "budgets": [
+          { "windowTokens": 4000, "activePercent": 25 },
+          { "windowTokens": 8000, "activePercent": 25 },
+          { "windowTokens": 16000, "activePercent": 25 },
+          { "windowTokens": 16000, "activePercent": 75 }
+        ],
+        "recentTailPercent": 25
+      }
+    }
+  ],
+  "accounting": {
+    "compactorCalls": "deployment-relevant context-management work",
+    "judgeCalls": "benchmark-only measurement overhead",
+    "normalAgentCalls": "not generated or counted; trajectories are recorded fixtures",
+    "retries": "included in provider usage when returned by the runner"
+  }
+}

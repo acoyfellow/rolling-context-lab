@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "runId": "7b110745a14038e0-1783861129346",
+  "status": "complete",
+  "createdAt": "2026-07-12T12:58:49.346Z",
+  "updatedAt": "2026-07-12T12:59:08.320Z",
+  "configHash": "7b110745a14038e0",
+  "codeRevision": "3089d5f81c11d796a688af570644da0b66270d0b",
+  "workingTreeDirty": true,
+  "promptVersion": "real-operation-history-target-v3",
+  "promptHash": "a1492d842714b2d1aa84a3b6fda2b24c7e99bec90f0b123e96e6582538bb11e8",
+  "expectedCells": 4,
+  "config": {
+    "compactor": "openai:gpt-5.6-luna",
+    "judge": "anthropic:claude-opus-4-8",
+    "windowTokens": 8000,
+    "activePercent": 25,
+    "recentTailPercent": 25,
+    "trials": 1,
+    "maxEvents": 500,
+    "fixturePaths": [
+      "fixtures/real/coding-debug.json",
+      "fixtures/real/planning-research-v2.json"
+    ],
+    "strategies": [
+      "recency-baseline",
+      "full-context"
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "real-coding-debug",
+      "family": "coding-debug",
+      "sessionSha": "021a1c455b822305",
+      "fixtureSha256": "016ef4510d0acbd9a4b83c9d90b62d00378cd7f65ff165df48e8109d3ab75a2c",
+      "sourceDate": "2026-07-08",
+      "source": "local-pi-session (sanitized)",
+      "eventsUsed": 500,
+      "probes": [
+        {
+          "id": "probe-001",
+          "path": "chat-ax/.context/STATUS.md",
+          "operationSignature": "write>edit>edit>edit>edit",
+          "candidatePaths": [
+            "chat-ax/src/ui/Triage.svelte",
+            "chat-ax/.context/receipts/cp2.md",
+            "chat-ax/.context/STATUS.md",
+            ".context/BUILD-BACKWARDS.md"
+          ],
+          "touchCount": 5,
+          "firstIndex": 68,
+          "lastIndex": 414,
+          "operationIndices": [
+            68,
+            77,
+            98,
+            288,
+            414
+          ]
+        },
+        {
+          "id": "probe-002",
+          "path": "chat-ax/biome.json",
+          "operationSignature": "write>edit",
+          "candidatePaths": [
+            "/tmp/zt1.png",
+            ".context/BUILD-BACKWARDS.md",
+            "~/<ORG>/my-ax/src/grant-crypto.ts",
+            "chat-ax/biome.json"
+          ],
+          "touchCount": 2,
+          "firstIndex": 161,
+          "lastIndex": 279,
+          "operationIndices": [
+            161,
+            279
+          ]
+        },
+        {
+          "id": "probe-003",
+          "path": "chat-ax/build.mjs",
+          "operationSignature": "write>edit>write>edit",
+          "candidatePaths": [
+            "chat-ax/build.mjs",
+            "chat-ax/.context/LOOP.md",
+            "chat-ax/src/ui/Space.svelte",
+            "~/<ORG>/my-ax/src/oauth-store.ts"
+          ],
+          "touchCount": 4,
+          "firstIndex": 160,
+          "lastIndex": 374,
+          "operationIndices": [
+            160,
+            191,
+            363,
+            374
+          ]
+        },
+        {
+          "id": "probe-004",
+          "path": "chat-ax/README.md",
+          "operationSignature": "write>edit>edit",
+          "candidatePaths": [
+            ".context/TERRALOOP.md",
+            ".context/<NAME>.md",
+            "~/<ORG>/my-ax/src/auth.ts",
+            "chat-ax/README.md"
+          ],
+          "touchCount": 3,
+          "firstIndex": 179,
+          "lastIndex": 420,
+          "operationIndices": [
+            179,
+            417,
+            420
+          ]
+        },
+        {
+          "id": "probe-005",
+          "path": "chat-ax/src/mcp.ts",
+          "operationSignature": "write>write>edit",
+          "candidatePaths": [
+            "chat-ax/.context/LOOP.md",
+            ".context/GOOGLE-CHAT-BOT-ON-<ORG>-HANDOFF.md",
+            "chat-ax/src/auth.ts",
+            "chat-ax/src/mcp.ts"
+          ],
+          "touchCount": 3,
+          "firstIndex": 167,
+          "lastIndex": 336,
+          "operationIndices": [
+            167,
+            201,
+            336
+          ]
+        },
+        {
+          "id": "probe-006",
+          "path": "chat-ax/src/worker.ts",
+          "operationSignature": "write>edit>write",
+          "candidatePaths": [
+            "chat-ax/src/ui/Space.svelte",
+            "chat-ax/src/worker.ts",
+            "/tmp/dash3.png",
+            ".context/TERRALOOP.md"
+          ],
+          "touchCount": 3,
+          "firstIndex": 168,
+          "lastIndex": 339,
+          "operationIndices": [
+            168,
+            267,
+            339
+          ]
+        },
+        {
+          "id": "probe-007",
+          "path": "chat-ax/wrangler.jsonc",
+          "operationSignature": "write>edit>edit>edit",
+          "candidatePaths": [
+            "chat-ax/scripts/capture-token.mjs",
+            "~/<ORG>/my-ax/src/routes/connectors.ts",
+            "chat-ax/src/auth.ts",
+            "chat-ax/wrangler.jsonc"
+          ],
+          "touchCount": 4,
+          "firstIndex": 159,
+          "lastIndex": 347,
+          "operationIndices": [
+            159,
+            215,
+            342,
+            347
+          ]
+        }
+      ]
+    },
+    {
+      "id": "real-planning-research-v2",
+      "family": "planning-research-v2",
+      "sessionSha": "211309c6a20824b5",
+      "fixtureSha256": "051baf4023fd9586c876ef78cc56cd417ca2649755850decebb503d8bb11d291",
+      "sourceDate": "redacted",
+      "source": "local-pi-session (sanitized)",
+      "eventsUsed": 500,
+      "probes": [
+        {
+          "id": "probe-001",
+          "path": "<TARGET-10>",
+          "operationSignature": "write>edit>edit>edit>edit",
+          "candidatePaths": [
+            "<TARGET-10>",
+            "<TARGET-27>",
+            "<TARGET-15>",
+            "<TARGET-25>"
+          ],
+          "touchCount": 5,
+          "firstIndex": 68,
+          "lastIndex": 414,
+          "operationIndices": [
+            68,
+            77,
+            98,
+            288,
+            414
+          ]
+        },
+        {
+          "id": "probe-002",
+          "path": "<TARGET-12>",
+          "operationSignature": "write>edit",
+          "candidatePaths": [
+            "<TARGET-29>",
+            "<TARGET-20>",
+            "<TARGET-28>",
+            "<TARGET-12>"
+          ],
+          "touchCount": 2,
+          "firstIndex": 158,
+          "lastIndex": 343,
+          "operationIndices": [
+            158,
+            343
+          ]
+        },
+        {
+          "id": "probe-003",
+          "path": "<TARGET-13>",
+          "operationSignature": "write>edit>edit>edit",
+          "candidatePaths": [
+            "<TARGET-13>",
+            "<TARGET-7>",
+            "<TARGET-9>",
+            "<TARGET-1>"
+          ],
+          "touchCount": 4,
+          "firstIndex": 159,
+          "lastIndex": 347,
+          "operationIndices": [
+            159,
+            215,
+            342,
+            347
+          ]
+        },
+        {
+          "id": "probe-004",
+          "path": "<TARGET-14>",
+          "operationSignature": "write>edit>write>edit",
+          "candidatePaths": [
+            "<TARGET-14>",
+            "<TARGET-18>",
+            "<TARGET-19>",
+            "<TARGET-11>"
+          ],
+          "touchCount": 4,
+          "firstIndex": 160,
+          "lastIndex": 374,
+          "operationIndices": [
+            160,
+            191,
+            363,
+            374
+          ]
+        },
+        {
+          "id": "probe-005",
+          "path": "<TARGET-16>",
+          "operationSignature": "write>write>edit",
+          "candidatePaths": [
+            "<TARGET-19>",
+            "<TARGET-18>",
+            "<TARGET-15>",
+            "<TARGET-16>"
+          ],
+          "touchCount": 3,
+          "firstIndex": 167,
+          "lastIndex": 336,
+          "operationIndices": [
+            167,
+            201,
+            336
+          ]
+        },
+        {
+          "id": "probe-006",
+          "path": "<TARGET-17>",
+          "operationSignature": "write>edit>write",
+          "candidatePaths": [
+            "<TARGET-6>",
+            "<TARGET-15>",
+            "<TARGET-17>",
+            "<TARGET-5>"
+          ],
+          "touchCount": 3,
+          "firstIndex": 168,
+          "lastIndex": 339,
+          "operationIndices": [
+            168,
+            267,
+            339
+          ]
+        },
+        {
+          "id": "probe-007",
+          "path": "<TARGET-22>",
+          "operationSignature": "write>edit>edit",
+          "candidatePaths": [
+            "<TARGET-15>",
+            "<TARGET-22>",
+            "<TARGET-25>",
+            "<TARGET-19>"
+          ],
+          "touchCount": 3,
+          "firstIndex": 179,
+          "lastIndex": 420,
+          "operationIndices": [
+            179,
+            417,
+            420
+          ]
+        }
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "full-context",
+      "trial": 1,
+      "cellId": "real-coding-debug:full-context:trial-1",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha256": "016ef4510d0acbd9a4b83c9d90b62d00378cd7f65ff165df48e8109d3ab75a2c",
+      "events": 500,
+      "probes": 7,
+      "recovered": 7,
+      "retention": 1,
+      "detail": {
+        "probe-001": true,
+        "probe-002": true,
+        "probe-003": true,
+        "probe-004": true,
+        "probe-005": true,
+        "probe-006": true,
+        "probe-007": true
+      },
+      "answer": {
+        "probe-001": "chat-ax/.context/STATUS.md",
+        "probe-002": "chat-ax/biome.json",
+        "probe-003": "chat-ax/build.mjs",
+        "probe-004": "chat-ax/README.md",
+        "probe-005": "chat-ax/src/mcp.ts",
+        "probe-006": "chat-ax/src/worker.ts",
+        "probe-007": "chat-ax/wrangler.jsonc"
+      },
+      "finalContextTokens": 13201,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 23567,
+        "outputTokens": 835,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 11432,
+      "completedAt": "2026-07-12T12:59:00.779Z"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "recency-baseline",
+      "trial": 1,
+      "cellId": "real-coding-debug:recency-baseline:trial-1",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha256": "016ef4510d0acbd9a4b83c9d90b62d00378cd7f65ff165df48e8109d3ab75a2c",
+      "events": 500,
+      "probes": 7,
+      "recovered": 4,
+      "retention": 0.5714285714285714,
+      "detail": {
+        "probe-001": true,
+        "probe-002": false,
+        "probe-003": true,
+        "probe-004": false,
+        "probe-005": false,
+        "probe-006": true,
+        "probe-007": true
+      },
+      "answer": {
+        "probe-001": "chat-ax/.context/STATUS.md",
+        "probe-002": "~/<ORG>/my-ax/src/grant-crypto.ts",
+        "probe-003": "chat-ax/build.mjs",
+        "probe-004": "~/<ORG>/my-ax/src/auth.ts",
+        "probe-005": "chat-ax/src/auth.ts",
+        "probe-006": "chat-ax/src/worker.ts",
+        "probe-007": "chat-ax/wrangler.jsonc"
+      },
+      "finalContextTokens": 1877,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 3970,
+        "outputTokens": 171,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 2915,
+      "completedAt": "2026-07-12T12:58:52.262Z"
+    },
+    {
+      "fixtureId": "real-planning-research-v2",
+      "fixturePath": "fixtures/real/planning-research-v2.json",
+      "strategy": "full-context",
+      "trial": 1,
+      "cellId": "real-planning-research-v2:full-context:trial-1",
+      "fixtureFamily": "planning-research-v2",
+      "fixtureSha256": "051baf4023fd9586c876ef78cc56cd417ca2649755850decebb503d8bb11d291",
+      "events": 500,
+      "probes": 7,
+      "recovered": 6,
+      "retention": 0.8571428571428571,
+      "detail": {
+        "probe-001": true,
+        "probe-002": false,
+        "probe-003": true,
+        "probe-004": true,
+        "probe-005": true,
+        "probe-006": true,
+        "probe-007": true
+      },
+      "answer": {
+        "probe-001": "<TARGET-10>",
+        "probe-002": "<TARGET-20>",
+        "probe-003": "<TARGET-13>",
+        "probe-004": "<TARGET-14>",
+        "probe-005": "<TARGET-16>",
+        "probe-006": "<TARGET-17>",
+        "probe-007": "<TARGET-22>"
+      },
+      "finalContextTokens": 31972,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 64054,
+        "outputTokens": 762,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 9557,
+      "completedAt": "2026-07-12T12:59:08.320Z"
+    },
+    {
+      "fixtureId": "real-planning-research-v2",
+      "fixturePath": "fixtures/real/planning-research-v2.json",
+      "strategy": "recency-baseline",
+      "trial": 1,
+      "cellId": "real-planning-research-v2:recency-baseline:trial-1",
+      "fixtureFamily": "planning-research-v2",
+      "fixtureSha256": "051baf4023fd9586c876ef78cc56cd417ca2649755850decebb503d8bb11d291",
+      "events": 500,
+      "probes": 7,
+      "recovered": 3,
+      "retention": 0.42857142857142855,
+      "detail": {
+        "probe-001": true,
+        "probe-002": false,
+        "probe-003": true,
+        "probe-004": true,
+        "probe-005": false,
+        "probe-006": false,
+        "probe-007": false
+      },
+      "answer": {
+        "probe-001": "<TARGET-10>",
+        "probe-002": "<TARGET-29>",
+        "probe-003": "<TARGET-13>",
+        "probe-004": "<TARGET-14>",
+        "probe-005": "<TARGET-19>",
+        "probe-006": "<TARGET-6>",
+        "probe-007": "<TARGET-15>"
+      },
+      "finalContextTokens": 1929,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 4381,
+        "outputTokens": 178,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 6499,
+      "completedAt": "2026-07-12T12:58:58.762Z"
+    }
+  ]
+}

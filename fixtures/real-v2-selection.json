@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "selectionVersion": "planning-research-independent-targets-v1",
+  "classifierTerms": "\\b(plan|planning|research|investigate|investigation|compare|comparison|evaluate|evaluation|strategy|strategic|design|review|analysis|analyze)\\b",
+  "config": {
+    "maxEvents": 500,
+    "windowTokens": 8000,
+    "activePercent": 25,
+    "tailPercent": 25,
+    "oneProbePerTarget": true
+  },
+  "corpus": {
+    "scanned": 436,
+    "classified": 59,
+    "passed": 8
+  },
+  "selected": {
+    "fixtureId": "real-planning-research-v2",
+    "fixtureSha": "211309c6a20824b5",
+    "validity": {
+      "fixtureId": "real-planning-research-v2",
+      "probes": 7,
+      "independentTargets": 7,
+      "fullContextRecovery": 1,
+      "recencyVisibleRecovery": 0,
+      "repeatedTouch": true,
+      "outsideRecencyTail": true,
+      "labelDiversity": {
+        "distinct": 7,
+        "dominantShare": 0.14285714285714285
+      }
+    }
+  }
+}

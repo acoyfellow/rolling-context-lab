@@ -26,6 +26,10 @@
   "scripts": {
     "lab": "bun run src/cli.ts",
     "smoke": "bun run src/cli.ts --config experiments/smoke.json",
+    "real-bridge": "bun run experiments/real-bridge.ts",
+    "results:expanded": "bun run tools/summarize-expanded.ts",
+    "results:validation": "bun run tools/summarize-validation.ts",
+    "fixture:select-real": "bun run tools/select-real-session.ts",
     "check": "bunx tsc --noEmit && bun test",
     "format": "bunx prettier --write .",
     "format:check": "bunx prettier --check ."

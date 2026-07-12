@@ -51,7 +51,11 @@ export class ThresholdSummaryStrategy implements ContextStrategy {
     });
     if (!result.summary)
       throw new Error("Threshold compactor returned no summary");
-    assertMemoryFits(summaryEvent(result.summary), budget);
+    assertMemoryFits(
+      summaryEvent(result.summary),
+      budget,
+      addUsage(state.usage, result.usage),
+    );
 
     return {
       visible: tail,

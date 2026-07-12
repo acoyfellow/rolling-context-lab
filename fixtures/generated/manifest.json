@@ -1,0 +1,52 @@
+{
+  "supersession": {
+    "seed": 1000,
+    "events": 72,
+    "tokens": 15249,
+    "keys": 6,
+    "truth": {
+      "queue": "sqs",
+      "deploy": "containers",
+      "database": "mysql",
+      "logging": "structured",
+      "cache": "memcached",
+      "auth": "jwt"
+    }
+  },
+  "noisy": {
+    "seed": 1001,
+    "events": 84,
+    "tokens": 36420,
+    "keys": 4,
+    "truth": {
+      "format": "json",
+      "retryPolicy": "exponential",
+      "timeout": "5s",
+      "endpoint": "v3"
+    }
+  },
+  "planning": {
+    "seed": 1002,
+    "events": 36,
+    "tokens": 6190,
+    "keys": 4,
+    "truth": {
+      "owner": "team-b",
+      "priority": "p1",
+      "milestone": "beta",
+      "scope": "mvp"
+    }
+  },
+  "coding": {
+    "seed": 1003,
+    "events": 64,
+    "tokens": 18498,
+    "keys": 4,
+    "truth": {
+      "apiPath": "src/clock.ts",
+      "module": "scheduler",
+      "errorModel": "option",
+      "testFramework": "bun-test"
+    }
+  }
+}

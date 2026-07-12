@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "runId": "671be7c27e626508-1783860906882",
+  "status": "complete",
+  "createdAt": "2026-07-12T12:55:06.882Z",
+  "updatedAt": "2026-07-12T12:55:14.789Z",
+  "configHash": "671be7c27e626508",
+  "codeRevision": "3089d5f81c11d796a688af570644da0b66270d0b",
+  "workingTreeDirty": true,
+  "promptVersion": "real-operation-history-target-v3",
+  "promptHash": "a1492d842714b2d1aa84a3b6fda2b24c7e99bec90f0b123e96e6582538bb11e8",
+  "expectedCells": 4,
+  "config": {
+    "compactor": "openai:gpt-5.6-luna",
+    "judge": "anthropic:claude-opus-4-8",
+    "windowTokens": 8000,
+    "activePercent": 25,
+    "recentTailPercent": 25,
+    "trials": 1,
+    "maxEvents": 500,
+    "fixturePaths": [
+      "fixtures/real/coding-debug.json",
+      "fixtures/real/planning-research-v2.json"
+    ],
+    "strategies": [
+      "recency-baseline",
+      "full-context"
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "real-coding-debug",
+      "family": "coding-debug",
+      "sessionSha": "021a1c455b822305",
+      "fixtureSha256": "016ef4510d0acbd9a4b83c9d90b62d00378cd7f65ff165df48e8109d3ab75a2c",
+      "sourceDate": "2026-07-08",
+      "source": "local-pi-session (sanitized)",
+      "eventsUsed": 500,
+      "probes": [
+        {
+          "id": "chat-ax/.context/STATUS.md#history",
+          "path": "chat-ax/.context/STATUS.md",
+          "operationSignature": "write>edit>edit>edit>edit",
+          "candidatePaths": [
+            "chat-ax/.context/STATUS.md",
+            "chat-ax/build.mjs",
+            "chat-ax/wrangler.jsonc",
+            "chat-ax/README.md"
+          ],
+          "touchCount": 5,
+          "firstIndex": 68,
+          "lastIndex": 414,
+          "operationIndices": [
+            68,
+            77,
+            98,
+            288,
+            414
+          ]
+        },
+        {
+          "id": "chat-ax/biome.json#history",
+          "path": "chat-ax/biome.json",
+          "operationSignature": "write>edit",
+          "candidatePaths": [
+            "chat-ax/src/worker.ts",
+            "chat-ax/biome.json",
+            "chat-ax/src/mcp.ts",
+            "chat-ax/wrangler.jsonc"
+          ],
+          "touchCount": 2,
+          "firstIndex": 161,
+          "lastIndex": 279,
+          "operationIndices": [
+            161,
+            279
+          ]
+        },
+        {
+          "id": "chat-ax/build.mjs#history",
+          "path": "chat-ax/build.mjs",
+          "operationSignature": "write>edit>write>edit",
+          "candidatePaths": [
+            "chat-ax/build.mjs",
+            "chat-ax/src/worker.ts",
+            "chat-ax/biome.json",
+            "chat-ax/src/mcp.ts"
+          ],
+          "touchCount": 4,
+          "firstIndex": 160,
+          "lastIndex": 374,
+          "operationIndices": [
+            160,
+            191,
+            363,
+            374
+          ]
+        },
+        {
+          "id": "chat-ax/README.md#history",
+          "path": "chat-ax/README.md",
+          "operationSignature": "write>edit>edit",
+          "candidatePaths": [
+            "chat-ax/README.md",
+            "chat-ax/src/mcp.ts",
+            "chat-ax/build.mjs",
+            "chat-ax/.context/STATUS.md"
+          ],
+          "touchCount": 3,
+          "firstIndex": 179,
+          "lastIndex": 420,
+          "operationIndices": [
+            179,
+            417,
+            420
+          ]
+        },
+        {
+          "id": "chat-ax/src/mcp.ts#history",
+          "path": "chat-ax/src/mcp.ts",
+          "operationSignature": "write>write>edit",
+          "candidatePaths": [
+            "chat-ax/wrangler.jsonc",
+            "chat-ax/src/worker.ts",
+            "chat-ax/src/mcp.ts",
+            "chat-ax/build.mjs"
+          ],
+          "touchCount": 3,
+          "firstIndex": 167,
+          "lastIndex": 336,
+          "operationIndices": [
+            167,
+            201,
+            336
+          ]
+        },
+        {
+          "id": "chat-ax/src/worker.ts#history",
+          "path": "chat-ax/src/worker.ts",
+          "operationSignature": "write>edit>write",
+          "candidatePaths": [
+            "chat-ax/build.mjs",
+            "chat-ax/src/worker.ts",
+            "chat-ax/wrangler.jsonc",
+            "chat-ax/src/mcp.ts"
+          ],
+          "touchCount": 3,
+          "firstIndex": 168,
+          "lastIndex": 339,
+          "operationIndices": [
+            168,
+            267,
+            339
+          ]
+        },
+        {
+          "id": "chat-ax/wrangler.jsonc#history",
+          "path": "chat-ax/wrangler.jsonc",
+          "operationSignature": "write>edit>edit>edit",
+          "candidatePaths": [
+            "chat-ax/src/mcp.ts",
+            "chat-ax/src/worker.ts",
+            "chat-ax/wrangler.jsonc",
+            "chat-ax/biome.json"
+          ],
+          "touchCount": 4,
+          "firstIndex": 159,
+          "lastIndex": 347,
+          "operationIndices": [
+            159,
+            215,
+            342,
+            347
+          ]
+        }
+      ]
+    },
+    {
+      "id": "real-planning-research-v2",
+      "family": "planning-research-v2",
+      "sessionSha": "211309c6a20824b5",
+      "fixtureSha256": "051baf4023fd9586c876ef78cc56cd417ca2649755850decebb503d8bb11d291",
+      "sourceDate": "redacted",
+      "source": "local-pi-session (sanitized)",
+      "eventsUsed": 500,
+      "probes": [
+        {
+          "id": "<TARGET-10>#history",
+          "path": "<TARGET-10>",
+          "operationSignature": "write>edit>edit>edit>edit",
+          "candidatePaths": [
+            "<TARGET-12>",
+            "<TARGET-17>",
+            "<TARGET-10>",
+            "<TARGET-16>"
+          ],
+          "touchCount": 5,
+          "firstIndex": 68,
+          "lastIndex": 414,
+          "operationIndices": [
+            68,
+            77,
+            98,
+            288,
+            414
+          ]
+        },
+        {
+          "id": "<TARGET-12>#history",
+          "path": "<TARGET-12>",
+          "operationSignature": "write>edit",
+          "candidatePaths": [
+            "<TARGET-13>",
+            "<TARGET-14>",
+            "<TARGET-12>",
+            "<TARGET-22>"
+          ],
+          "touchCount": 2,
+          "firstIndex": 158,
+          "lastIndex": 343,
+          "operationIndices": [
+            158,
+            343
+          ]
+        },
+        {
+          "id": "<TARGET-13>#history",
+          "path": "<TARGET-13>",
+          "operationSignature": "write>edit>edit>edit",
+          "candidatePaths": [
+            "<TARGET-14>",
+            "<TARGET-12>",
+            "<TARGET-13>",
+            "<TARGET-10>"
+          ],
+          "touchCount": 4,
+          "firstIndex": 159,
+          "lastIndex": 347,
+          "operationIndices": [
+            159,
+            215,
+            342,
+            347
+          ]
+        },
+        {
+          "id": "<TARGET-14>#history",
+          "path": "<TARGET-14>",
+          "operationSignature": "write>edit>write>edit",
+          "candidatePaths": [
+            "<TARGET-13>",
+            "<TARGET-14>",
+            "<TARGET-12>",
+            "<TARGET-22>"
+          ],
+          "touchCount": 4,
+          "firstIndex": 160,
+          "lastIndex": 374,
+          "operationIndices": [
+            160,
+            191,
+            363,
+            374
+          ]
+        },
+        {
+          "id": "<TARGET-16>#history",
+          "path": "<TARGET-16>",
+          "operationSignature": "write>write>edit",
+          "candidatePaths": [
+            "<TARGET-17>",
+            "<TARGET-16>",
+            "<TARGET-12>",
+            "<TARGET-14>"
+          ],
+          "touchCount": 3,
+          "firstIndex": 167,
+          "lastIndex": 336,
+          "operationIndices": [
+            167,
+            201,
+            336
+          ]
+        },
+        {
+          "id": "<TARGET-17>#history",
+          "path": "<TARGET-17>",
+          "operationSignature": "write>edit>write",
+          "candidatePaths": [
+            "<TARGET-10>",
+            "<TARGET-17>",
+            "<TARGET-12>",
+            "<TARGET-13>"
+          ],
+          "touchCount": 3,
+          "firstIndex": 168,
+          "lastIndex": 339,
+          "operationIndices": [
+            168,
+            267,
+            339
+          ]
+        },
+        {
+          "id": "<TARGET-22>#history",
+          "path": "<TARGET-22>",
+          "operationSignature": "write>edit>edit",
+          "candidatePaths": [
+            "<TARGET-13>",
+            "<TARGET-10>",
+            "<TARGET-17>",
+            "<TARGET-22>"
+          ],
+          "touchCount": 3,
+          "firstIndex": 179,
+          "lastIndex": 420,
+          "operationIndices": [
+            179,
+            417,
+            420
+          ]
+        }
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "full-context",
+      "trial": 1,
+      "cellId": "real-coding-debug:full-context:trial-1",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha256": "016ef4510d0acbd9a4b83c9d90b62d00378cd7f65ff165df48e8109d3ab75a2c",
+      "events": 500,
+      "probes": 7,
+      "recovered": 7,
+      "retention": 1,
+      "detail": {
+        "chat-ax/.context/STATUS.md#history": true,
+        "chat-ax/biome.json#history": true,
+        "chat-ax/build.mjs#history": true,
+        "chat-ax/README.md#history": true,
+        "chat-ax/src/mcp.ts#history": true,
+        "chat-ax/src/worker.ts#history": true,
+        "chat-ax/wrangler.jsonc#history": true
+      },
+      "answer": {
+        "chat-ax/.context/STATUS.md#history": "chat-ax/.context/STATUS.md",
+        "chat-ax/biome.json#history": "chat-ax/biome.json",
+        "chat-ax/build.mjs#history": "chat-ax/build.mjs",
+        "chat-ax/README.md#history": "chat-ax/README.md",
+        "chat-ax/src/mcp.ts#history": "chat-ax/src/mcp.ts",
+        "chat-ax/src/worker.ts#history": "chat-ax/src/worker.ts",
+        "chat-ax/wrangler.jsonc#history": "chat-ax/wrangler.jsonc"
+      },
+      "finalContextTokens": 13201,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 23547,
+        "outputTokens": 220,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 3827,
+      "completedAt": "2026-07-12T12:55:10.710Z"
+    },
+    {
+      "fixtureId": "real-coding-debug",
+      "fixturePath": "fixtures/real/coding-debug.json",
+      "strategy": "recency-baseline",
+      "trial": 1,
+      "cellId": "real-coding-debug:recency-baseline:trial-1",
+      "fixtureFamily": "coding-debug",
+      "fixtureSha256": "016ef4510d0acbd9a4b83c9d90b62d00378cd7f65ff165df48e8109d3ab75a2c",
+      "events": 500,
+      "probes": 7,
+      "recovered": 7,
+      "retention": 1,
+      "detail": {
+        "chat-ax/.context/STATUS.md#history": true,
+        "chat-ax/biome.json#history": true,
+        "chat-ax/build.mjs#history": true,
+        "chat-ax/README.md#history": true,
+        "chat-ax/src/mcp.ts#history": true,
+        "chat-ax/src/worker.ts#history": true,
+        "chat-ax/wrangler.jsonc#history": true
+      },
+      "answer": {
+        "chat-ax/.context/STATUS.md#history": "chat-ax/.context/STATUS.md",
+        "chat-ax/biome.json#history": "chat-ax/biome.json",
+        "chat-ax/build.mjs#history": "chat-ax/build.mjs",
+        "chat-ax/README.md#history": "chat-ax/README.md",
+        "chat-ax/src/mcp.ts#history": "chat-ax/src/mcp.ts",
+        "chat-ax/src/worker.ts#history": "chat-ax/src/worker.ts",
+        "chat-ax/wrangler.jsonc#history": "chat-ax/wrangler.jsonc"
+      },
+      "finalContextTokens": 1877,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 3950,
+        "outputTokens": 220,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 3602,
+      "completedAt": "2026-07-12T12:55:10.485Z"
+    },
+    {
+      "fixtureId": "real-planning-research-v2",
+      "fixturePath": "fixtures/real/planning-research-v2.json",
+      "strategy": "full-context",
+      "trial": 1,
+      "cellId": "real-planning-research-v2:full-context:trial-1",
+      "fixtureFamily": "planning-research-v2",
+      "fixtureSha256": "051baf4023fd9586c876ef78cc56cd417ca2649755850decebb503d8bb11d291",
+      "events": 500,
+      "probes": 7,
+      "recovered": 7,
+      "retention": 1,
+      "detail": {
+        "<TARGET-10>#history": true,
+        "<TARGET-12>#history": true,
+        "<TARGET-13>#history": true,
+        "<TARGET-14>#history": true,
+        "<TARGET-16>#history": true,
+        "<TARGET-17>#history": true,
+        "<TARGET-22>#history": true
+      },
+      "answer": {
+        "<TARGET-10>#history": "<TARGET-10>",
+        "<TARGET-12>#history": "<TARGET-12>",
+        "<TARGET-13>#history": "<TARGET-13>",
+        "<TARGET-14>#history": "<TARGET-14>",
+        "<TARGET-16>#history": "<TARGET-16>",
+        "<TARGET-17>#history": "<TARGET-17>",
+        "<TARGET-22>#history": "<TARGET-22>"
+      },
+      "finalContextTokens": 31972,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 64096,
+        "outputTokens": 158,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 4079,
+      "completedAt": "2026-07-12T12:55:14.789Z"
+    },
+    {
+      "fixtureId": "real-planning-research-v2",
+      "fixturePath": "fixtures/real/planning-research-v2.json",
+      "strategy": "recency-baseline",
+      "trial": 1,
+      "cellId": "real-planning-research-v2:recency-baseline:trial-1",
+      "fixtureFamily": "planning-research-v2",
+      "fixtureSha256": "051baf4023fd9586c876ef78cc56cd417ca2649755850decebb503d8bb11d291",
+      "events": 500,
+      "probes": 7,
+      "recovered": 7,
+      "retention": 1,
+      "detail": {
+        "<TARGET-10>#history": true,
+        "<TARGET-12>#history": true,
+        "<TARGET-13>#history": true,
+        "<TARGET-14>#history": true,
+        "<TARGET-16>#history": true,
+        "<TARGET-17>#history": true,
+        "<TARGET-22>#history": true
+      },
+      "answer": {
+        "<TARGET-10>#history": "<TARGET-10>",
+        "<TARGET-12>#history": "<TARGET-12>",
+        "<TARGET-13>#history": "<TARGET-13>",
+        "<TARGET-14>#history": "<TARGET-14>",
+        "<TARGET-16>#history": "<TARGET-16>",
+        "<TARGET-17>#history": "<TARGET-17>",
+        "<TARGET-22>#history": "<TARGET-22>"
+      },
+      "finalContextTokens": 1929,
+      "compactorUsage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeUsage": {
+        "calls": 1,
+        "inputTokens": 4423,
+        "outputTokens": 158,
+        "models": [
+          "claude-opus-4-8"
+        ]
+      },
+      "compactorServed": [],
+      "judgeServed": "claude-opus-4-8",
+      "durationMs": 3939,
+      "completedAt": "2026-07-12T12:55:14.425Z"
+    }
+  ]
+}

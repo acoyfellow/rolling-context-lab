@@ -39,7 +39,7 @@ export class RollingSummaryStrategy implements ContextStrategy {
 
     const allVisible = [...state.visible, event];
     const prefix = summaryEvent(result.summary);
-    assertMemoryFits(prefix, budget);
+    assertMemoryFits(prefix, budget, addUsage(state.usage, result.usage));
     const availableTail = Math.max(
       0,
       Math.min(budget.recentTailTokens, budget.activeTokens),

@@ -1,0 +1,21 @@
+# Real-trajectory validation ledger
+
+Generated deterministically by `bun tools/summarize-validation.ts`.
+
+None of these artifacts supports a context-strategy retention claim. They are committed because failed validity checks are evidence: each iteration exposed a shortcut, parser problem, missing answer-bearing context, or an empirically high recency floor.
+
+| Artifact                                                                                 | Cells | Why invalid                                                                          | Diagnostic recency/full-context means                                                                                                                                      |
+| ---------------------------------------------------------------------------------------- | ----: | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [01-binary-recency.invalid.json](./01-binary-recency.invalid.json)                       | 24/24 | Binary labels were recoverable from recency/class priors.                            | real-coding-debug/full-context=1.00; real-coding-debug/recency-baseline=0.88; real-planning-research/full-context=1.00; real-planning-research/recency-baseline=1.00       |
+| [02-v2-parser-aborted.invalid.json](./02-v2-parser-aborted.invalid.json)                 |  3/24 | Aborted after the evaluator treated unknown answers as parser failures.              | real-coding-debug/recency-baseline=0.00                                                                                                                                    |
+| [03-signature-free-generation.invalid.json](./03-signature-free-generation.invalid.json) | 24/24 | Answer-bearing targets were absent from context; signatures remained guessable.      | real-coding-debug/full-context=1.00; real-coding-debug/recency-baseline=0.00; real-planning-research-v2/full-context=0.00; real-planning-research-v2/recency-baseline=0.67 |
+| [04-target-id-leak.invalid.json](./04-target-id-leak.invalid.json)                       |   4/4 | Probe IDs directly contained the correct target.                                     | real-coding-debug/full-context=1.00; real-coding-debug/recency-baseline=1.00; real-planning-research-v2/full-context=1.00; real-planning-research-v2/recency-baseline=1.00 |
+| [05-cross-probe-overlap.invalid.json](./05-cross-probe-overlap.invalid.json)             |   4/4 | Overlapping candidate sets enabled batch-level matching.                             | real-coding-debug/full-context=1.00; real-coding-debug/recency-baseline=0.57; real-planning-research-v2/full-context=1.00; real-planning-research-v2/recency-baseline=0.57 |
+| [06-semantic-prior.invalid.json](./06-semantic-prior.invalid.json)                       |   4/4 | Filename and target priors kept recency above the preregistered floor.               | real-coding-debug/full-context=1.00; real-coding-debug/recency-baseline=0.57; real-planning-research-v2/full-context=0.86; real-planning-research-v2/recency-baseline=0.43 |
+| [07-alias-order-prior.invalid.json](./07-alias-order-prior.invalid.json)                 |   4/4 | First-occurrence alias numbering remained predictive; recency still failed the gate. | real-coding-debug/full-context=0.86; real-coding-debug/recency-baseline=0.71; real-planning-research-v2/full-context=1.00; real-planning-research-v2/recency-baseline=0.43 |
+
+## Stopping decision
+
+The synthetic adversarial experiments remain valid within their declared scope. The attempted sanitized real-trajectory bridge did **not** produce a discriminating probe: the final alias-controlled pilot still scored recency above the preregistered 40% ceiling. The repository therefore makes no real-trajectory generalization or semantic-comprehension claim.
+
+This is a completed negative validation result, not a hidden or averaged-away experiment. A new real-trajectory claim would require a separately preregistered construct and new evidence; it is outside the result set reported here.
